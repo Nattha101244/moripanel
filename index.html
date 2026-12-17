@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MoriPanel — A home for independent stories.">
+<title>MoriPanel — A home for independent stories</title>
+<style>
+:root{--ink:#292333;--muted:#777180;--paper:#fffdfb;--line:#eee8e5;--plum:#714b73;--pink:#f3dce8;--peach:#f8e8dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,20px);border-bottom:1px solid var(--line);background:#fff}
+.brand{font-weight:850;font-size:1.35rem;letter-spacing:-.04em;color:var(--plum)}nav{display:flex;gap:22px;align-items:center}a{color:inherit;text-decoration:none}nav a{font-size:.94rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--plum);color:white;padding:10px 17px;border-radius:999px;font-weight:650}
+.hero{padding:76px 20px 66px;text-align:center;background:radial-gradient(ellipse at 20% 10%,var(--pink),transparent 42%),radial-gradient(ellipse at 85% 85%,var(--peach),transparent 40%)}
+.eyebrow{color:var(--plum);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.04;letter-spacing:-.06em;margin:14px auto;max-width:850px}
+.hero p{max-width:620px;margin:18px auto 26px;color:#625a68;font-size:1.1rem}
+section{padding:48px max(5vw,20px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+h2{font-size:1.8rem;letter-spacing:-.04em;margin:0}.muted{color:var(--muted)}
+.empty{margin-top:22px;border:1px dashed #d8cbd6;border-radius:22px;padding:48px 22px;text-align:center;background:#fff}
+.empty .symbol{font-size:2.4rem}.empty h3{margin:8px 0 4px}.empty p{color:var(--muted);margin:0 auto;max-width:520px}
+.pill{display:inline-block;background:#f4edf3;color:var(--plum);border-radius:99px;padding:5px 12px;font-size:.85rem;margin:4px}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){nav{gap:12px}nav a:not(.btn){display:none}.hero{padding-top:58px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">MoriPanel</a><nav><a href="#explore">Explore</a><a href="#creators">For creators</a><a class="btn" href="#explore">Discover stories</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">A home for independent stories.</div><h1>Every story deserves<br>a place to grow.</h1><p>Discover original manga and webtoons, and meet the independent artists behind every panel. A welcoming home for readers and creators.</p><a class="btn" href="#explore">Explore MoriPanel</a></div>
+<section id="explore"><div class="section-head"><div><div class="eyebrow">The library</div><h2>Explore stories</h2></div><span class="muted">Thai · English</span></div>
+<div class="empty"><div class="symbol">📚</div><h3>Our shelves are waiting for their first stories.</h3><p>ยังไม่มีผลงานเผยแพร่ในขณะนี้ — เมื่อมีนักวาดเข้าร่วม ผลงานจะปรากฏที่นี่</p></div></section>
+<section id="creators"><div class="eyebrow">For independent artists</div><h2>Make a home for your imagination.</h2><p class="muted">MoriPanel is being built for independent manga and webtoon creators. Publish black-and-white page comics or full-colour vertical stories, and grow your readership.</p><span class="pill">Manga</span><span class="pill">Webtoon</span><span class="pill">BL · GL · LGBTQ+</span><span class="pill">Thai · English</span></section>
+</main>
+<footer><strong>MoriPanel</strong><span>A home for independent stories. · Early preview</span></footer>
+</body></html>
