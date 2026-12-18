@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080E18">
+<title>โปรไฟล์สมาชิก | MoriPanel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--black:#080E18;--navy:#14243B;--blue:#24639A;--sky:#65B9E8;--gold:#D6AD55;--white:#F4F7FB;--muted:#9EADC0;--line:rgba(101,185,232,.18)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#19385a 0,transparent 38%),var(--black);color:var(--white);font-family:"Noto Sans Thai",sans-serif;min-height:100vh}
+a{color:var(--sky);text-decoration:none}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);background:rgba(8,14,24,.78);backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+.logo{font:800 29px "Baloo 2";color:var(--gold);letter-spacing:.2px}.logo span{color:var(--sky)}
+.actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);background:#14243B;color:var(--white);padding:10px 15px;border-radius:13px;font:600 14px inherit;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#24639A,#173653);border-color:#65B9E8;color:white}.btn:disabled{opacity:.55;cursor:wait}
+.wrap{width:min(980px,92%);margin:42px auto 70px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:700}.heading{font:800 clamp(30px,5vw,42px) "Baloo 2";margin:4px 0 22px}.panel{background:linear-gradient(145deg,rgba(20,36,59,.96),rgba(11,22,37,.96));border:1px solid var(--line);border-radius:25px;padding:clamp(20px,4vw,36px);box-shadow:0 25px 80px #0005}
+.profile-head{display:flex;align-items:center;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:26px}.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:#203c5b}.avatar-placeholder{display:grid;place-items:center;font:700 40px "Baloo 2";color:var(--sky)}.hint{color:var(--muted);font-size:13px;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;color:#C8D8E9;font-weight:600}input,textarea{width:100%;border:1px solid #34516d;background:#0b1726;color:white;border-radius:12px;padding:13px 14px;font:14px "Noto Sans Thai";outline:none}input:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px #65b9e822}textarea{min-height:110px;resize:vertical}.section-title{font:700 21px "Baloo 2";color:var(--gold);margin:28px 0 14px}.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}.status{font-size:13px;color:var(--muted);margin-top:14px;min-height:20px}.public-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.public-links a{padding:8px 12px;background:#0b1726;border:1px solid var(--line);border-radius:10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.profile-head{align-items:flex-start;flex-direction:column}.top{padding:0 4%}.wrap{margin-top:28px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">Mori<span>Panel</span></a>
+  <div class="actions"><button class="btn" id="langBtn">TH | EN</button><a class="btn" href="index.html" data-i18n="home">หน้าแรก</a><button class="btn" id="signOutBtn" data-i18n="signout">ออกจากระบบ</button></div>
+</header>
+<main class="wrap">
+  <div class="eyebrow">YOUR MORIPANEL SPACE</div>
+  <h1 class="heading" data-i18n="title">โปรไฟล์ของฉัน</h1>
+  <section class="panel">
+    <div class="profile-head">
+      <img id="avatarPreview" class="avatar" alt="รูปโปรไฟล์" hidden>
+      <div id="avatarFallback" class="avatar avatar-placeholder">M</div>
+      <div>
+        <div style="font:700 20px 'Baloo 2'" id="profileHeading">MoriPanel Member</div>
+        <div class="hint" data-i18n="avatarHint">รูปภาพ JPG, PNG หรือ WebP ขนาดไม่เกิน 2 MB</div>
+        <div style="margin-top:12px"><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:260px;padding:8px"></div>
+      </div>
+    </div>
+    <form id="profileForm">
+      <div class="grid">
+        <div class="field"><label for="username" data-i18n="username">ชื่อผู้ใช้ (ไม่ซ้ำกัน)</label><input id="username" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required placeholder="your_name"><div class="hint" data-i18n="usernameHint">ใช้อักษรอังกฤษ ตัวเลข และ _ ความยาว 3–24 ตัว</div></div>
+        <div class="field"><label for="displayName" data-i18n="displayName">ชื่อที่แสดง</label><input id="displayName" maxlength="40" placeholder="Your display name"></div>
+        <div class="field full"><label for="bio" data-i18n="bio">แนะนำตัว</label><textarea id="bio" maxlength="500" placeholder="เล่าเกี่ยวกับตัวคุณ..."></textarea></div>
+      </div>
+      <div class="section-title" data-i18n="social">ช่องทางติดตาม</div>
+      <div class="grid">
+        <div class="field"><label for="website">Website</label><input id="website" type="url" placeholder="https://example.com"></div>
+        <div class="field"><label for="instagram">Instagram</label><input id="instagram" placeholder="ชื่อบัญชีหรือ URL"></div>
+        <div class="field"><label for="xlink">X</label><input id="xlink" placeholder="@username หรือ URL"></div>
+        <div class="field"><label for="tiktok">TikTok</label><input id="tiktok" placeholder="@username หรือ URL"></div>
+      </div>
+      <div class="form-actions"><button type="button" class="btn" id="reloadBtn" data-i18n="cancel">ยกเลิก</button><button type="submit" class="btn primary" id="saveBtn" data-i18n="save">บันทึกโปรไฟล์</button></div>
+      <div class="status" id="status" role="status"></div>
+    </form>
+    <div class="public-links" id="publicLinks"></div>
+  </section>
+</main>
+<script>
+const SUPABASE_URL = "https://yuaygaimfhcbuppmojnq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+let currentUser = null, currentProfile = null, avatarUrl = "";
+const translations = {
+ th:{home:"หน้าแรก",signout:"ออกจากระบบ",title:"โปรไฟล์ของฉัน",avatarHint:"รูปภาพ JPG, PNG หรือ WebP ขนาดไม่เกิน 2 MB",username:"ชื่อผู้ใช้ (ไม่ซ้ำกัน)",usernameHint:"ใช้อักษรอังกฤษ ตัวเลข และ _ ความยาว 3–24 ตัว",displayName:"ชื่อที่แสดง",bio:"แนะนำตัว",social:"ช่องทางติดตาม",cancel:"ยกเลิก",save:"บันทึกโปรไฟล์",loading:"กำลังโหลดโปรไฟล์...",saved:"บันทึกโปรไฟล์เรียบร้อยแล้ว",uploading:"กำลังอัปโหลดรูปภาพ...",badImage:"กรุณาเลือก JPG, PNG หรือ WebP ขนาดไม่เกิน 2 MB",usernameError:"ชื่อผู้ใช้ต้องมี 3–24 ตัว และใช้ได้เฉพาะ a-z, 0-9 และ _",saveError:"บันทึกไม่สำเร็จ: ",login:"กรุณาเข้าสู่ระบบก่อน",signedOut:"ออกจากระบบแล้ว"},
+ en:{home:"Home",signout:"Sign out",title:"My Profile",avatarHint:"JPG, PNG or WebP, up to 2 MB",username:"Username (unique)",usernameHint:"3–24 characters: English letters, numbers and _",displayName:"Display name",bio:"About me",social:"Social links",cancel:"Cancel",save:"Save profile",loading:"Loading profile...",saved:"Profile saved successfully",uploading:"Uploading image...",badImage:"Choose JPG, PNG or WebP up to 2 MB",usernameError:"Username must be 3–24 characters and contain only a-z, 0-9 and _",saveError:"Could not save: ",login:"Please sign in first",signedOut:"Signed out"}
+};
+let lang=localStorage.getItem("mori-lang")||"th";
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;el.textContent=translations[lang][k]||el.textContent});$("langBtn").textContent=lang==="th"?"TH | EN":"EN | TH";}
+$("langBtn").addEventListener("click",()=>{lang=lang==="th"?"en":"th";localStorage.setItem("mori-lang",lang);setLang()});
+function msg(key){return translations[lang][key]}
+function setStatus(s){$("status").textContent=s}
+function showAvatar(url){if(url){$("avatarPreview").src=url;$("avatarPreview").hidden=false;$("avatarFallback").hidden=true}else{$("avatarPreview").hidden=true;$("avatarFallback").hidden=false}}
+async function loadProfile(){
+ setStatus(msg("loading"));
+ const {data:{user},error:userError}=await db.auth.getUser();
+ if(userError||!user){location.href="auth.html";return}
+ currentUser=user;
+ const {data,error}=await db.from("profiles").select("id,username,display_name,avatar_url,bio,social_links").eq("id",user.id).maybeSingle();
+ if(error){setStatus(msg("saveError")+error.message);return}
+ currentProfile=data||{};
+ $("username").value=data?.username||("user_"+user.id.slice(0,8));
+ $("displayName").value=data?.display_name||user.user_metadata?.full_name||"";
+ $("bio").value=data?.bio||"";
+ const social=data?.social_links||{};
+ $("website").value=social.website||"";$("instagram").value=social.instagram||"";$("xlink").value=social.x||"";$("tiktok").value=social.tiktok||"";
+ avatarUrl=data?.avatar_url||"";showAvatar(avatarUrl);
+ $("profileHeading").textContent=$("displayName").value||$("username").value;
+ setStatus("");
+ renderLinks(social);
+}
+function renderLinks(s){const entries=[["website",s.website],["instagram",s.instagram],["x",s.x],["tiktok",s.tiktok]];$("publicLinks").innerHTML="";entries.forEach(([k,v])=>{if(!v)return;let url=v;if(k==="instagram"&&!/^https?:\/\//i.test(v))url="https://instagram.com/"+v.replace(/^@/,"");if(k==="tiktok"&&!/^https?:\/\//i.test(v))url="https://www.tiktok.com/@"+v.replace(/^@/,"");if(k==="x"&&!/^https?:\/\//i.test(v))url="https://x.com/"+v.replace(/^@/,"");if(!/^https?:\/\//i.test(url))return;let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=k==="x"?"X":k[0].toUpperCase()+k.slice(1);$("publicLinks").appendChild(a)})}
+$("avatarFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){setStatus(msg("badImage"));e.target.value="";return}
+ if(!currentUser){setStatus(msg("login"));return}
+ setStatus(msg("uploading"));
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path=`${currentUser.id}/${Date.now()}.${ext}`;
+ const {error}=await db.storage.from("profile-avatars").upload(path,file,{upsert:true,contentType:file.type});
+ if(error){setStatus(msg("saveError")+error.message);return}
+ const {data}=db.storage.from("profile-avatars").getPublicUrl(path);
+ avatarUrl=data.publicUrl;showAvatar(avatarUrl);setStatus("");
+});
+$("profileForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser)return;
+ const username=$("username").value.trim().toLowerCase();
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){setStatus(msg("usernameError"));return}
+ const social_links={website:$("website").value.trim(),instagram:$("instagram").value.trim(),x:$("xlink").value.trim(),tiktok:$("tiktok").value.trim()};
+ const payload={id:currentUser.id,username,display_name:$("displayName").value.trim(),avatar_url:avatarUrl,bio:$("bio").value.trim(),social_links};
+ $("saveBtn").disabled=true;
+ const {error}=await db.from("profiles").upsert(payload,{onConflict:"id"});
+ $("saveBtn").disabled=false;
+ if(error){setStatus(msg("saveError")+error.message);return}
+ $("profileHeading").textContent=payload.display_name||payload.username;renderLinks(social_links);setStatus(msg("saved"));
+});
+$("reloadBtn").addEventListener("click",loadProfile);
+$("signOutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.href="index.html"});
+setLang();loadProfile();
+</script>
+</body>
+</html>
