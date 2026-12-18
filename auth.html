@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ | MoriPanel</title>
+  <meta name="theme-color" content="#171923">
+  <style>
+    :root{--bg:#10121a;--panel:#1a1d29;--text:#f6f3ee;--muted:#aaaebe;--accent:#d9a7ff;--line:#343747;--danger:#ff9b9b;--good:#a9efc0}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#30233f 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
+    .wrap{width:min(100%,460px)}.brand{text-align:center;margin-bottom:22px}.logo{font-size:32px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--accent)}.tag{color:var(--muted);font-size:14px;margin-top:5px}
+    .card{background:rgba(26,29,41,.96);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 80px #0006}
+    h1{font-size:23px;margin:0 0 8px}.intro{color:var(--muted);font-size:14px;margin:0 0 22px}
+    .tabs{display:flex;background:#11131b;padding:4px;border-radius:12px;margin-bottom:22px}.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:11px;border-radius:9px;font-weight:700;cursor:pointer}.tabs button.active{background:#353044;color:#fff}
+    label{display:block;font-size:13px;margin:14px 0 7px;color:#e4e0eb}input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#11131b;color:#fff;font:inherit;outline:none}input:focus{border-color:var(--accent)}
+    .primary{width:100%;border:0;border-radius:11px;background:var(--accent);color:#24172d;font-weight:800;font-size:15px;padding:14px;margin-top:20px;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}
+    .message{display:none;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;margin-top:16px;background:#292b38;color:var(--text);overflow-wrap:anywhere}.message.show{display:block}.message.error{color:var(--danger)}.message.success{color:var(--good)}
+    .back{display:block;text-align:center;color:var(--muted);font-size:13px;margin-top:20px;text-decoration:none}.back:hover{color:var(--text)}
+    .hint{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+    @media(max-width:420px){.card{padding:22px 18px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="logo">Mori<span>Panel</span></div>
+      <div class="tag">A home for independent stories.</div>
+    </header>
+    <section class="card">
+      <h1 id="heading">ยินดีต้อนรับกลับมา</h1>
+      <p class="intro" id="intro">เข้าสู่ระบบเพื่ออ่านและติดตามเรื่องราวที่คุณชื่นชอบ</p>
+      <div class="tabs">
+        <button type="button" id="loginTab" class="active">เข้าสู่ระบบ</button>
+        <button type="button" id="signupTab">สมัครสมาชิก</button>
+      </div>
+      <form id="authForm">
+        <div id="nameField" hidden>
+          <label for="displayName">ชื่อที่แสดง</label>
+          <input id="displayName" type="text" maxlength="40" autocomplete="name" placeholder="ชื่อของคุณ">
+        </div>
+        <label for="email">อีเมล</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="อย่างน้อย 6 ตัวอักษร">
+        <button class="primary" id="submitBtn" type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <p class="hint">การสมัครสมาชิกต้องยืนยันอีเมลก่อนจึงจะเข้าสู่ระบบได้ หากไม่พบอีเมล ให้ตรวจสอบกล่องจดหมายขยะ (Spam)</p>
+    </section>
+    <a class="back" href="./index.html">← กลับไปหน้าแรก MoriPanel</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // ใช้ได้เฉพาะ Publishable key / anon key เท่านั้น ห้ามใส่ secret หรือ service_role key ในเว็บ
+    const SUPABASE_URL = "https://yuaygaimfhcbuppmojnq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-";
+    const { createClient } = supabase;
+    const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    let mode = "login";
+    const form = document.getElementById("authForm");
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const nameField = document.getElementById("nameField");
+    const displayName = document.getElementById("displayName");
+    const heading = document.getElementById("heading");
+    const intro = document.getElementById("intro");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type="") {
+      message.textContent = text;
+      message.className = "message show " + type;
+    }
+    function setMode(next) {
+      mode = next;
+      const signup = mode === "signup";
+      loginTab.classList.toggle("active", !signup);
+      signupTab.classList.toggle("active", signup);
+      nameField.hidden = !signup;
+      displayName.required = signup;
+      heading.textContent = signup ? "สร้างบัญชี MoriPanel" : "ยินดีต้อนรับกลับมา";
+      intro.textContent = signup ? "สมัครสมาชิกเพื่อเริ่มต้นเส้นทางนักอ่านของคุณ" : "เข้าสู่ระบบเพื่ออ่านและติดตามเรื่องราวที่คุณชื่นชอบ";
+      submitBtn.textContent = signup ? "สร้างบัญชี" : "เข้าสู่ระบบ";
+      document.getElementById("password").autocomplete = signup ? "new-password" : "current-password";
+      message.className = "message";
+    }
+    loginTab.addEventListener("click", () => setMode("login"));
+    signupTab.addEventListener("click", () => setMode("signup"));
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังดำเนินการ...";
+      message.className = "message";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      try {
+        if (mode === "signup") {
+          const name = displayName.value.trim();
+          const { data, error } = await db.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { display_name: name },
+              emailRedirectTo: window.location.origin + window.location.pathname
+            }
+          });
+          if (error) throw error;
+          if (data.session) {
+            showMessage("สมัครสมาชิกสำเร็จ! กำลังเข้าสู่ระบบ...", "success");
+            window.location.href = "./index.html";
+          } else {
+            showMessage("สมัครสมาชิกสำเร็จแล้ว! กรุณาเปิดอีเมลที่ส่งไปให้และกดยืนยัน จากนั้นกลับมาเข้าสู่ระบบ", "success");
+          }
+        } else {
+          const { error } = await db.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          showMessage("เข้าสู่ระบบสำเร็จ กำลังพากลับหน้าแรก...", "success");
+          window.location.href = "./index.html";
+        }
+      } catch (error) {
+        showMessage(error.message || "เกิดข้อผิดพลาด กรุณาลองใหม่", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = mode === "signup" ? "สร้างบัญชี" : "เข้าสู่ระบบ";
+      }
+    });
+
+    // หากผู้ใช้กลับมาจากลิงก์ยืนยันอีเมล ให้ตรวจ session
+    db.auth.getSession().then(({ data }) => {
+      if (data.session) showMessage("ยืนยันตัวตนแล้ว คุณสามารถกลับไปหน้าแรกได้", "success");
+    });
+  </script>
+</body>
+</html>
