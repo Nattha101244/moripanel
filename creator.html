@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080E18">
+  <title>MoriPanel Creator Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Itim&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--ink:#080E18;--navy:#14243B;--blue:#24639A;--sky:#65B9E8;--gold:#D6AD55;--paper:#f5f7fb;--muted:#9aabc0;--line:rgba(101,185,232,.18)}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b3856 0,transparent 38%),var(--ink);color:#f5f7fb;font-family:'Mali',sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit} a{color:inherit;text-decoration:none}
+    .top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);background:rgba(8,14,24,.76);backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+    .brand{font:800 29px/1 'Baloo 2',sans-serif;letter-spacing:.2px;color:#fff;text-shadow:0 2px 0 #24639a}.brand span{color:var(--gold)}
+    .topright{display:flex;align-items:center;gap:18px}.lang{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#dcecff;font-size:13px}.lang button{background:none;border:0;color:inherit;cursor:pointer;padding:2px 5px}.lang button.active{color:var(--gold);font-weight:700}
+    .back{font-size:13px;color:#c5d7e9}.wrap{max-width:1160px;margin:0 auto;padding:54px 24px 80px}
+    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    h1{font:800 clamp(38px,6vw,62px)/1.05 'Baloo 2',sans-serif;margin:10px 0 8px;letter-spacing:.2px}
+    .lead{color:#b7c8da;max-width:650px;line-height:1.9;margin:0}
+    .hero{display:flex;justify-content:space-between;gap:28px;align-items:flex-end;margin-bottom:35px}
+    .spark{width:118px;height:118px;border:1px solid rgba(214,173,85,.38);border-radius:36px;transform:rotate(8deg);display:grid;place-items:center;background:linear-gradient(145deg,rgba(36,99,154,.35),rgba(20,36,59,.2));color:var(--gold);font:48px 'Baloo 2';flex:none;box-shadow:0 18px 50px #0005}
+    .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px}.panel{background:linear-gradient(145deg,rgba(20,36,59,.92),rgba(11,23,39,.96));border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 18px 55px #0003}
+    h2{font:700 24px 'Baloo 2',sans-serif;margin:0 0 6px}.sub{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 22px}
+    label{display:block;font-size:13px;color:#d8e7f6;margin:16px 0 7px}input,textarea{width:100%;border:1px solid rgba(101,185,232,.25);background:#091523;color:#fff;border-radius:13px;padding:13px 14px;outline:none}input:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px #65b9e822}textarea{min-height:105px;resize:vertical}input::placeholder,textarea::placeholder{color:#71869d}
+    .hint{font-size:11px;color:#8fa5ba;margin-top:7px;line-height:1.7}.btn{border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(100deg,var(--gold),#f0d38b);color:#172235;font-weight:700;cursor:pointer;box-shadow:0 8px 24px #d6ad5525}.btn:disabled{opacity:.55;cursor:not-allowed}.btnline{background:transparent;border:1px solid var(--line);color:#d8e7f6;box-shadow:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .feature{display:flex;gap:14px;margin:20px 0}.featureicon{width:40px;height:40px;flex:none;border-radius:14px;background:#24639a35;border:1px solid #65b9e833;display:grid;place-items:center;color:var(--sky);font-size:18px}.feature b{display:block;font:600 16px 'Baloo 2';margin-bottom:2px}.feature p{margin:0;color:#9fb2c6;font-size:12px;line-height:1.7}
+    .status{border-radius:14px;padding:13px 15px;margin:16px 0;font-size:13px;line-height:1.8;background:#102a40;border:1px solid #65b9e833;color:#d9edff}.status.warn{background:#332a17;border-color:#d6ad5555;color:#f5dfaa}.status.bad{background:#351d27;border-color:#ef8c9c55;color:#ffd9df}
+    .hidden{display:none!important}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.stat{padding:18px;border-radius:17px;background:#091523;border:1px solid var(--line)}.stat small{color:#9fb2c6}.stat strong{display:block;font:700 25px 'Baloo 2';margin-top:5px;color:#fff}.empty{padding:24px;border:1px dashed #65b9e855;border-radius:16px;color:#a9bed2;font-size:13px;line-height:1.8;margin-top:18px}
+    footer{text-align:center;color:#71869d;font-size:11px;margin-top:44px}.notice{font-size:12px;color:#8fa5ba;line-height:1.8;margin-top:18px}
+    @media(max-width:780px){.hero{align-items:flex-start}.spark{width:76px;height:76px;border-radius:24px;font-size:34px}.grid{grid-template-columns:1fr}.wrap{padding-top:38px}.panel{padding:22px}.cards{grid-template-columns:1fr}.top{height:66px}.back{display:none}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Mori<span>Panel</span></a>
+  <div class="topright">
+    <a class="back" href="index.html" data-i18n="back">กลับหน้าหลัก</a>
+    <div class="lang"><button id="thBtn" class="active" type="button">TH</button><span> | </span><button id="enBtn" type="button">EN</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">CREATE · SHARE · GROW</div><h1>MoriPanel Creator Studio</h1><p class="lead" data-i18n="lead">พื้นที่สร้างสรรค์ผลงานและจัดการเรื่องราวของคุณ</p></div>
+    <div class="spark" aria-hidden="true">✦</div>
+  </section>
+
+  <section id="loading" class="panel">กำลังตรวจสอบบัญชี...</section>
+  <section id="signedOut" class="panel hidden">
+    <h2 data-i18n="signInTitle">เข้าสู่ระบบก่อนใช้งาน</h2><p class="sub" data-i18n="signInDesc">ใช้บัญชี MoriPanel เดิมของคุณ ไม่ต้องสมัครบัญชีใหม่</p>
+    <a class="btn" href="auth.html" data-i18n="signIn">เข้าสู่ระบบ</a>
+  </section>
+
+  <section id="application" class="grid hidden">
+    <div class="panel">
+      <h2 data-i18n="applyTitle">สมัครเป็นนักวาด</h2>
+      <p class="sub" data-i18n="applyDesc">กรอกข้อมูลเบื้องต้นเพื่อเปิดโหมดนักวาด ทีมงานจะตรวจสอบคำขอก่อนเปิดใช้งาน</p>
+      <div id="appStatus"></div>
+      <form id="applyForm">
+        <label for="penName" data-i18n="penName">นามปากกา</label><input id="penName" maxlength="40" required placeholder="ชื่อนักวาดที่ต้องการใช้">
+        <label for="creatorBio" data-i18n="bio">แนะนำตัวและแนวผลงาน</label><textarea id="creatorBio" maxlength="600" required placeholder="เล่าเกี่ยวกับตัวคุณหรือผลงานที่อยากสร้าง"></textarea>
+        <label for="portfolio" data-i18n="portfolio">ลิงก์ผลงาน (ถ้ามี)</label><input id="portfolio" type="url" placeholder="https://">
+        <label for="social" data-i18n="social">ช่องทางติดตาม (ถ้ามี)</label><input id="social" type="url" placeholder="https://">
+        <div class="hint" data-i18n="privacy">ข้อมูลนี้ใช้ประกอบการพิจารณาสมัคร และจะไม่แสดงเป็นหน้าโปรไฟล์สาธารณะโดยอัตโนมัติ</div>
+        <div class="actions"><button class="btn" id="submitBtn" type="submit" data-i18n="submit">ส่งใบสมัคร</button></div>
+      </form>
+      <div id="formMessage" class="notice" role="status"></div>
+    </div>
+    <aside class="panel">
+      <h2 data-i18n="whatYouCan">ภายใน Creator Studio</h2><p class="sub" data-i18n="whatDesc">เมื่อเปิดใช้งานโหมดนักวาดแล้ว คุณจะสามารถจัดการสิ่งเหล่านี้ได้</p>
+      <div class="feature"><div class="featureicon">✧</div><div><b data-i18n="f1">สร้างผลงานใหม่</b><p data-i18n="f1d">ตั้งชื่อเรื่อง รายละเอียด ปก และหมวดหมู่</p></div></div>
+      <div class="feature"><div class="featureicon">▤</div><div><b data-i18n="f2">จัดการตอน</b><p data-i18n="f2d">เพิ่มตอน แก้ไขรายละเอียด และจัดลำดับตอน</p></div></div>
+      <div class="feature"><div class="featureicon">◈</div><div><b data-i18n="f3">รายได้และยอดขาย</b><p data-i18n="f3d">ดูข้อมูลรายได้เมื่อระบบชำระเงินเปิดใช้งาน</p></div></div>
+      <p class="notice" data-i18n="noFake">ขณะนี้ยังไม่มีการแสดงยอดขายจำลองหรือรับชำระเงินจริง</p>
+    </aside>
+  </section>
+
+  <section id="pending" class="panel hidden">
+    <h2 data-i18n="pendingTitle">ส่งใบสมัครแล้ว</h2><div class="status warn" data-i18n="pendingDesc">คำขอเปิดโหมดนักวาดอยู่ระหว่างตรวจสอบ คุณยังไม่ต้องส่งใบสมัครซ้ำ</div>
+    <p class="sub" id="pendingName"></p><button class="btn btnline" id="refreshBtn" data-i18n="refresh">ตรวจสอบสถานะอีกครั้ง</button>
+  </section>
+  <section id="rejected" class="panel hidden">
+    <h2 data-i18n="rejectedTitle">ยังไม่สามารถเปิดโหมดนักวาดได้</h2><div class="status bad" data-i18n="rejectedDesc">ใบสมัครนี้ยังไม่ได้รับการอนุมัติ หากต้องการสอบถามรายละเอียด โปรดติดต่อทีมงาน MoriPanel</div>
+  </section>
+  <section id="approved" class="panel hidden">
+    <div class="eyebrow">CREATOR ACCESS</div><h2 data-i18n="studioTitle">ภาพรวมผลงาน</h2><p class="sub" data-i18n="studioDesc">โหมดนักวาดของคุณเปิดใช้งานแล้ว</p>
+    <div class="cards">
+      <div class="stat"><small data-i18n="works">ผลงานของฉัน</small><strong>—</strong></div>
+      <div class="stat"><small data-i18n="episodes">จำนวนตอน</small><strong>—</strong></div>
+      <div class="stat"><small data-i18n="earnings">รายได้และยอดขาย</small><strong>—</strong></div>
+    </div>
+    <div class="empty" data-i18n="approvedNext">บัญชีนักวาดเปิดใช้งานแล้ว ส่วนระบบลงผลงาน จัดการตอน และบัญชีรายได้จะเชื่อมต่อในขั้นตอนถัดไป โดยจะไม่แสดงตัวเลขรายได้จนกว่าจะมีข้อมูลธุรกรรมจริง</div>
+    <div class="actions"><button class="btn btnline" id="signOutBtn" data-i18n="signOut">ออกจากระบบ</button></div>
+  </section>
+  <footer>A home for independent stories. · MoriPanel</footer>
+</main>
+<script>
+const SUPABASE_URL = "https://yuaygaimfhcbuppmojnq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null, lang = "th";
+const $ = id => document.getElementById(id);
+const words = {
+ th:{back:"กลับหน้าหลัก",lead:"พื้นที่สร้างสรรค์ผลงานและจัดการเรื่องราวของคุณ",signInTitle:"เข้าสู่ระบบก่อนใช้งาน",signInDesc:"ใช้บัญชี MoriPanel เดิมของคุณ ไม่ต้องสมัครบัญชีใหม่",signIn:"เข้าสู่ระบบ",applyTitle:"สมัครเป็นนักวาด",applyDesc:"กรอกข้อมูลเบื้องต้นเพื่อเปิดโหมดนักวาด ทีมงานจะตรวจสอบคำขอก่อนเปิดใช้งาน",penName:"นามปากกา",bio:"แนะนำตัวและแนวผลงาน",portfolio:"ลิงก์ผลงาน (ถ้ามี)",social:"ช่องทางติดตาม (ถ้ามี)",privacy:"ข้อมูลนี้ใช้ประกอบการพิจารณาสมัคร และจะไม่แสดงเป็นหน้าโปรไฟล์สาธารณะโดยอัตโนมัติ",submit:"ส่งใบสมัคร",whatYouCan:"ภายใน Creator Studio",whatDesc:"เมื่อเปิดใช้งานโหมดนักวาดแล้ว คุณจะสามารถจัดการสิ่งเหล่านี้ได้",f1:"สร้างผลงานใหม่",f1d:"ตั้งชื่อเรื่อง รายละเอียด ปก และหมวดหมู่",f2:"จัดการตอน",f2d:"เพิ่มตอน แก้ไขรายละเอียด และจัดลำดับตอน",f3:"รายได้และยอดขาย",f3d:"ดูข้อมูลรายได้เมื่อระบบชำระเงินเปิดใช้งาน",noFake:"ขณะนี้ยังไม่มีการแสดงยอดขายจำลองหรือรับชำระเงินจริง",pendingTitle:"ส่งใบสมัครแล้ว",pendingDesc:"คำขอเปิดโหมดนักวาดอยู่ระหว่างตรวจสอบ คุณยังไม่ต้องส่งใบสมัครซ้ำ",refresh:"ตรวจสอบสถานะอีกครั้ง",rejectedTitle:"ยังไม่สามารถเปิดโหมดนักวาดได้",rejectedDesc:"ใบสมัครนี้ยังไม่ได้รับการอนุมัติ หากต้องการสอบถามรายละเอียด โปรดติดต่อทีมงาน MoriPanel",studioTitle:"ภาพรวมผลงาน",studioDesc:"โหมดนักวาดของคุณเปิดใช้งานแล้ว",works:"ผลงานของฉัน",episodes:"จำนวนตอน",earnings:"รายได้และยอดขาย",approvedNext:"บัญชีนักวาดเปิดใช้งานแล้ว ส่วนระบบลงผลงาน จัดการตอน และบัญชีรายได้จะเชื่อมต่อในขั้นตอนถัดไป โดยจะไม่แสดงตัวเลขรายได้จนกว่าจะมีข้อมูลธุรกรรมจริง",signOut:"ออกจากระบบ"},
+ en:{back:"Home",lead:"A creative space to build and manage your stories.",signInTitle:"Sign in to continue",signInDesc:"Use your existing MoriPanel account. No new account is needed.",signIn:"Sign in",applyTitle:"Apply to become a creator",applyDesc:"Share a few details to request creator access. Applications are reviewed before activation.",penName:"Pen name",bio:"About you and your work",portfolio:"Portfolio link (optional)",social:"Social link (optional)",privacy:"This information is used for application review and will not automatically appear on your public profile.",submit:"Submit application",whatYouCan:"Inside Creator Studio",whatDesc:"Once creator mode is approved, you can manage:",f1:"Create a new work",f1d:"Set its title, description, cover and categories.",f2:"Manage episodes",f2d:"Add episodes, edit details and arrange their order.",f3:"Earnings and sales",f3d:"View earnings once payments are enabled.",noFake:"No simulated sales or real payments are enabled at this stage.",pendingTitle:"Application submitted",pendingDesc:"Your creator access request is being reviewed. You do not need to submit it again.",refresh:"Check status",rejectedTitle:"Creator access not approved yet",rejectedDesc:"This application has not been approved. Contact the MoriPanel team if you need more information.",studioTitle:"Works overview",studioDesc:"Your creator mode is now active.",works:"My works",episodes:"Episodes",earnings:"Earnings and sales",approvedNext:"Creator access is active. Work publishing, episode management and the earnings ledger will be connected in the next stage. No earnings figures will appear until real transaction data exists.",signOut:"Sign out"}
+};
+function setLang(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(words[lang][k])el.textContent=words[lang][k]});$("thBtn").classList.toggle("active",next==="th");$("enBtn").classList.toggle("active",next==="en")}
+$("thBtn").onclick=()=>setLang("th");$("enBtn").onclick=()=>setLang("en");
+function show(id){["loading","signedOut","application","pending","rejected","approved"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function message(text,kind=""){const el=$("formMessage");el.textContent=text;el.className="notice "+kind}
+async function loadState(){
+ show("loading");
+ const {data:{session},error:authError}=await db.auth.getSession();
+ if(authError||!session){show("signedOut");return}
+ currentUser=session.user;
+ const {data,error}=await db.from("creator_profiles").select("pen_name,status").eq("user_id",currentUser.id).maybeSingle();
+ if(error){show("application");$("applyForm").classList.add("hidden");$("appStatus").innerHTML='<div class="status bad">ยังเชื่อมต่อข้อมูล Creator Studio ไม่สำเร็จ กรุณาตรวจสอบว่ารัน SQL ตั้งค่าฐานข้อมูลแล้ว</div>';return}
+ if(!data){show("application");return}
+ $("pendingName").textContent="นามปากกา: "+data.pen_name;
+ if(data.status==="approved")show("approved");else if(data.status==="rejected")show("rejected");else show("pending");
+}
+$("applyForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser)return;
+ const btn=$("submitBtn");btn.disabled=true;message("กำลังส่งใบสมัคร...");
+ const payload={user_id:currentUser.id,pen_name:$("penName").value.trim(),bio:$("creatorBio").value.trim(),portfolio_url:$("portfolio").value.trim()||null,social_link:$("social").value.trim()||null};
+ const {error}=await db.from("creator_profiles").insert(payload);
+ btn.disabled=false;
+ if(error){message(error.code==="23505"?"บัญชีนี้ส่งใบสมัครแล้ว กรุณากดตรวจสอบสถานะอีกครั้ง":("ส่งใบสมัครไม่สำเร็จ: "+error.message),"bad");return}
+ $("applyForm").classList.add("hidden");$("appStatus").innerHTML='<div class="status warn">'+words[lang].pendingDesc+'</div>';show("pending");$("pendingName").textContent="นามปากกา: "+payload.pen_name;
+});
+$("refreshBtn").onclick=loadState;
+$("signOutBtn").onclick=async()=>{await db.auth.signOut();location.href="auth.html"};
+loadState();
+</script>
+</body>
+</html>
