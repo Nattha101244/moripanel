@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -7,12 +6,13 @@
 <title>Creator Studio | MoriPanel</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Itim&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
-  --black:#080E18;--navy:#14243B;--blue:#24639A;
-  --sky:#65B9E8;--gold:#D6AD55;--white:#F4F7FC;
-  --muted:#9EADC0;--panel:#101C2D;--border:#263B55;
-  --danger:#E87979;
+--black:#080E18;--navy:#14243B;--blue:#24639A;
+--sky:#65B9E8;--gold:#D6AD55;--white:#F4F7FC;
+--muted:#9EADC0;--panel:#101C2D;--border:#263B55;
+--danger:#E87979;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--black);color:var(--white);font-family:'Mali',sans-serif;min-height:100vh}
@@ -72,127 +72,214 @@ select option{background:var(--navy)}
 .small-btn.delete{color:var(--danger)}
 .empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
 .note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:15px}
+
+.episode-panel{display:none}
+.episode-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.episode-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0B1727;border:1px solid var(--border);border-radius:13px;padding:14px;margin-bottom:10px}
+.episode-info{min-width:0;flex:1}
+.episode-info h3{font-size:17px;overflow-wrap:anywhere}
+.episode-info p{font-size:12px;color:var(--muted);margin:5px 0}
+.episode-actions{display:flex;gap:7px;flex-wrap:wrap}
+.episode-form{display:none;border:1px solid var(--border);border-radius:16px;padding:20px;margin-top:18px;background:#0B1727}
+.page-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:16px}
+.page-card{background:#101C2D;border:1px solid var(--border);border-radius:12px;padding:8px;min-width:0}
+.page-card img{width:100%;height:170px;object-fit:contain;background:#080E18;border-radius:8px}
+.page-name{font-size:10px;color:var(--muted);overflow-wrap:anywhere;margin:6px 0}
+.page-buttons{display:flex;gap:4px;flex-wrap:wrap}
+.page-buttons button{flex:1;padding:6px 3px;font-size:11px}
+.file-label{display:inline-block;background:var(--blue);color:white;padding:10px 15px;border-radius:10px;cursor:pointer;font-size:12px}
+.selected-count{font-size:12px;color:var(--sky);margin-top:8px}
+.back-btn{margin-bottom:15px}
+.price-field{display:none}
 @media(max-width:650px){
- header{padding:0 14px}.logo{font-size:24px}
- main{margin-top:25px;padding-left:14px;padding-right:14px}
- .grid{grid-template-columns:1fr}.field.full{grid-column:auto}
- .panel{padding:17px}.work{align-items:flex-start;flex-wrap:wrap}
- .work-actions{width:100%}.user-label{display:none}
+header{padding:0 14px}.logo{font-size:24px}
+main{margin-top:25px;padding-left:14px;padding-right:14px}
+.grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+.panel{padding:17px}.work{align-items:flex-start;flex-wrap:wrap}
+.work-actions{width:100%}.user-label{display:none}
+.episode-item{align-items:flex-start;flex-direction:column}
+.episode-actions{width:100%}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <a class="logo" href="index.html">MoriPanel</a>
-  <div class="header-right">
-    <span class="user-label" id="userLabel"></span>
-    <button class="lang active" id="thBtn" onclick="setLang('th')">TH</button>
-    <button class="lang" id="enBtn" onclick="setLang('en')">EN</button>
-  </div>
+<a class="logo" href="index.html">MoriPanel</a>
+<div class="header-right">
+<span class="user-label" id="userLabel"></span>
+<button class="lang active" id="thBtn" onclick="setLang('th')">TH</button>
+<button class="lang" id="enBtn" onclick="setLang('en')">EN</button>
+</div>
 </header>
 
 <main>
-  <div class="heading">
-    <div>
-      <h1 data-i18n="title">Creator Studio</h1>
-      <div class="subtitle" data-i18n="subtitle">พื้นที่จัดการผลงานของคุณ</div>
-    </div>
-    <a href="index.html" class="btn ghost" style="text-decoration:none" data-i18n="home">กลับหน้าหลัก</a>
-  </div>
+<div class="heading">
+<div>
+<h1 data-i18n="title">Creator Studio</h1>
+<div class="subtitle" data-i18n="subtitle">พื้นที่จัดการผลงานของคุณ</div>
+</div>
+<a href="index.html" class="btn ghost" style="text-decoration:none" data-i18n="home">กลับหน้าหลัก</a>
+</div>
 
-  <section class="panel">
-    <h2 data-i18n="newWork">✦ เพิ่มผลงานใหม่</h2>
-    <form id="seriesForm">
-      <div class="grid">
-        <div class="field full">
-          <label data-i18n="seriesTitle">ชื่อเรื่อง *</label>
-          <input id="title" required maxlength="150">
-        </div>
+<section class="panel">
+<h2 data-i18n="newWork">✦ เพิ่มผลงานใหม่</h2>
+<form id="seriesForm">
+<div class="grid">
+<div class="field full">
+<label data-i18n="seriesTitle">ชื่อเรื่อง *</label>
+<input id="title" required maxlength="150">
+</div>
+<div class="field">
+<label data-i18n="penName">นามปากกา</label>
+<input id="penName" maxlength="100">
+</div>
+<div class="field">
+<label data-i18n="format">รูปแบบผลงาน *</label>
+<select id="format" required>
+<option value="manga" data-i18n="manga">มังงะขาวดำ</option>
+<option value="webtoon" data-i18n="webtoon">เว็บตูนสี</option>
+</select>
+</div>
+<div class="field">
+<label data-i18n="workLanguage">ภาษาของผลงาน</label>
+<select id="workLanguage">
+<option value="th">ไทย</option>
+<option value="en">English</option>
+<option value="ja">日本語</option>
+<option value="other" data-i18n="other">ภาษาอื่น</option>
+</select>
+</div>
+<div class="field">
+<label data-i18n="rating">ระดับเนื้อหา</label>
+<select id="rating">
+<option value="general" data-i18n="general">ทั่วไป</option>
+<option value="teen" data-i18n="teen">วัยรุ่น</option>
+<option value="18+">18+</option>
+</select>
+</div>
+<div class="field full">
+<label data-i18n="cover">รูปปกผลงาน *</label>
+<div class="upload-area">
+<div class="upload-icon">✦</div>
+<div data-i18n="uploadText">เลือกรูปปกจากอุปกรณ์ของคุณ</div>
+<label class="upload-button" for="coverFile" data-i18n="chooseFile">เลือกไฟล์รูปภาพ</label>
+<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="upload-help" data-i18n="uploadHelp">JPG, PNG หรือ WebP ขนาดไม่เกิน 5 MB</div>
+<div class="preview" id="coverPreview">
+<img id="previewImage" alt="Cover preview">
+<div class="preview-name" id="previewName"></div>
+<button type="button" class="remove-image" id="removeImage" data-i18n="removeImage">นำรูปออก</button>
+</div>
+</div>
+</div>
+<div class="field full">
+<label data-i18n="description">คำโปรย / เรื่องย่อ</label>
+<textarea id="description" maxlength="3000"></textarea>
+</div>
+<div class="field full">
+<label data-i18n="genres">หมวดหมู่ (เลือกได้หลายหมวด)</label>
+<div class="genres" id="genreList"></div>
+</div>
+<div class="field full">
+<label data-i18n="publishStatus">สถานะผลงาน</label>
+<select id="status">
+<option value="draft" data-i18n="draft">บันทึกเป็นฉบับร่าง</option>
+<option value="published" data-i18n="published">เผยแพร่ผลงาน</option>
+</select>
+</div>
+</div>
+<div class="actions">
+<button class="btn primary" type="submit" id="saveBtn" data-i18n="save">บันทึกผลงาน</button>
+<button class="btn ghost" type="reset" id="resetBtn" data-i18n="clear">ล้างข้อมูล</button>
+</div>
+<div class="status" id="formMessage" role="status"></div>
+</form>
+</section>
 
-        <div class="field">
-          <label data-i18n="penName">นามปากกา</label>
-          <input id="penName" maxlength="100">
-        </div>
+<section class="panel">
+<h2 data-i18n="myWorks">✦ ผลงานของฉัน</h2>
+<div class="status" id="listMessage"></div>
+<div class="list" id="seriesList">
+<div class="empty" data-i18n="loading">กำลังโหลดผลงาน...</div>
+</div>
+<p class="note" data-i18n="note">ผลงานที่เผยแพร่จะปรากฏในหน้า Explore เมื่อบันทึกสำเร็จ</p>
+</section>
 
-        <div class="field">
-          <label data-i18n="format">รูปแบบผลงาน *</label>
-          <select id="format" required>
-            <option value="manga" data-i18n="manga">มังงะขาวดำ</option>
-            <option value="webtoon" data-i18n="webtoon">เว็บตูนสี</option>
-          </select>
-        </div>
+<section class="panel episode-panel" id="episodePanel">
+<div class="episode-heading">
+<div>
+<h2 id="episodeSeriesTitle">จัดการตอน</h2>
+<div class="subtitle" id="episodeSeriesSubtitle"></div>
+</div>
+<button class="btn ghost" onclick="closeEpisodePanel()" data-i18n="backWorks">กลับไปผลงาน</button>
+</div>
 
-        <div class="field">
-          <label data-i18n="workLanguage">ภาษาของผลงาน</label>
-          <select id="workLanguage">
-            <option value="th">ไทย</option>
-            <option value="en">English</option>
-            <option value="ja">日本語</option>
-            <option value="other" data-i18n="other">ภาษาอื่น</option>
-          </select>
-        </div>
+<div class="actions" style="margin-top:0">
+<button class="btn primary" onclick="newEpisode()" data-i18n="addEpisode">+ เพิ่มตอนใหม่</button>
+</div>
 
-        <div class="field">
-          <label data-i18n="rating">ระดับเนื้อหา</label>
-          <select id="rating">
-            <option value="general" data-i18n="general">ทั่วไป</option>
-            <option value="teen" data-i18n="teen">วัยรุ่น</option>
-            <option value="18+">18+</option>
-          </select>
-        </div>
+<div class="status" id="episodeMessage"></div>
+<div id="episodeList" class="list"></div>
 
-        <div class="field full">
-          <label data-i18n="cover">รูปปกผลงาน *</label>
-          <div class="upload-area">
-            <div class="upload-icon">✦</div>
-            <div data-i18n="uploadText">เลือกรูปปกจากอุปกรณ์ของคุณ</div>
-            <label class="upload-button" for="coverFile" data-i18n="chooseFile">เลือกไฟล์รูปภาพ</label>
-            <input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-            <div class="upload-help" data-i18n="uploadHelp">JPG, PNG หรือ WebP ขนาดไม่เกิน 5 MB</div>
-            <div class="preview" id="coverPreview">
-              <img id="previewImage" alt="Cover preview">
-              <div class="preview-name" id="previewName"></div>
-              <button type="button" class="remove-image" id="removeImage" data-i18n="removeImage">นำรูปออก</button>
-            </div>
-          </div>
-        </div>
+<div class="episode-form" id="episodeFormBox">
+<h2 id="episodeFormTitle">เพิ่มตอนใหม่</h2>
+<form id="episodeForm">
+<input type="hidden" id="episodeId">
 
-        <div class="field full">
-          <label data-i18n="description">คำโปรย / เรื่องย่อ</label>
-          <textarea id="description" maxlength="3000"></textarea>
-        </div>
+<div class="grid">
+<div class="field">
+<label data-i18n="episodeNumber">หมายเลขตอน *</label>
+<input id="episodeNumber" type="number" min="1" step="1" required>
+</div>
+<div class="field">
+<label data-i18n="episodeTitle">ชื่อตอน *</label>
+<input id="episodeTitle" maxlength="200" required>
+</div>
+<div class="field full">
+<label data-i18n="episodeDescription">คำอธิบายตอน</label>
+<textarea id="episodeDescription" maxlength="3000"></textarea>
+</div>
+<div class="field">
+<label data-i18n="accessType">การเข้าถึง</label>
+<select id="accessType" onchange="togglePrice()">
+<option value="free" data-i18n="freeEpisode">อ่านฟรี</option>
+<option value="paid" data-i18n="paidEpisode">ใช้เหรียญ</option>
+</select>
+</div>
+<div class="field price-field" id="priceField">
+<label data-i18n="priceCoins">ราคาเหรียญ *</label>
+<input id="priceCoins" type="number" min="1" step="1" value="10">
+</div>
+<div class="field full">
+<label data-i18n="episodeStatus">สถานะตอน</label>
+<select id="episodeStatus">
+<option value="draft" data-i18n="saveDraft">บันทึกฉบับร่าง</option>
+<option value="published" data-i18n="publishEpisode">เผยแพร่ตอน</option>
+</select>
+</div>
+<div class="field full">
+<label data-i18n="pageImages">ไฟล์ภาพหน้าการ์ตูน *</label>
+<div class="upload-area">
+<div class="upload-icon">▧</div>
+<div data-i18n="pageUploadText">เลือกภาพหลายไฟล์พร้อมกันได้</div>
+<label for="pageFiles" class="file-label" data-i18n="choosePages">เลือกไฟล์ภาพ</label>
+<input id="pageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="upload-help" data-i18n="pageHelp">JPG, PNG หรือ WebP ขนาดไม่เกิน 10 MB ต่อภาพ</div>
+<div class="selected-count" id="selectedCount"></div>
+</div>
+<div id="pageList" class="page-list"></div>
+</div>
+</div>
 
-        <div class="field full">
-          <label data-i18n="genres">หมวดหมู่ (เลือกได้หลายหมวด)</label>
-          <div class="genres" id="genreList"></div>
-        </div>
-
-        <div class="field full">
-          <label data-i18n="publishStatus">สถานะผลงาน</label>
-          <select id="status">
-            <option value="draft" data-i18n="draft">บันทึกเป็นฉบับร่าง</option>
-            <option value="published" data-i18n="published">เผยแพร่ผลงาน</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn primary" type="submit" id="saveBtn" data-i18n="save">บันทึกผลงาน</button>
-        <button class="btn ghost" type="reset" id="resetBtn" data-i18n="clear">ล้างข้อมูล</button>
-      </div>
-      <div class="status" id="formMessage" role="status"></div>
-    </form>
-  </section>
-
-  <section class="panel">
-    <h2 data-i18n="myWorks">✦ ผลงานของฉัน</h2>
-    <div class="status" id="listMessage"></div>
-    <div class="list" id="seriesList">
-      <div class="empty" data-i18n="loading">กำลังโหลดผลงาน...</div>
-    </div>
-    <p class="note" data-i18n="note">ผลงานที่เผยแพร่จะปรากฏในหน้า Explore เมื่อบันทึกสำเร็จ การจัดการตอนจะพัฒนาในขั้นถัดไป</p>
-  </section>
+<div class="actions">
+<button type="submit" class="btn primary" id="episodeSaveBtn" data-i18n="saveEpisode">บันทึกตอน</button>
+<button type="button" class="btn ghost" onclick="cancelEpisodeForm()" data-i18n="cancel">ยกเลิก</button>
+</div>
+<div class="status" id="episodeFormMessage"></div>
+</form>
+</div>
+</section>
 </main>
 
 <script>
@@ -206,315 +293,679 @@ let selectedGenres=[];
 let selectedFile=null;
 let previewUrl=null;
 
+let activeSeries=null;
+let existingPages=[];
+let newPageFiles=[];
+let pagePreviewUrls=[];
+
 const genres=['Action','Fantasy','Romance','BL','GL','Comedy','Horror','Mystery','Drama','Slice of Life','Sci-fi','Historical','Isekai','Erotic/Mature 18+'];
 
 const genreNames={
- th:{Action:'แอ็กชัน',Fantasy:'แฟนตาซี',Romance:'โรแมนซ์',BL:'วาย (BL)',GL:'ยูริ (GL)',Comedy:'คอมเมดี้',Horror:'สยองขวัญ',Mystery:'ลึกลับ',Drama:'ดราม่า','Slice of Life':'ชีวิตประจำวัน','Sci-fi':'ไซไฟ',Historical:'ย้อนยุค',Isekai:'ต่างโลก','Erotic/Mature 18+':'เนื้อหาสำหรับผู้ใหญ่ 18+'},
- en:{}
+th:{Action:'แอ็กชัน',Fantasy:'แฟนตาซี',Romance:'โรแมนซ์',BL:'วาย (BL)',GL:'ยูริ (GL)',Comedy:'คอมเมดี้',Horror:'สยองขวัญ',Mystery:'ลึกลับ',Drama:'ดราม่า','Slice of Life':'ชีวิตประจำวัน','Sci-fi':'ไซไฟ',Historical:'ย้อนยุค',Isekai:'ต่างโลก','Erotic/Mature 18+':'เนื้อหาสำหรับผู้ใหญ่ 18+'},
+en:{}
 };
 
 const translations={
- th:{
- title:'Creator Studio',subtitle:'พื้นที่จัดการผลงานของคุณ',home:'กลับหน้าหลัก',
- newWork:'✦ เพิ่มผลงานใหม่',seriesTitle:'ชื่อเรื่อง *',penName:'นามปากกา',
- format:'รูปแบบผลงาน *',manga:'มังงะขาวดำ',webtoon:'เว็บตูนสี',
- workLanguage:'ภาษาของผลงาน',other:'ภาษาอื่น',rating:'ระดับเนื้อหา',
- general:'ทั่วไป',teen:'วัยรุ่น',cover:'รูปปกผลงาน *',
- uploadText:'เลือกรูปปกจากอุปกรณ์ของคุณ',chooseFile:'เลือกไฟล์รูปภาพ',
- uploadHelp:'JPG, PNG หรือ WebP ขนาดไม่เกิน 5 MB',
- removeImage:'นำรูปออก',description:'คำโปรย / เรื่องย่อ',
- genres:'หมวดหมู่ (เลือกได้หลายหมวด)',publishStatus:'สถานะผลงาน',
- draft:'บันทึกเป็นฉบับร่าง',published:'เผยแพร่ผลงาน',
- save:'บันทึกผลงาน',clear:'ล้างข้อมูล',myWorks:'✦ ผลงานของฉัน',
- loading:'กำลังโหลดผลงาน...',note:'ผลงานที่เผยแพร่จะปรากฏในหน้า Explore เมื่อบันทึกสำเร็จ การจัดการตอนจะพัฒนาในขั้นถัดไป',
- noWorks:'ยังไม่มีผลงาน เริ่มสร้างเรื่องแรกของคุณได้เลย',
- saveSuccess:'บันทึกผลงานเรียบร้อยแล้ว',saveError:'บันทึกไม่สำเร็จ กรุณาลองใหม่',
- loadError:'โหลดผลงานไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อ',
- delete:'ลบฉบับร่าง',confirmDelete:'ต้องการลบฉบับร่างนี้ใช่ไหม?',
- deleteSuccess:'ลบผลงานแล้ว',deleteError:'ลบไม่สำเร็จ',
- draftTag:'ฉบับร่าง',publishedTag:'เผยแพร่แล้ว',archivedTag:'เก็บถาวร',
- loginRequired:'กรุณาเข้าสู่ระบบก่อนใช้งาน',
- saving:'กำลังบันทึก...',loadingWorks:'กำลังโหลด...',
- invalidFile:'ไฟล์ไม่ถูกต้อง กรุณาเลือก JPG, PNG หรือ WebP',
- tooLarge:'รูปภาพต้องมีขนาดไม่เกิน 5 MB',
- uploadError:'อัปโหลดรูปไม่สำเร็จ กรุณาตรวจสอบ Storage และนโยบาย',
- uploadSuccess:'อัปโหลดรูปแล้ว กำลังบันทึกผลงาน...',
- uploading:'กำลังอัปโหลดรูปปก...'
- },
- en:{
- title:'Creator Studio',subtitle:'Manage your creative works',home:'Back to Home',
- newWork:'✦ Create a New Series',seriesTitle:'Series title *',
- penName:'Pen name',format:'Work format *',manga:'Black & white Manga',
- webtoon:'Color Webtoon',workLanguage:'Work language',other:'Other',
- rating:'Content rating',general:'General',teen:'Teen',
- cover:'Cover image *',uploadText:'Choose a cover image from your device',
- chooseFile:'Choose image file',uploadHelp:'JPG, PNG or WebP · Maximum 5 MB',
- removeImage:'Remove image',description:'Description / Synopsis',
- genres:'Genres (select multiple)',publishStatus:'Publication status',
- draft:'Save as draft',published:'Publish series',save:'Save series',
- clear:'Clear form',myWorks:'✦ My Works',loading:'Loading works...',
- note:'Published works will appear on Explore after saving. Episode management will be developed next.',
- noWorks:'No works yet. Create your first series!',
- saveSuccess:'Series saved successfully.',saveError:'Could not save. Please try again.',
- loadError:'Could not load works. Check your connection.',
- delete:'Delete draft',confirmDelete:'Delete this draft?',
- deleteSuccess:'Series deleted.',deleteError:'Could not delete.',
- draftTag:'Draft',publishedTag:'Published',archivedTag:'Archived',
- loginRequired:'Please log in first.',saving:'Saving...',loadingWorks:'Loading...',
- invalidFile:'Invalid file. Choose JPG, PNG or WebP.',
- tooLarge:'Image must be 5 MB or smaller.',
- uploadError:'Image upload failed. Check Storage and policies.',
- uploadSuccess:'Image uploaded. Saving your series...',
- uploading:'Uploading cover image...'
- }
+th:{
+title:'Creator Studio',subtitle:'พื้นที่จัดการผลงานของคุณ',home:'กลับหน้าหลัก',
+newWork:'✦ เพิ่มผลงานใหม่',seriesTitle:'ชื่อเรื่อง *',penName:'นามปากกา',
+format:'รูปแบบผลงาน *',manga:'มังงะขาวดำ',webtoon:'เว็บตูนสี',
+workLanguage:'ภาษาของผลงาน',other:'ภาษาอื่น',rating:'ระดับเนื้อหา',
+general:'ทั่วไป',teen:'วัยรุ่น',cover:'รูปปกผลงาน *',
+uploadText:'เลือกรูปปกจากอุปกรณ์ของคุณ',chooseFile:'เลือกไฟล์รูปภาพ',
+uploadHelp:'JPG, PNG หรือ WebP ขนาดไม่เกิน 5 MB',
+removeImage:'นำรูปออก',description:'คำโปรย / เรื่องย่อ',
+genres:'หมวดหมู่ (เลือกได้หลายหมวด)',publishStatus:'สถานะผลงาน',
+draft:'บันทึกเป็นฉบับร่าง',published:'เผยแพร่ผลงาน',
+save:'บันทึกผลงาน',clear:'ล้างข้อมูล',myWorks:'✦ ผลงานของฉัน',
+loading:'กำลังโหลดผลงาน...',note:'ผลงานที่เผยแพร่จะปรากฏในหน้า Explore เมื่อบันทึกสำเร็จ',
+noWorks:'ยังไม่มีผลงาน เริ่มสร้างเรื่องแรกของคุณได้เลย',
+saveSuccess:'บันทึกผลงานเรียบร้อยแล้ว',saveError:'บันทึกไม่สำเร็จ กรุณาลองใหม่',
+loadError:'โหลดผลงานไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อ',
+delete:'ลบฉบับร่าง',confirmDelete:'ต้องการลบฉบับร่างนี้ใช่ไหม?',
+deleteSuccess:'ลบผลงานแล้ว',deleteError:'ลบไม่สำเร็จ',
+draftTag:'ฉบับร่าง',publishedTag:'เผยแพร่แล้ว',archivedTag:'เก็บถาวร',
+loginRequired:'กรุณาเข้าสู่ระบบก่อนใช้งาน',
+invalidFile:'ไฟล์ไม่ถูกต้อง กรุณาเลือก JPG, PNG หรือ WebP',
+tooLarge:'รูปภาพต้องมีขนาดไม่เกิน 5 MB',
+uploadError:'อัปโหลดรูปไม่สำเร็จ กรุณาตรวจสอบ Storage และนโยบาย',
+uploading:'กำลังอัปโหลดรูปปก...',
+manageEpisodes:'จัดการตอน',backWorks:'กลับไปผลงาน',
+addEpisode:'+ เพิ่มตอนใหม่',episodeNumber:'หมายเลขตอน *',
+episodeTitle:'ชื่อตอน *',episodeDescription:'คำอธิบายตอน',
+accessType:'การเข้าถึง',freeEpisode:'อ่านฟรี',paidEpisode:'ใช้เหรียญ',
+priceCoins:'ราคาเหรียญ *',episodeStatus:'สถานะตอน',
+saveDraft:'บันทึกฉบับร่าง',publishEpisode:'เผยแพร่ตอน',
+pageImages:'ไฟล์ภาพหน้าการ์ตูน *',pageUploadText:'เลือกภาพหลายไฟล์พร้อมกันได้',
+choosePages:'เลือกไฟล์ภาพ',pageHelp:'JPG, PNG หรือ WebP ขนาดไม่เกิน 10 MB ต่อภาพ',
+saveEpisode:'บันทึกตอน',cancel:'ยกเลิก',episodeEmpty:'ยังไม่มีตอน กดเพิ่มตอนใหม่เพื่อเริ่มต้น',
+episodeLoadError:'โหลดรายการตอนไม่สำเร็จ',episodeSaveSuccess:'บันทึกตอนเรียบร้อยแล้ว',
+episodeSaveError:'บันทึกตอนไม่สำเร็จ',episodeDeleteConfirm:'ต้องการลบตอนนี้ใช่ไหม?',
+episodeDeleteSuccess:'ลบตอนเรียบร้อยแล้ว',episodeDeleteError:'ลบตอนไม่สำเร็จ',
+edit:'แก้ไข',deleteEpisode:'ลบตอน',free:'ฟรี',coins:'เหรียญ',
+publishedTagEpisode:'เผยแพร่แล้ว',draftTagEpisode:'ฉบับร่าง',
+selectAtLeastOne:'กรุณาเลือกภาพอย่างน้อย 1 ภาพ',
+invalidPage:'รองรับเฉพาะ JPG, PNG และ WebP',
+pageTooLarge:'ภาพแต่ละไฟล์ต้องมีขนาดไม่เกิน 10 MB',
+selectedFiles:'ไฟล์ที่เลือก',uploadingPages:'กำลังอัปโหลดภาพ...',
+pageUploadError:'อัปโหลดภาพไม่สำเร็จ',pageSaveError:'บันทึกข้อมูลภาพไม่สำเร็จ',
+moveUp:'ขึ้น',moveDown:'ลง',removePage:'ลบภาพ',
+numberExists:'หมายเลขตอนนี้ถูกใช้แล้ว',back:'กลับ'
+},
+en:{
+title:'Creator Studio',subtitle:'Manage your creative works',home:'Back to Home',
+newWork:'✦ Create a New Series',seriesTitle:'Series title *',
+penName:'Pen name',format:'Work format *',manga:'Black & white Manga',
+webtoon:'Color Webtoon',workLanguage:'Work language',other:'Other',
+rating:'Content rating',general:'General',teen:'Teen',
+cover:'Cover image *',uploadText:'Choose a cover image from your device',
+chooseFile:'Choose image file',uploadHelp:'JPG, PNG or WebP · Maximum 5 MB',
+removeImage:'Remove image',description:'Description / Synopsis',
+genres:'Genres (select multiple)',publishStatus:'Publication status',
+draft:'Save as draft',published:'Publish series',save:'Save series',
+clear:'Clear form',myWorks:'✦ My Works',loading:'Loading works...',
+note:'Published works will appear on Explore after saving.',
+noWorks:'No works yet. Create your first series!',
+saveSuccess:'Series saved successfully.',saveError:'Could not save. Please try again.',
+loadError:'Could not load works. Check your connection.',
+delete:'Delete draft',confirmDelete:'Delete this draft?',
+deleteSuccess:'Series deleted.',deleteError:'Could not delete.',
+draftTag:'Draft',publishedTag:'Published',archivedTag:'Archived',
+loginRequired:'Please log in first.',invalidFile:'Invalid file. Choose JPG, PNG or WebP.',
+tooLarge:'Image must be 5 MB or smaller.',uploadError:'Image upload failed. Check Storage and policies.',
+uploading:'Uploading cover image...',manageEpisodes:'Manage episodes',backWorks:'Back to works',
+addEpisode:'+ Add episode',episodeNumber:'Episode number *',episodeTitle:'Episode title *',
+episodeDescription:'Episode description',accessType:'Access type',freeEpisode:'Free',
+paidEpisode:'Paid with coins',priceCoins:'Coin price *',episodeStatus:'Episode status',
+saveDraft:'Save draft',publishEpisode:'Publish episode',pageImages:'Episode page images *',
+pageUploadText:'Select multiple images at once',choosePages:'Choose image files',
+pageHelp:'JPG, PNG or WebP · Maximum 10 MB each',saveEpisode:'Save episode',
+cancel:'Cancel',episodeEmpty:'No episodes yet. Add your first episode!',
+episodeLoadError:'Could not load episodes',episodeSaveSuccess:'Episode saved successfully',
+episodeSaveError:'Could not save episode',episodeDeleteConfirm:'Delete this episode?',
+episodeDeleteSuccess:'Episode deleted',episodeDeleteError:'Could not delete episode',
+edit:'Edit',deleteEpisode:'Delete episode',free:'Free',coins:'coins',
+publishedTagEpisode:'Published',draftTagEpisode:'Draft',selectAtLeastOne:'Please select at least one image',
+invalidPage:'Only JPG, PNG and WebP are supported',pageTooLarge:'Each image must be 10 MB or smaller',
+selectedFiles:'Selected files',uploadingPages:'Uploading images...',
+pageUploadError:'Image upload failed',pageSaveError:'Could not save image records',
+moveUp:'Up',moveDown:'Down',removePage:'Remove image',numberExists:'Episode number already exists',
+back:'Back'
+}
 };
 
 function t(key){return translations[currentLang][key]||translations.en[key]||key}
 
 function setLang(lang){
- currentLang=lang;
- localStorage.setItem('mori_lang',lang);
- document.documentElement.lang=lang;
- document.querySelectorAll('[data-i18n]').forEach(el=>{
-  const key=el.dataset.i18n;
-  if(translations[lang][key])el.textContent=translations[lang][key];
- });
- document.getElementById('thBtn').classList.toggle('active',lang==='th');
- document.getElementById('enBtn').classList.toggle('active',lang==='en');
- renderGenres();
- if(currentUser)loadSeries();
+currentLang=lang;
+localStorage.setItem('mori_lang',lang);
+document.documentElement.lang=lang;
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+const key=el.dataset.i18n;
+if(translations[lang][key])el.textContent=translations[lang][key];
+});
+document.getElementById('thBtn').classList.toggle('active',lang==='th');
+document.getElementById('enBtn').classList.toggle('active',lang==='en');
+renderGenres();
+if(currentUser)loadSeries();
+if(activeSeries)loadEpisodes();
 }
 
 function renderGenres(){
- const container=document.getElementById('genreList');
- container.innerHTML='';
- genres.forEach(genre=>{
-  const btn=document.createElement('button');
-  btn.type='button';
-  btn.className='genre'+(selectedGenres.includes(genre)?' selected':'');
-  btn.textContent=genreNames[currentLang][genre]||genre;
-  btn.addEventListener('click',()=>{
-   selectedGenres=selectedGenres.includes(genre)
-    ?selectedGenres.filter(g=>g!==genre)
-    :[...selectedGenres,genre];
-   renderGenres();
-  });
-  container.appendChild(btn);
- });
+const container=document.getElementById('genreList');
+container.innerHTML='';
+genres.forEach(genre=>{
+const btn=document.createElement('button');
+btn.type='button';
+btn.className='genre'+(selectedGenres.includes(genre)?' selected':'');
+btn.textContent=genreNames[currentLang][genre]||genre;
+btn.addEventListener('click',()=>{
+selectedGenres=selectedGenres.includes(genre)?selectedGenres.filter(g=>g!==genre):[...selectedGenres,genre];
+renderGenres();
+});
+container.appendChild(btn);
+});
 }
 
 function safeText(value){
- return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function clearPreview(){
- selectedFile=null;
- document.getElementById('coverFile').value='';
- document.getElementById('coverPreview').style.display='none';
- document.getElementById('previewImage').src='';
- document.getElementById('previewName').textContent='';
- if(previewUrl){
-  URL.revokeObjectURL(previewUrl);
-  previewUrl=null;
- }
+selectedFile=null;
+document.getElementById('coverFile').value='';
+document.getElementById('coverPreview').style.display='none';
+document.getElementById('previewImage').src='';
+document.getElementById('previewName').textContent='';
+if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
 }
 
 document.getElementById('coverFile').addEventListener('change',event=>{
- const file=event.target.files[0];
- const message=document.getElementById('formMessage');
- message.textContent='';
- if(!file)return;
-
- const allowed=['image/jpeg','image/png','image/webp'];
- if(!allowed.includes(file.type)){
-  message.textContent=t('invalidFile');
-  clearPreview();
-  return;
- }
- if(file.size>5*1024*1024){
-  message.textContent=t('tooLarge');
-  clearPreview();
-  return;
- }
-
- selectedFile=file;
- if(previewUrl)URL.revokeObjectURL(previewUrl);
- previewUrl=URL.createObjectURL(file);
- document.getElementById('previewImage').src=previewUrl;
- document.getElementById('previewName').textContent=file.name;
- document.getElementById('coverPreview').style.display='block';
+const file=event.target.files[0];
+const message=document.getElementById('formMessage');
+message.textContent='';
+if(!file)return;
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+message.textContent=t('invalidFile');clearPreview();return;
+}
+if(file.size>5*1024*1024){
+message.textContent=t('tooLarge');clearPreview();return;
+}
+selectedFile=file;
+if(previewUrl)URL.revokeObjectURL(previewUrl);
+previewUrl=URL.createObjectURL(file);
+document.getElementById('previewImage').src=previewUrl;
+document.getElementById('previewName').textContent=file.name;
+document.getElementById('coverPreview').style.display='block';
 });
 
 document.getElementById('removeImage').addEventListener('click',clearPreview);
 
 async function initialize(){
- setLang(currentLang);
- const {data,error}=await db.auth.getSession();
-
- if(error||!data.session){
-  document.getElementById('seriesList').innerHTML=
-   '<div class="empty">'+safeText(t('loginRequired'))+
-   ' <a href="auth.html" style="color:var(--sky)">เข้าสู่ระบบ / Log in</a></div>';
-  document.getElementById('formMessage').textContent=t('loginRequired');
-  document.getElementById('seriesForm').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);
-  return;
- }
-
- currentUser=data.session.user;
- document.getElementById('userLabel').textContent=currentUser.email||'';
- await loadSeries();
+setLang(currentLang);
+const {data,error}=await db.auth.getSession();
+if(error||!data.session){
+document.getElementById('seriesList').innerHTML='<div class="empty">'+safeText(t('loginRequired'))+' <a href="auth.html" style="color:var(--sky)">เข้าสู่ระบบ / Log in</a></div>';
+document.getElementById('formMessage').textContent=t('loginRequired');
+document.getElementById('seriesForm').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);
+return;
+}
+currentUser=data.session.user;
+document.getElementById('userLabel').textContent=currentUser.email||'';
+await loadSeries();
 }
 
 async function loadSeries(){
- if(!currentUser)return;
- const list=document.getElementById('seriesList');
- list.innerHTML='<div class="empty">'+safeText(t('loadingWorks'))+'</div>';
+if(!currentUser)return;
+const list=document.getElementById('seriesList');
+list.innerHTML='<div class="empty">'+safeText(t('loading'))+'</div>';
 
- const {data,error}=await db.from('series')
-  .select('*').eq('creator_id',currentUser.id)
-  .order('created_at',{ascending:false});
+const {data,error}=await db.from('series').select('*')
+.eq('creator_id',currentUser.id).order('created_at',{ascending:false});
 
- if(error){
-  console.error(error);
-  list.innerHTML='<div class="empty">'+safeText(t('loadError'))+'</div>';
-  return;
- }
- if(!data||data.length===0){
-  list.innerHTML='<div class="empty">'+safeText(t('noWorks'))+'</div>';
-  return;
- }
+if(error){
+console.error(error);list.innerHTML='<div class="empty">'+safeText(t('loadError'))+'</div>';return;
+}
+if(!data||!data.length){
+list.innerHTML='<div class="empty">'+safeText(t('noWorks'))+'</div>';return;
+}
 
- list.innerHTML='';
- data.forEach(work=>{
-  const item=document.createElement('article');
-  item.className='work';
-  const cover=work.cover_url
-   ?'<img class="cover" src="'+safeText(work.cover_url)+'" alt="">'
-   :'<div class="cover-placeholder">✦</div>';
-  const statusClass=work.status==='published'?'':work.status==='draft'?'draft':'archived';
-  const statusText=work.status==='published'?t('publishedTag'):work.status==='draft'?t('draftTag'):t('archivedTag');
-  const genreHtml=(work.genres||[]).map(g=>'<span class="pill">'+safeText(genreNames[currentLang][g]||g)+'</span>').join('');
-  const deleteButton=work.status==='draft'
-   ?'<button class="small-btn delete" data-delete="'+safeText(work.id)+'">'+safeText(t('delete'))+'</button>':'';
+list.innerHTML='';
+data.forEach(work=>{
+const item=document.createElement('article');
+item.className='work';
+const cover=work.cover_url?'<img class="cover" src="'+safeText(work.cover_url)+'" alt="">':'<div class="cover-placeholder">✦</div>';
+const statusClass=work.status==='published'?'':work.status==='draft'?'draft':'archived';
+const statusText=work.status==='published'?t('publishedTag'):work.status==='draft'?t('draftTag'):t('archivedTag');
+const genreHtml=(work.genres||[]).map(g=>'<span class="pill">'+safeText(genreNames[currentLang][g]||g)+'</span>').join('');
+const deleteButton=work.status==='draft'?'<button class="small-btn delete" data-delete="'+safeText(work.id)+'">'+safeText(t('delete'))+'</button>':'';
 
-  item.innerHTML=`
-   ${cover}
-   <div class="work-info">
-    <h3>${safeText(work.title)}</h3>
-    <p>${safeText(work.pen_name||'')}</p>
-    <span class="pill ${statusClass}">${safeText(statusText)}</span>
-    ${genreHtml}
-   </div>
-   <div class="work-actions">${deleteButton}</div>`;
-  list.appendChild(item);
- });
+item.innerHTML=`
+${cover}
+<div class="work-info">
+<h3>${safeText(work.title)}</h3>
+<p>${safeText(work.pen_name||'')}</p>
+<span class="pill ${statusClass}">${safeText(statusText)}</span>
+${genreHtml}
+</div>
+<div class="work-actions">
+<button class="small-btn" data-episodes="${safeText(work.id)}">${safeText(t('manageEpisodes'))}</button>
+${deleteButton}
+</div>`;
+list.appendChild(item);
+});
 
- list.querySelectorAll('[data-delete]').forEach(button=>{
-  button.addEventListener('click',()=>deleteDraft(button.dataset.delete));
- });
+list.querySelectorAll('[data-delete]').forEach(button=>button.addEventListener('click',()=>deleteDraft(button.dataset.delete)));
+list.querySelectorAll('[data-episodes]').forEach(button=>button.addEventListener('click',()=>openEpisodes(button.dataset.episodes)));
 }
 
 async function uploadCover(file){
- const extension=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';
- const path=currentUser.id+'/'+crypto.randomUUID()+'.'+extension;
-
- const {error}=await db.storage.from('series-covers').upload(path,file,{
-  contentType:file.type,
-  upsert:false
- });
-
- if(error)throw error;
-
- const {data}=db.storage.from('series-covers').getPublicUrl(path);
- return data.publicUrl;
+const extension=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';
+const path=currentUser.id+'/'+crypto.randomUUID()+'.'+extension;
+const {error}=await db.storage.from('series-covers').upload(path,file,{contentType:file.type,upsert:false});
+if(error)throw error;
+const {data}=db.storage.from('series-covers').getPublicUrl(path);
+return data.publicUrl;
 }
 
 document.getElementById('seriesForm').addEventListener('submit',async event=>{
- event.preventDefault();
- if(!currentUser)return;
+event.preventDefault();
+if(!currentUser)return;
+const title=document.getElementById('title').value.trim();
+if(!title)return;
+if(!selectedFile){document.getElementById('formMessage').textContent=t('invalidFile');return;}
 
- const title=document.getElementById('title').value.trim();
- if(!title)return;
+const button=document.getElementById('saveBtn');
+const message=document.getElementById('formMessage');
+button.disabled=true;message.textContent=t('uploading');
 
- if(!selectedFile){
-  document.getElementById('formMessage').textContent=t('invalidFile');
-  return;
- }
-
- const button=document.getElementById('saveBtn');
- const message=document.getElementById('formMessage');
- button.disabled=true;
- message.textContent=t('uploading');
-
- let coverUrl=null;
-
- try{
-  coverUrl=await uploadCover(selectedFile);
- }catch(error){
-  console.error('Cover upload error:',error);
-  message.textContent=t('uploadError');
-  button.disabled=false;
-  return;
- }
-
- message.textContent=t('uploadSuccess');
-
- const payload={
-  creator_id:currentUser.id,
-  title:title,
-  pen_name:document.getElementById('penName').value.trim(),
-  description:document.getElementById('description').value.trim(),
-  cover_url:coverUrl,
-  format:document.getElementById('format').value,
-  language:document.getElementById('workLanguage').value,
-  genres:selectedGenres,
-  content_rating:document.getElementById('rating').value,
-  status:document.getElementById('status').value,
-  updated_at:new Date().toISOString()
- };
-
- const {error}=await db.from('series').insert(payload);
-
- button.disabled=false;
-
- if(error){
-  console.error('Series save error:',error);
-  message.textContent=t('saveError');
-  return;
- }
-
- message.textContent=t('saveSuccess');
- document.getElementById('seriesForm').reset();
- selectedGenres=[];
- renderGenres();
- clearPreview();
- await loadSeries();
+try{
+const coverUrl=await uploadCover(selectedFile);
+const payload={
+creator_id:currentUser.id,title,
+pen_name:document.getElementById('penName').value.trim(),
+description:document.getElementById('description').value.trim(),
+cover_url:coverUrl,format:document.getElementById('format').value,
+language:document.getElementById('workLanguage').value,
+genres:selectedGenres,content_rating:document.getElementById('rating').value,
+status:document.getElementById('status').value,updated_at:new Date().toISOString()
+};
+const {error}=await db.from('series').insert(payload);
+if(error)throw error;
+message.textContent=t('saveSuccess');
+document.getElementById('seriesForm').reset();
+selectedGenres=[];renderGenres();clearPreview();await loadSeries();
+}catch(error){
+console.error(error);message.textContent=t('saveError');
+}finally{button.disabled=false;}
 });
 
 document.getElementById('resetBtn').addEventListener('click',()=>{
- selectedGenres=[];
- setTimeout(()=>{
-  renderGenres();
-  clearPreview();
-  document.getElementById('formMessage').textContent='';
- },0);
+selectedGenres=[];
+setTimeout(()=>{renderGenres();clearPreview();document.getElementById('formMessage').textContent='';},0);
 });
 
 async function deleteDraft(id){
- if(!confirm(t('confirmDelete')))return;
+if(!confirm(t('confirmDelete')))return;
+const {error}=await db.from('series').delete().eq('id',id).eq('creator_id',currentUser.id).eq('status','draft');
+if(error){console.error(error);document.getElementById('listMessage').textContent=t('deleteError');return;}
+document.getElementById('listMessage').textContent=t('deleteSuccess');
+await loadSeries();
+}
 
- const {error}=await db.from('series').delete()
-  .eq('id',id)
-  .eq('creator_id',currentUser.id)
-  .eq('status','draft');
+/* ===========================
+   EPISODE MANAGEMENT
+=========================== */
 
- if(error){
-  console.error(error);
-  document.getElementById('listMessage').textContent=t('deleteError');
-  return;
- }
- document.getElementById('listMessage').textContent=t('deleteSuccess');
- await loadSeries();
+async function openEpisodes(seriesId){
+const {data,error}=await db.from('series').select('*')
+.eq('id',seriesId).eq('creator_id',currentUser.id).single();
+if(error||!data){alert(t('loadError'));return;}
+
+activeSeries=data;
+document.getElementById('episodePanel').style.display='block';
+document.getElementById('episodeSeriesTitle').textContent=data.title;
+document.getElementById('episodeSeriesSubtitle').textContent=data.pen_name||'';
+document.getElementById('episodePanel').scrollIntoView({behavior:'smooth'});
+cancelEpisodeForm();
+await loadEpisodes();
+}
+
+function closeEpisodePanel(){
+document.getElementById('episodePanel').style.display='none';
+activeSeries=null;
+cancelEpisodeForm();
+}
+
+async function loadEpisodes(){
+if(!activeSeries)return;
+const list=document.getElementById('episodeList');
+list.innerHTML='<div class="empty">'+safeText(t('loading'))+'</div>';
+
+const {data,error}=await db.from('episodes').select('*')
+.eq('series_id',activeSeries.id)
+.eq('creator_id',currentUser.id)
+.order('episode_number',{ascending:true});
+
+if(error){
+console.error(error);list.innerHTML='<div class="empty">'+safeText(t('episodeLoadError'))+'</div>';return;
+}
+if(!data||!data.length){
+list.innerHTML='<div class="empty">'+safeText(t('episodeEmpty'))+'</div>';return;
+}
+
+list.innerHTML='';
+for(const ep of data){
+const item=document.createElement('article');
+item.className='episode-item';
+const status=ep.status==='published'?t('publishedTagEpisode'):t('draftTagEpisode');
+const access=ep.access_type==='paid'?`${ep.price_coins} ${t('coins')}`:t('free');
+
+item.innerHTML=`
+<div class="episode-info">
+<h3>ตอนที่ ${safeText(ep.episode_number)} : ${safeText(ep.title)}</h3>
+<p>${safeText(ep.description||'')}</p>
+<span class="pill">${safeText(access)}</span>
+<span class="pill ${ep.status==='draft'?'draft':''}">${safeText(status)}</span>
+</div>
+<div class="episode-actions">
+<button class="small-btn" data-edit-episode="${safeText(ep.id)}">${safeText(t('edit'))}</button>
+<button class="small-btn delete" data-delete-episode="${safeText(ep.id)}">${safeText(t('deleteEpisode'))}</button>
+</div>`;
+list.appendChild(item);
+}
+
+list.querySelectorAll('[data-edit-episode]').forEach(btn=>btn.addEventListener('click',()=>editEpisode(btn.dataset.editEpisode)));
+list.querySelectorAll('[data-delete-episode]').forEach(btn=>btn.addEventListener('click',()=>deleteEpisode(btn.dataset.deleteEpisode)));
+}
+
+async function newEpisode(){
+if(!activeSeries)return;
+cancelEpisodeForm();
+document.getElementById('episodeFormBox').style.display='block';
+document.getElementById('episodeFormTitle').textContent=t('addEpisode');
+
+const {data,error}=await db.from('episodes').select('episode_number')
+.eq('series_id',activeSeries.id).order('episode_number',{ascending:false}).limit(1);
+
+if(error){console.error(error);}
+document.getElementById('episodeNumber').value=data&&data.length?Number(data[0].episode_number)+1:1;
+document.getElementById('episodeStatus').value='draft';
+document.getElementById('episodeFormBox').scrollIntoView({behavior:'smooth'});
+}
+
+async function editEpisode(id){
+cancelEpisodeForm();
+const {data,error}=await db.from('episodes').select('*')
+.eq('id',id).eq('creator_id',currentUser.id).single();
+
+if(error||!data){alert(t('episodeLoadError'));return;}
+
+document.getElementById('episodeId').value=data.id;
+document.getElementById('episodeNumber').value=data.episode_number;
+document.getElementById('episodeTitle').value=data.title;
+document.getElementById('episodeDescription').value=data.description||'';
+document.getElementById('accessType').value=data.access_type;
+document.getElementById('priceCoins').value=data.price_coins||10;
+document.getElementById('episodeStatus').value=data.status;
+document.getElementById('episodeFormTitle').textContent=t('edit')+' · '+data.title;
+
+togglePrice();
+await loadExistingPages(data.id);
+
+document.getElementById('episodeFormBox').style.display='block';
+document.getElementById('episodeFormBox').scrollIntoView({behavior:'smooth'});
+}
+
+function togglePrice(){
+const paid=document.getElementById('accessType').value==='paid';
+document.getElementById('priceField').style.display=paid?'flex':'none';
+document.getElementById('priceCoins').required=paid;
+}
+
+function clearPagePreviews(){
+pagePreviewUrls.forEach(url=>URL.revokeObjectURL(url));
+pagePreviewUrls=[];
+}
+
+function cancelEpisodeForm(){
+document.getElementById('episodeForm').reset();
+document.getElementById('episodeId').value='';
+document.getElementById('episodeFormBox').style.display='none';
+document.getElementById('pageList').innerHTML='';
+document.getElementById('selectedCount').textContent='';
+document.getElementById('episodeFormMessage').textContent='';
+document.getElementById('pageFiles').value='';
+existingPages=[];
+newPageFiles=[];
+clearPagePreviews();
+togglePrice();
+}
+
+async function loadExistingPages(episodeId){
+existingPages=[];
+const {data,error}=await db.from('episode_pages').select('*')
+.eq('episode_id',episodeId).eq('creator_id',currentUser.id)
+.order('page_number',{ascending:true});
+
+if(error){console.error(error);return;}
+
+for(const page of (data||[])){
+const {data:signed,error:signedError}=await db.storage.from('episode-pages')
+.createSignedUrl(page.image_path,3600);
+existingPages.push({
+id:page.id,
+image_path:page.image_path,
+page_number:page.page_number,
+url:signedError?'':signed.signedUrl,
+isNew:false
+});
+}
+renderPages();
+}
+
+document.getElementById('pageFiles').addEventListener('change',event=>{
+const files=Array.from(event.target.files||[]);
+const valid=[];
+for(const file of files){
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+alert(t('invalidPage'));continue;
+}
+if(file.size>10*1024*1024){alert(t('pageTooLarge'));continue;}
+valid.push(file);
+}
+newPageFiles.push(...valid);
+document.getElementById('selectedCount').textContent=
+`${t('selectedFiles')}: ${newPageFiles.length}`;
+event.target.value='';
+renderPages();
+});
+
+function getAllPages(){
+return [
+...existingPages.map(p=>({...p})),
+...newPageFiles.map((file,index)=>({file,isNew:true,name:file.name,tempIndex:index}))
+];
+}
+
+function renderPages(){
+const container=document.getElementById('pageList');
+container.innerHTML='';
+const pages=getAllPages();
+
+pages.forEach((page,index)=>{
+const card=document.createElement('div');
+card.className='page-card';
+let url=page.url;
+if(page.isNew){
+url=URL.createObjectURL(page.file);
+pagePreviewUrls.push(url);
+}
+const name=page.isNew?page.file.name:('หน้า '+page.page_number);
+
+card.innerHTML=`
+<img src="${safeText(url||'')}" alt="Page ${index+1}">
+<div class="page-name">${index+1}. ${safeText(name)}</div>
+<div class="page-buttons">
+<button type="button" class="small-btn" data-up="${index}" ${index===0?'disabled':''}>↑</button>
+<button type="button" class="small-btn" data-down="${index}" ${index===pages.length-1?'disabled':''}>↓</button>
+<button type="button" class="small-btn delete" data-remove="${index}">×</button>
+</div>`;
+container.appendChild(card);
+});
+
+container.querySelectorAll('[data-up]').forEach(btn=>btn.addEventListener('click',()=>movePage(Number(btn.dataset.up),-1)));
+container.querySelectorAll('[data-down]').forEach(btn=>btn.addEventListener('click',()=>movePage(Number(btn.dataset.down),1)));
+container.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>removePage(Number(btn.dataset.remove))));
+}
+
+function movePage(index,direction){
+const pages=getAllPages();
+const target=index+direction;
+if(target<0||target>=pages.length)return;
+[pages[index],pages[target]]=[pages[target],pages[index]];
+existingPages=pages.filter(p=>!p.isNew);
+newPageFiles=pages.filter(p=>p.isNew).map(p=>p.file);
+clearPagePreviews();
+renderPages();
+}
+
+function removePage(index){
+const pages=getAllPages();
+pages.splice(index,1);
+existingPages=pages.filter(p=>!p.isNew);
+newPageFiles=pages.filter(p=>p.isNew).map(p=>p.file);
+clearPagePreviews();
+document.getElementById('selectedCount').textContent=`${t('selectedFiles')}: ${newPageFiles.length}`;
+renderPages();
+}
+
+function extensionFor(file){
+return file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';
+}
+
+async function uploadEpisodePage(file,episodeId){
+const path=currentUser.id+'/'+episodeId+'/'+crypto.randomUUID()+'.'+extensionFor(file);
+const {error}=await db.storage.from('episode-pages').upload(path,file,{
+contentType:file.type,upsert:false
+});
+if(error)throw error;
+return path;
+}
+
+async function saveEpisodePages(episodeId){
+const pages=getAllPages();
+if(!pages.length)throw new Error('NO_PAGES');
+
+const uploadedPaths=[];
+const finalRows=[];
+
+try{
+for(let i=0;i<pages.length;i++){
+const page=pages[i];
+let imagePath=page.image_path;
+
+if(page.isNew){
+imagePath=await uploadEpisodePage(page.file,episodeId);
+uploadedPaths.push(imagePath);
+}
+
+finalRows.push({
+episode_id:episodeId,
+creator_id:currentUser.id,
+page_number:i+1,
+image_path:imagePath
+});
+}
+
+const {data:oldRows,error:oldError}=await db.from('episode_pages')
+.select('id,image_path').eq('episode_id',episodeId).eq('creator_id',currentUser.id);
+
+if(oldError)throw oldError;
+
+const {error:deleteError}=await db.from('episode_pages')
+.delete().eq('episode_id',episodeId).eq('creator_id',currentUser.id);
+
+if(deleteError)throw deleteError;
+
+const {error:insertError}=await db.from('episode_pages').insert(finalRows);
+if(insertError){
+if(oldRows&&oldRows.length){
+await db.from('episode_pages').insert(oldRows.map((p,i)=>({
+episode_id:episodeId,creator_id:currentUser.id,
+page_number:i+1,image_path:p.image_path
+})));
+}
+throw insertError;
+}
+
+const retainedPaths=new Set(finalRows.map(p=>p.image_path));
+const removed=(oldRows||[]).map(p=>p.image_path).filter(path=>!retainedPaths.has(path));
+
+if(removed.length){
+const {error:removeError}=await db.storage.from('episode-pages').remove(removed);
+if(removeError)console.warn('Could not remove old page files',removeError);
+}
+
+}catch(error){
+if(uploadedPaths.length){
+await db.storage.from('episode-pages').remove(uploadedPaths);
+}
+throw error;
+}
+}
+
+document.getElementById('episodeForm').addEventListener('submit',async event=>{
+event.preventDefault();
+if(!activeSeries||!currentUser)return;
+
+const id=document.getElementById('episodeId').value;
+const number=Number(document.getElementById('episodeNumber').value);
+const title=document.getElementById('episodeTitle').value.trim();
+const access=document.getElementById('accessType').value;
+const price=access==='paid'?Number(document.getElementById('priceCoins').value):0;
+
+if(!number||number<1||!title)return;
+if(access==='paid'&&(!price||price<1))return;
+
+const pages=getAllPages();
+if(!pages.length){
+document.getElementById('episodeFormMessage').textContent=t('selectAtLeastOne');return;
+}
+
+const button=document.getElementById('episodeSaveBtn');
+const message=document.getElementById('episodeFormMessage');
+button.disabled=true;
+message.textContent=t('uploadingPages');
+
+let episodeId=id;
+
+try{
+const duplicateQuery=db.from('episodes').select('id')
+.eq('series_id',activeSeries.id).eq('episode_number',number);
+const {data:duplicate,error:duplicateError}=await duplicateQuery;
+
+if(duplicateError)throw duplicateError;
+if(duplicate&&duplicate.some(ep=>ep.id!==id)){
+message.textContent=t('numberExists');return;
+}
+
+const payload={
+series_id:activeSeries.id,
+creator_id:currentUser.id,
+episode_number:number,
+title,
+description:document.getElementById('episodeDescription').value.trim(),
+access_type:access,
+price_coins:price,
+status:document.getElementById('episodeStatus').value,
+updated_at:new Date().toISOString()
+};
+
+if(id){
+const {error}=await db.from('episodes').update(payload)
+.eq('id',id).eq('creator_id',currentUser.id);
+if(error)throw error;
+}else{
+const {data,error}=await db.from('episodes').insert(payload).select('id').single();
+if(error)throw error;
+episodeId=data.id;
+}
+
+await saveEpisodePages(episodeId);
+message.textContent=t('episodeSaveSuccess');
+cancelEpisodeForm();
+await loadEpisodes();
+
+}catch(error){
+console.error('Episode save error:',error);
+message.textContent=error.message==='NO_PAGES'?t('selectAtLeastOne'):t('episodeSaveError');
+}finally{
+button.disabled=false;
+}
+});
+
+async function deleteEpisode(id){
+if(!confirm(t('episodeDeleteConfirm')))return;
+
+const {data:pages,error:pageError}=await db.from('episode_pages')
+.select('image_path').eq('episode_id',id).eq('creator_id',currentUser.id);
+
+if(pageError){console.error(pageError);alert(t('episodeDeleteError'));return;}
+
+const {error}=await db.from('episodes').delete()
+.eq('id',id).eq('creator_id',currentUser.id);
+
+if(error){console.error(error);alert(t('episodeDeleteError'));return;}
+
+if(pages&&pages.length){
+const paths=pages.map(p=>p.image_path);
+const {error:storageError}=await db.storage.from('episode-pages').remove(paths);
+if(storageError)console.warn(storageError);
+}
+
+document.getElementById('episodeMessage').textContent=t('episodeDeleteSuccess');
+await loadEpisodes();
 }
 
 initialize();
