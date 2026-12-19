@@ -46,8 +46,6 @@ a { color:inherit;text-decoration:none; }
   margin:auto;
 }
 
-/* HEADER */
-
 header {
   position:sticky;
   top:0;
@@ -129,8 +127,6 @@ header {
   font-weight:700;
 }
 
-/* MAIN */
-
 main { padding:52px 0 80px; }
 
 .eyebrow {
@@ -153,8 +149,6 @@ h1 {
   line-height:1.9;
   margin:0;
 }
-
-/* SEARCH */
 
 .search-panel {
   margin-top:32px;
@@ -234,8 +228,6 @@ h1 {
 }
 
 .filter-spacer { flex:1; }
-
-/* SERIES */
 
 .section-head {
   display:flex;
@@ -347,8 +339,6 @@ h2 {
   border-radius:6px;
   padding:3px 7px;
 }
-
-/* EMPTY STATE */
 
 .state {
   grid-column:1/-1;
@@ -468,20 +458,20 @@ footer {
 
       <div class="filter-row" style="margin:0;gap:7px">
         <button class="chip active" data-genre="all" data-i18n="all">ทั้งหมด</button>
-        <button class="chip" data-genre="Action">Action</button>
-        <button class="chip" data-genre="Fantasy">Fantasy</button>
-        <button class="chip" data-genre="Romance">Romance</button>
-        <button class="chip" data-genre="BL">BL</button>
-        <button class="chip" data-genre="GL">GL</button>
-        <button class="chip" data-genre="Comedy">Comedy</button>
-        <button class="chip" data-genre="Horror">Horror</button>
-        <button class="chip" data-genre="Mystery">Mystery</button>
-        <button class="chip" data-genre="Drama">Drama</button>
-        <button class="chip" data-genre="Slice of Life">Slice of Life</button>
-        <button class="chip" data-genre="Sci-fi">Sci-fi</button>
-        <button class="chip" data-genre="Historical">Historical</button>
-        <button class="chip" data-genre="Isekai">Isekai</button>
-        <button class="chip" data-genre="Erotic/Mature 18+">18+</button>
+        <button class="chip" data-genre="Action" data-i18n-genre="Action">แอ็กชัน</button>
+        <button class="chip" data-genre="Fantasy" data-i18n-genre="Fantasy">แฟนตาซี</button>
+        <button class="chip" data-genre="Romance" data-i18n-genre="Romance">โรแมนซ์</button>
+        <button class="chip" data-genre="BL" data-i18n-genre="BL">วาย (BL)</button>
+        <button class="chip" data-genre="GL" data-i18n-genre="GL">ยูริ (GL)</button>
+        <button class="chip" data-genre="Comedy" data-i18n-genre="Comedy">คอมเมดี้</button>
+        <button class="chip" data-genre="Horror" data-i18n-genre="Horror">สยองขวัญ</button>
+        <button class="chip" data-genre="Mystery" data-i18n-genre="Mystery">ลึกลับ</button>
+        <button class="chip" data-genre="Drama" data-i18n-genre="Drama">ดราม่า</button>
+        <button class="chip" data-genre="Slice of Life" data-i18n-genre="Slice of Life">ชีวิตประจำวัน</button>
+        <button class="chip" data-genre="Sci-fi" data-i18n-genre="Sci-fi">ไซไฟ</button>
+        <button class="chip" data-genre="Historical" data-i18n-genre="Historical">ย้อนยุค</button>
+        <button class="chip" data-genre="Isekai" data-i18n-genre="Isekai">ต่างโลก</button>
+        <button class="chip" data-genre="Erotic/Mature 18+" data-i18n-genre="Erotic/Mature 18+">เนื้อหาสำหรับผู้ใหญ่ 18+</button>
       </div>
     </div>
 
@@ -498,7 +488,7 @@ footer {
 
       <select id="sort" class="select">
         <option value="newest" data-i18n="newest">ล่าสุด</option>
-        <option value="title" data-i18n="titleSort">ชื่อเรื่อง A–Z</option>
+        <option value="title" data-i18n="titleSort">ตามชื่อเรื่อง</option>
       </select>
     </div>
 
@@ -526,7 +516,6 @@ footer {
 
 <script>
 (() => {
-  // MoriPanel Supabase project
   const SUPABASE_URL = 'https://yuaygaimfhcbuppmojnq.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-';
 
@@ -534,6 +523,41 @@ footer {
     SUPABASE_URL,
     SUPABASE_KEY
   );
+
+  const genreNames = {
+    th: {
+      Action:'แอ็กชัน',
+      Fantasy:'แฟนตาซี',
+      Romance:'โรแมนซ์',
+      BL:'วาย (BL)',
+      GL:'ยูริ (GL)',
+      Comedy:'คอมเมดี้',
+      Horror:'สยองขวัญ',
+      Mystery:'ลึกลับ',
+      Drama:'ดราม่า',
+      'Slice of Life':'ชีวิตประจำวัน',
+      'Sci-fi':'ไซไฟ',
+      Historical:'ย้อนยุค',
+      Isekai:'ต่างโลก',
+      'Erotic/Mature 18+':'เนื้อหาสำหรับผู้ใหญ่ 18+'
+    },
+    en: {
+      Action:'Action',
+      Fantasy:'Fantasy',
+      Romance:'Romance',
+      BL:'BL',
+      GL:'GL',
+      Comedy:'Comedy',
+      Horror:'Horror',
+      Mystery:'Mystery',
+      Drama:'Drama',
+      'Slice of Life':'Slice of Life',
+      'Sci-fi':'Sci-fi',
+      Historical:'Historical',
+      Isekai:'Isekai',
+      'Erotic/Mature 18+':'18+'
+    }
+  };
 
   const translations = {
     th: {
@@ -550,7 +574,7 @@ footer {
       webtoon:'เว็บตูนสี',
       sortLabel:'เรียงตาม',
       newest:'ล่าสุด',
-      titleSort:'ชื่อเรื่อง A–Z',
+      titleSort:'ตามชื่อเรื่อง',
       allStories:'เรื่องราวทั้งหมด',
       loading:'กำลังค้นหาเรื่องราว...',
       noResults:'ยังไม่พบเรื่องที่ค้นหา',
@@ -558,7 +582,7 @@ footer {
       emptyTitle:'ยังไม่มีผลงานที่เผยแพร่',
       emptyText:'เมื่อมีผลงานเผยแพร่บน MoriPanel เรื่องราวจะปรากฏที่นี่',
       errorTitle:'โหลดผลงานไม่สำเร็จ',
-      errorText:'กรุณาลองใหม่อีกครั้งในภายหลัง',
+      errorText:'ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่อีกครั้ง',
       mangaTag:'มังงะขาวดำ',
       webtoonTag:'เว็บตูนสี',
       works:'เรื่อง'
@@ -586,7 +610,7 @@ footer {
       emptyTitle:'No published works yet',
       emptyText:'Published stories will appear here as they become available on MoriPanel.',
       errorTitle:'Could not load works',
-      errorText:'Please try again later.',
+      errorText:'Unable to load data. Please try again later.',
       mangaTag:'Manga · B&W',
       webtoonTag:'Webtoon · Color',
       works:'works'
@@ -608,6 +632,10 @@ footer {
 
   function t(key) {
     return translations[language][key] || key;
+  }
+
+  function getGenreName(genre) {
+    return genreNames[language][genre] || genre;
   }
 
   function escapeHTML(value) {
@@ -643,6 +671,10 @@ footer {
       el.placeholder = t(el.dataset.i18nPlaceholder);
     });
 
+    document.querySelectorAll('[data-i18n-genre]').forEach(el => {
+      el.textContent = getGenreName(el.dataset.i18nGenre);
+    });
+
     render();
   }
 
@@ -657,7 +689,7 @@ footer {
   function showState(title, message, icon='✦') {
     grid.innerHTML = `
       <div class="state">
-        <div class="state-icon">${icon}</div>
+        <div class="state-icon">${escapeHTML(icon)}</div>
         <h3>${escapeHTML(title)}</h3>
         <p>${escapeHTML(message)}</p>
       </div>
@@ -736,7 +768,7 @@ footer {
       const genres = (
         Array.isArray(item.genres) ? item.genres : []
       ).slice(0,3).map(g =>
-        `<span class="genre">${escapeHTML(g)}</span>`
+        `<span class="genre">${escapeHTML(getGenreName(g))}</span>`
       ).join('');
 
       return `
@@ -795,7 +827,7 @@ footer {
       console.error('MoriPanel Explore:', error);
       showState(
         t('errorTitle'),
-        `${t('errorText')} (${error.message})`,
+        t('errorText'),
         '!'
       );
       return;
