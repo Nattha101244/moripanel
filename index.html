@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="th">
 <head>
@@ -6,9 +7,11 @@
 <meta name="theme-color" content="#080E18">
 <meta name="description" content="MoriPanel — A home for independent stories.">
 <title>MoriPanel — A home for independent stories</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Itim&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
  --black:#080E18;--navy:#14243B;--blue:#24639A;--sky:#65B9E8;--gold:#D6AD55;
@@ -28,8 +31,8 @@ button{font:inherit}
 .bg:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#9bdfff 1px,transparent 1px);background-size:47px 47px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(101,185,232,.035) 48%,transparent 67%);pointer-events:none}
 .wrap{width:min(1160px,calc(100% - 42px));margin:auto}
-header{height:82px;position:sticky;top:0;z-index:20;background:rgba(8,14,24,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.navbar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}
+header{min-height:82px;position:sticky;top:0;z-index:20;background:rgba(8,14,24,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.navbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--latin);font-size:1.8rem;font-weight:800;letter-spacing:.01em;color:var(--gold);white-space:nowrap;text-shadow:0 0 24px rgba(214,173,85,.16)}
 .logo-icon{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;color:var(--sky);font-family:var(--latin);font-size:1.45rem;background:linear-gradient(145deg,rgba(36,99,154,.55),rgba(20,36,59,.9));border:1px solid rgba(101,185,232,.45);box-shadow:0 0 22px rgba(101,185,232,.13)}
 .navlinks{display:flex;align-items:center;gap:24px;color:#C0CCDA;font-size:.92rem}
@@ -40,6 +43,12 @@ header{height:82px;position:sticky;top:0;z-index:20;background:rgba(8,14,24,.82)
 .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 21px;border-radius:999px;font-family:var(--thai);font-weight:700;transition:.25s;border:1px solid transparent}
 .nav-cta{color:#101827;background:linear-gradient(110deg,#E7CB88,#D6AD55);box-shadow:0 5px 22px rgba(214,173,85,.16)}
 .nav-cta:hover,.btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(214,173,85,.27)}
+.account-nav{display:none;align-items:center;gap:9px}
+.account-profile{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid rgba(101,185,232,.35);border-radius:999px;background:rgba(20,36,59,.8);color:#BCEBFC;font-weight:700}
+.account-avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#24639A;color:white;overflow:hidden}
+.account-avatar img{width:100%;height:100%;object-fit:cover}
+.logout-btn{padding:9px 13px;border-radius:999px;border:1px solid rgba(101,185,232,.3);background:rgba(20,36,59,.8);color:#DCEBFA;cursor:pointer}
+.logout-btn:hover{background:rgba(36,99,154,.35)}
 .hero{min-height:650px;display:grid;align-items:center;padding:74px 0 78px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
 .kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.84rem;font-weight:700;letter-spacing:.06em}
@@ -57,11 +66,7 @@ h1 .gradient{background:linear-gradient(100deg,#F1DDA7 4%,#D6AD55 37%,#65B9E8 78
 .ring{width:360px;height:360px;position:absolute;border:1px solid rgba(101,185,232,.25);border-radius:50%;box-shadow:0 0 75px rgba(36,99,154,.13),inset 0 0 55px rgba(36,99,154,.08)}
 .ring:before,.ring:after{content:"";position:absolute;inset:24px;border:1px solid rgba(214,173,85,.2);border-radius:50%}
 .ring:after{inset:52px;border-color:rgba(101,185,232,.16)}
-.book{width:250px;height:350px;position:relative;z-index:2;border-radius:8px 19px 19px 8px;border:1px solid rgba(214,173,85,.7);overflow:hidden;transform:rotate(5deg);background:
- radial-gradient(ellipse at 50% 34%,rgba(101,185,232,.55),transparent 25%),
- radial-gradient(ellipse at 50% 80%,rgba(36,99,154,.7),transparent 48%),
- linear-gradient(145deg,#193858,#091321 75%);
- box-shadow:22px 28px 70px #0009,0 0 55px rgba(101,185,232,.14)}
+.book{width:250px;height:350px;position:relative;z-index:2;border-radius:8px 19px 19px 8px;border:1px solid rgba(214,173,85,.7);overflow:hidden;transform:rotate(5deg);background:radial-gradient(ellipse at 50% 34%,rgba(101,185,232,.55),transparent 25%),radial-gradient(ellipse at 50% 80%,rgba(36,99,154,.7),transparent 48%),linear-gradient(145deg,#193858,#091321 75%);box-shadow:22px 28px 70px #0009,0 0 55px rgba(101,185,232,.14)}
 .book:before{content:"";position:absolute;inset:12px;border:1px solid rgba(214,173,85,.38);border-radius:4px 12px 12px 4px}
 .book-moon{position:absolute;width:135px;height:135px;left:57px;top:64px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#E6F8FF,#65B9E8 28%,#24639A 63%,transparent 74%);filter:drop-shadow(0 0 25px rgba(101,185,232,.6))}
 .book-stars{position:absolute;inset:0;color:#E8D49C;font-size:14px}
@@ -92,86 +97,327 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-11px) rotate(3deg)}}
 @media(prefers-reduced-motion:no-preference){.book{animation:floaty 7s ease-in-out infinite}}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:8px}.hero{padding:65px 0 40px}.visual{height:410px}.creator{grid-template-columns:1fr}.creator .btn{justify-self:start}}
-@media(max-width:600px){header{height:70px}.wrap{width:calc(100% - 32px)}.logo{font-size:1.5rem}.logo-icon{width:33px;height:33px}.navlinks a:not(.nav-cta){display:none}.nav-cta{font-size:.78rem;padding:8px 13px}.hero{padding-top:54px}.hero-copy{font-size:.94rem}.visual{height:340px}.ring{width:275px;height:275px}.book{width:190px;height:270px}.book-moon{width:105px;height:105px;left:42px;top:49px}.book-title{font-size:1.6rem;bottom:48px}.book-sub{bottom:25px;font-size:.48rem}.float{font-size:.68rem;padding:8px 11px}.float.a{top:32px;right:-3px}.float.b{bottom:31px;left:-3px}.section-head{display:block}.section-desc{margin-top:9px}.creator{padding:25px 21px}section{padding:48px 0}.library{padding:38px 18px}}
+@media(max-width:700px){
+ header{min-height:70px}
+ .navbar{min-height:70px;gap:8px}
+ .wrap{width:calc(100% - 32px)}
+ .logo{font-size:1.5rem}
+ .logo-icon{width:33px;height:33px}
+ .navlinks{gap:8px}
+ .navlinks>a:not(.nav-cta){display:none}
+ .nav-cta{font-size:.72rem;padding:8px 10px}
+ .lang-switch button{padding:4px 7px}
+ .account-nav{gap:5px}
+ .account-profile{padding:5px 8px;font-size:.75rem}
+ .account-avatar{width:27px;height:27px}
+ .logout-btn{font-size:.7rem;padding:7px}
+ .hero{padding-top:54px}
+ .hero-copy{font-size:.94rem}
+ .visual{height:340px}
+ .ring{width:275px;height:275px}
+ .book{width:190px;height:270px}
+ .book-moon{width:105px;height:105px;left:42px;top:49px}
+ .book-title{font-size:1.6rem;bottom:48px}
+ .book-sub{bottom:25px;font-size:.48rem}
+ .float{font-size:.68rem;padding:8px 11px}
+ .float.a{top:32px;right:-3px}
+ .float.b{bottom:31px;left:-3px}
+ .section-head{display:block}
+ .section-desc{margin-top:9px}
+ .creator{padding:25px 21px}
+ section{padding:48px 0}
+ .library{padding:38px 18px}
+}
 </style>
 </head>
+
 <body>
 <div class="bg"></div>
-<header><div class="wrap navbar">
- <a class="logo" href="index.html"><span class="logo-icon">M</span><span>MoriPanel</span></a>
- <nav class="navlinks"><a href="#explore" data-i18n="navExplore">สำรวจเรื่องราว</a><a href="#creators" data-i18n="navCreators">สำหรับนักวาด</a><div class="lang-switch" aria-label="Choose language"><button type="button" class="active" data-lang="th" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="nav-cta" href="auth.html" data-i18n="navLogin">เข้าสู่ระบบ / สมัครสมาชิก ↗</a></nav>
-</div></header>
+
+<header>
+ <div class="wrap navbar">
+  <a class="logo" href="index.html">
+   <span class="logo-icon">M</span>
+   <span>MoriPanel</span>
+  </a>
+
+  <nav class="navlinks">
+   <a href="#explore" data-i18n="navExplore">สำรวจเรื่องราว</a>
+   <a href="#creators" data-i18n="navCreators">สำหรับนักวาด</a>
+
+   <div class="lang-switch" aria-label="Choose language">
+    <button type="button" class="active" data-lang="th" aria-pressed="true">TH</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+   </div>
+
+   <a class="nav-cta" id="loginNav" href="auth.html" data-i18n="navLogin">
+    เข้าสู่ระบบ / สมัครสมาชิก ↗
+   </a>
+
+   <div class="account-nav" id="accountNav">
+    <a href="profile.html" class="account-profile">
+     <span class="account-avatar" id="accountAvatar">M</span>
+     <span id="accountName">บัญชีของฉัน</span>
+    </a>
+    <button type="button" class="logout-btn" id="logoutBtn">ออกจากระบบ</button>
+   </div>
+  </nav>
+ </div>
+</header>
+
 <main>
- <section class="hero"><div class="wrap hero-grid">
-  <div>
-   <div class="kicker" data-i18n="kicker">A home for independent stories</div>
-   <h1><span data-i18n="heroLine1">ทุกเรื่องราว</span><br><span class="gradient" data-i18n="heroLine2">มีเวทมนตร์ในแบบของตัวเอง</span></h1>
-   <p class="hero-copy" data-i18n="heroCopy">ค้นพบมังงะและเว็บตูนต้นฉบับจากนักวาดอิสระ หรือเริ่มต้นสร้างโลกใบใหม่ในแบบของคุณเอง เพราะทุกเรื่องเล่าคู่ควรกับพื้นที่ที่จะเติบโต</p>
-   <div class="actions"><a class="btn btn-gold" href="#explore"><span data-i18n="discover">ค้นพบเรื่องราว</span> <span>✦</span></a><a class="btn btn-blue" href="auth.html" data-i18n="join">เข้าร่วม MoriPanel</a></div>
-   <div class="hero-small"><i></i> <span data-i18n="heroSmall">พื้นที่สำหรับนักอ่านและนักสร้างสรรค์</span></div>
+ <section class="hero">
+  <div class="wrap hero-grid">
+   <div>
+    <div class="kicker" data-i18n="kicker">A home for independent stories</div>
+    <h1>
+     <span data-i18n="heroLine1">ทุกเรื่องราว</span><br>
+     <span class="gradient" data-i18n="heroLine2">มีเวทมนตร์ในแบบของตัวเอง</span>
+    </h1>
+    <p class="hero-copy" data-i18n="heroCopy">
+     ค้นพบมังงะและเว็บตูนต้นฉบับจากนักวาดอิสระ หรือเริ่มต้นสร้างโลกใบใหม่ในแบบของคุณเอง เพราะทุกเรื่องเล่าคู่ควรกับพื้นที่ที่จะเติบโต
+    </p>
+    <div class="actions">
+     <a class="btn btn-gold" href="#explore">
+      <span data-i18n="discover">ค้นพบเรื่องราว</span><span>✦</span>
+     </a>
+     <a class="btn btn-blue" id="joinButton" href="auth.html" data-i18n="join">เข้าร่วม MoriPanel</a>
+    </div>
+    <div class="hero-small">
+     <i></i>
+     <span data-i18n="heroSmall">พื้นที่สำหรับนักอ่านและนักสร้างสรรค์</span>
+    </div>
+   </div>
+
+   <div class="visual" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="spark one"></div>
+    <div class="spark two"></div>
+    <div class="book">
+     <div class="book-moon"></div>
+     <div class="book-stars">✦　　·　✧<br>　·　✦　　·</div>
+     <div class="book-title">MORI<br>PANEL</div>
+     <div class="book-sub">STORIES BEYOND LIMITS</div>
+    </div>
+    <div class="float a">✦ Discover new worlds</div>
+    <div class="float b">✧ Create your story</div>
+   </div>
   </div>
-  <div class="visual" aria-hidden="true">
-   <div class="ring"></div><div class="spark one"></div><div class="spark two"></div>
-   <div class="book"><div class="book-moon"></div><div class="book-stars">✦　　·　✧<br>　·　✦　　·</div><div class="book-title">MORI<br>PANEL</div><div class="book-sub">STORIES BEYOND LIMITS</div></div>
-   <div class="float a">✦ Discover new worlds</div><div class="float b">✧ Create your story</div>
+ </section>
+
+ <section id="explore">
+  <div class="wrap">
+   <div class="section-head">
+    <div>
+     <div class="overline" data-i18n="libraryLabel">THE LIBRARY</div>
+     <h2 data-i18n="libraryTitle">สำรวจเรื่องราว</h2>
+    </div>
+    <p class="section-desc" data-i18n="libraryDesc">
+     เปิดประตูสู่โลกของมังงะและเว็บตูนหลากหลายแนว ทั้งภาษาไทยและภาษาอังกฤษ
+    </p>
+   </div>
+
+   <div class="library">
+    <div class="library-icon">✧</div>
+    <h3 data-i18n="emptyTitle">ชั้นหนังสือของเรากำลังรอเรื่องแรกอยู่</h3>
+    <p data-i18n="emptyCopy">
+     ตอนนี้ MoriPanel ยังไม่มีผลงานเผยแพร่ เมื่อมีนักวาดเข้าร่วมและลงผลงาน เรื่องราวใหม่ ๆ จะปรากฏที่นี่
+    </p>
+   </div>
   </div>
- </div></section>
- <section id="explore"><div class="wrap">
-  <div class="section-head"><div><div class="overline" data-i18n="libraryLabel">THE LIBRARY</div><h2 data-i18n="libraryTitle">สำรวจเรื่องราว</h2></div><p class="section-desc" data-i18n="libraryDesc">เปิดประตูสู่โลกของมังงะและเว็บตูนหลากหลายแนว ทั้งภาษาไทยและภาษาอังกฤษ</p></div>
-  <div class="library"><div class="library-icon">✧</div><h3 data-i18n="emptyTitle">ชั้นหนังสือของเรากำลังรอเรื่องแรกอยู่</h3><p data-i18n="emptyCopy">ตอนนี้ MoriPanel ยังไม่มีผลงานเผยแพร่ เมื่อมีนักวาดเข้าร่วมและลงผลงาน เรื่องราวใหม่ ๆ จะปรากฏที่นี่</p></div>
- </div></section>
- <section id="creators"><div class="wrap"><div class="creator">
-  <div><div class="overline" data-i18n="creatorLabel">FOR INDEPENDENT CREATORS</div><h2 data-i18n="creatorTitle">จินตนาการของคุณ ควรมีบ้านเป็นของตัวเอง</h2><p data-i18n="creatorCopy">ไม่ว่าคุณจะวาดมังงะขาวดำหรือเว็บตูนสี MoriPanel อยากเป็นพื้นที่ให้คุณเผยแพร่ผลงาน สร้างกลุ่มผู้อ่าน และเติบโตไปพร้อมกับเรื่องราวที่คุณรัก</p><div class="tags"><span class="tag">มังงะ</span><span class="tag">เว็บตูน</span><span class="tag">BL · GL · LGBTQ+</span><span class="tag">ไทย · English</span></div></div>
-  <a class="btn btn-blue" href="creator.html" data-i18n="creatorButton">สมัครเป็นนักวาด ↗</a>
- </div></div></section>
+ </section>
+
+ <section id="creators">
+  <div class="wrap">
+   <div class="creator">
+    <div>
+     <div class="overline" data-i18n="creatorLabel">FOR INDEPENDENT CREATORS</div>
+     <h2 data-i18n="creatorTitle">จินตนาการของคุณ ควรมีบ้านเป็นของตัวเอง</h2>
+     <p data-i18n="creatorCopy">
+      ไม่ว่าคุณจะวาดมังงะขาวดำหรือเว็บตูนสี MoriPanel อยากเป็นพื้นที่ให้คุณเผยแพร่ผลงาน สร้างกลุ่มผู้อ่าน และเติบโตไปพร้อมกับเรื่องราวที่คุณรัก
+     </p>
+     <div class="tags">
+      <span class="tag">มังงะ</span>
+      <span class="tag">เว็บตูน</span>
+      <span class="tag">BL · GL · LGBTQ+</span>
+      <span class="tag">ไทย · English</span>
+     </div>
+    </div>
+    <a class="btn btn-blue" href="creator.html" data-i18n="creatorButton">สมัครเป็นนักวาด ↗</a>
+   </div>
+  </div>
+ </section>
 </main>
-<footer><div class="wrap foot"><span class="foot-brand">MoriPanel</span><span>A home for independent stories. · พื้นที่ของเรื่องเล่าอิสระ</span><span>© 2026 MoriPanel</span></div></footer>
+
+<footer>
+ <div class="wrap foot">
+  <span class="foot-brand">MoriPanel</span>
+  <span>A home for independent stories. · พื้นที่ของเรื่องเล่าอิสระ</span>
+  <span>© 2026 MoriPanel</span>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const SUPABASE_URL = "https://yuaygaimfhcbuppmojnq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
+
 const translations = {
-  th: {
-    navExplore:"สำรวจเรื่องราว", navCreators:"สำหรับนักวาด", navLogin:"เข้าสู่ระบบ / สมัครสมาชิก ↗",
-    kicker:"A home for independent stories", heroLine1:"ทุกเรื่องราว", heroLine2:"มีเวทมนตร์ในแบบของตัวเอง",
-    heroCopy:"ค้นพบมังงะและเว็บตูนต้นฉบับจากนักวาดอิสระ หรือเริ่มต้นสร้างโลกใบใหม่ในแบบของคุณเอง เพราะทุกเรื่องเล่าคู่ควรกับพื้นที่ที่จะเติบโต",
-    discover:"ค้นพบเรื่องราว", join:"เข้าร่วม MoriPanel", heroSmall:"พื้นที่สำหรับนักอ่านและนักสร้างสรรค์",
-    libraryLabel:"THE LIBRARY", libraryTitle:"สำรวจเรื่องราว",
-    libraryDesc:"เปิดประตูสู่โลกของมังงะและเว็บตูนหลากหลายแนว ทั้งภาษาไทยและภาษาอังกฤษ",
-    emptyTitle:"ชั้นหนังสือของเรากำลังรอเรื่องแรกอยู่",
-    emptyCopy:"ตอนนี้ MoriPanel ยังไม่มีผลงานเผยแพร่ เมื่อมีนักวาดเข้าร่วมและลงผลงาน เรื่องราวใหม่ ๆ จะปรากฏที่นี่",
-    creatorLabel:"FOR INDEPENDENT CREATORS", creatorTitle:"จินตนาการของคุณ ควรมีบ้านเป็นของตัวเอง",
-    creatorCopy:"ไม่ว่าคุณจะวาดมังงะขาวดำหรือเว็บตูนสี MoriPanel อยากเป็นพื้นที่ให้คุณเผยแพร่ผลงาน สร้างกลุ่มผู้อ่าน และเติบโตไปพร้อมกับเรื่องราวที่คุณรัก",
-    creatorButton:"สมัครเป็นนักวาด ↗"
-  },
-  en: {
-    navExplore:"Explore stories", navCreators:"For creators", navLogin:"Log in / Sign up ↗",
-    kicker:"A home for independent stories", heroLine1:"Every story", heroLine2:"has its own kind of magic",
-    heroCopy:"Discover original manga and webtoons by independent artists, or start building a new world of your own. Every story deserves a place to grow.",
-    discover:"Discover stories", join:"Join MoriPanel", heroSmall:"A home for readers and creators",
-    libraryLabel:"THE LIBRARY", libraryTitle:"Explore stories",
-    libraryDesc:"Step into a world of original manga and webtoons across genres, in Thai and English.",
-    emptyTitle:"Our library is waiting for its first story",
-    emptyCopy:"MoriPanel is just getting started. New stories will appear here as creators join and publish their work.",
-    creatorLabel:"FOR INDEPENDENT CREATORS", creatorTitle:"Your imagination deserves a home of its own",
-    creatorCopy:"Whether you create black-and-white manga or full-colour webtoons, MoriPanel is a place to publish your work, build an audience, and grow with the stories you love.",
-    creatorButton:"Apply as a creator ↗"
-  }
+ th: {
+  navExplore:"สำรวจเรื่องราว",
+  navCreators:"สำหรับนักวาด",
+  navLogin:"เข้าสู่ระบบ / สมัครสมาชิก ↗",
+  kicker:"A home for independent stories",
+  heroLine1:"ทุกเรื่องราว",
+  heroLine2:"มีเวทมนตร์ในแบบของตัวเอง",
+  heroCopy:"ค้นพบมังงะและเว็บตูนต้นฉบับจากนักวาดอิสระ หรือเริ่มต้นสร้างโลกใบใหม่ในแบบของคุณเอง เพราะทุกเรื่องเล่าคู่ควรกับพื้นที่ที่จะเติบโต",
+  discover:"ค้นพบเรื่องราว",
+  join:"เข้าร่วม MoriPanel",
+  heroSmall:"พื้นที่สำหรับนักอ่านและนักสร้างสรรค์",
+  libraryLabel:"THE LIBRARY",
+  libraryTitle:"สำรวจเรื่องราว",
+  libraryDesc:"เปิดประตูสู่โลกของมังงะและเว็บตูนหลากหลายแนว ทั้งภาษาไทยและภาษาอังกฤษ",
+  emptyTitle:"ชั้นหนังสือของเรากำลังรอเรื่องแรกอยู่",
+  emptyCopy:"ตอนนี้ MoriPanel ยังไม่มีผลงานเผยแพร่ เมื่อมีนักวาดเข้าร่วมและลงผลงาน เรื่องราวใหม่ ๆ จะปรากฏที่นี่",
+  creatorLabel:"FOR INDEPENDENT CREATORS",
+  creatorTitle:"จินตนาการของคุณ ควรมีบ้านเป็นของตัวเอง",
+  creatorCopy:"ไม่ว่าคุณจะวาดมังงะขาวดำหรือเว็บตูนสี MoriPanel อยากเป็นพื้นที่ให้คุณเผยแพร่ผลงาน สร้างกลุ่มผู้อ่าน และเติบโตไปพร้อมกับเรื่องราวที่คุณรัก",
+  creatorButton:"สมัครเป็นนักวาด ↗"
+ },
+ en: {
+  navExplore:"Explore stories",
+  navCreators:"For creators",
+  navLogin:"Log in / Sign up ↗",
+  kicker:"A home for independent stories",
+  heroLine1:"Every story",
+  heroLine2:"has its own kind of magic",
+  heroCopy:"Discover original manga and webtoons by independent artists, or start building a new world of your own. Every story deserves a place to grow.",
+  discover:"Discover stories",
+  join:"Join MoriPanel",
+  heroSmall:"A home for readers and creators",
+  libraryLabel:"THE LIBRARY",
+  libraryTitle:"Explore stories",
+  libraryDesc:"Step into a world of original manga and webtoons across genres, in Thai and English.",
+  emptyTitle:"Our library is waiting for its first story",
+  emptyCopy:"MoriPanel is just getting started. New stories will appear here as creators join and publish their work.",
+  creatorLabel:"FOR INDEPENDENT CREATORS",
+  creatorTitle:"Your imagination deserves a home of its own",
+  creatorCopy:"Whether you create black-and-white manga or full-colour webtoons, MoriPanel is a place to publish your work, build an audience, and grow with the stories you love.",
+  creatorButton:"Apply as a creator ↗"
+ }
 };
-function setLanguage(lang){
-  const dict=translations[lang]||translations.th;
-  document.documentElement.lang=lang;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.getAttribute("data-i18n");
-    if(dict[key]) el.textContent=dict[key];
-  });
-  document.querySelectorAll("[data-lang]").forEach(btn=>{
-    const active=btn.dataset.lang===lang;
-    btn.classList.toggle("active",active);
-    btn.setAttribute("aria-pressed",String(active));
-  });
+
+function setLanguage(lang) {
+ const dict = translations[lang] || translations.th;
+ document.documentElement.lang = lang;
+
+ document.querySelectorAll("[data-i18n]").forEach(el => {
+  const key = el.getAttribute("data-i18n");
+  if (dict[key]) el.textContent = dict[key];
+ });
+
+ document.querySelectorAll("[data-lang]").forEach(btn => {
+  const active = btn.dataset.lang === lang;
+  btn.classList.toggle("active", active);
+  btn.setAttribute("aria-pressed", String(active));
+ });
 }
-document.querySelectorAll("[data-lang]").forEach(btn=>{
-  btn.addEventListener("click",()=>setLanguage(btn.dataset.lang));
+
+document.querySelectorAll("[data-lang]").forEach(btn => {
+ btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
 });
+
+const loginNav = document.getElementById("loginNav");
+const accountNav = document.getElementById("accountNav");
+const accountName = document.getElementById("accountName");
+const accountAvatar = document.getElementById("accountAvatar");
+const logoutBtn = document.getElementById("logoutBtn");
+const joinButton = document.getElementById("joinButton");
+
+function showAccount(user) {
+ if (user) {
+  const name =
+   user.user_metadata?.display_name ||
+   user.user_metadata?.full_name ||
+   user.user_metadata?.name ||
+   user.email?.split("@")[0] ||
+   "สมาชิก MoriPanel";
+
+  loginNav.style.display = "none";
+  accountNav.style.display = "flex";
+  accountName.textContent = name;
+
+  const avatarUrl =
+   user.user_metadata?.avatar_url ||
+   user.user_metadata?.picture ||
+   "";
+
+  if (avatarUrl) {
+   accountAvatar.innerHTML = "";
+   const img = document.createElement("img");
+   img.src = avatarUrl;
+   img.alt = "รูปโปรไฟล์";
+   accountAvatar.appendChild(img);
+  } else {
+   accountAvatar.textContent = name.trim().charAt(0).toUpperCase();
+  }
+
+  joinButton.href = "profile.html";
+  joinButton.textContent = "ไปที่โปรไฟล์";
+ } else {
+  loginNav.style.display = "";
+  accountNav.style.display = "none";
+  joinButton.href = "auth.html";
+  joinButton.textContent =
+   document.documentElement.lang === "en"
+    ? "Join MoriPanel"
+    : "เข้าร่วม MoriPanel";
+ }
+}
+
+// ตรวจสอบ session ปัจจุบัน
+async function checkLogin() {
+ const { data, error } = await db.auth.getSession();
+
+ if (error) {
+  console.error("Session error:", error.message);
+  showAccount(null);
+  return;
+ }
+
+ showAccount(data.session?.user || null);
+}
+
+// ติดตามการเข้าสู่ระบบและออกจากระบบ
+db.auth.onAuthStateChange((event, session) => {
+ showAccount(session?.user || null);
+});
+
+// ออกจากระบบ
+logoutBtn.addEventListener("click", async () => {
+ logoutBtn.disabled = true;
+ logoutBtn.textContent = "กำลังออกจากระบบ...";
+
+ const { error } = await db.auth.signOut();
+
+ if (error) {
+  alert("ออกจากระบบไม่สำเร็จ: " + error.message);
+  logoutBtn.disabled = false;
+  logoutBtn.textContent = "ออกจากระบบ";
+  return;
+ }
+
+ showAccount(null);
+ window.location.href = "index.html";
+});
+
+checkLogin();
 </script>
 
 </body>
