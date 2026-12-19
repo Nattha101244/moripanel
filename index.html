@@ -40,6 +40,11 @@ header{height:82px;position:sticky;top:0;z-index:20;background:rgba(8,14,24,.82)
 .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 21px;border-radius:999px;font-family:var(--thai);font-weight:700;transition:.25s;border:1px solid transparent}
 .nav-cta{color:#101827;background:linear-gradient(110deg,#E7CB88,#D6AD55);box-shadow:0 5px 22px rgba(214,173,85,.16)}
 .nav-cta:hover,.btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(214,173,85,.27)}
+.nav-account{display:none;align-items:center;gap:9px;padding:6px 13px 6px 7px;border:1px solid rgba(101,185,232,.35);border-radius:999px;background:rgba(20,36,59,.75);color:#C9F0FC;font-weight:700;max-width:190px}
+.nav-account img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(214,173,85,.7)}
+.nav-account span{max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-logout{display:none;border:1px solid rgba(101,185,232,.28);background:rgba(20,36,59,.55);color:#C0CCDA;padding:9px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
+@media(max-width:600px){.nav-account{max-width:120px;padding-right:9px}.nav-account span{max-width:70px}.nav-logout{padding:7px 9px;font-size:.72rem}}
 .hero{min-height:650px;display:grid;align-items:center;padding:74px 0 78px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
 .kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.84rem;font-weight:700;letter-spacing:.06em}
@@ -114,7 +119,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
 <div class="bg"></div>
 <header><div class="wrap navbar">
  <a class="logo" href="index.html"><span class="logo-icon">M</span><span>MoriPanel</span></a>
- <nav class="navlinks"><a href="#explore" data-i18n="navExplore">สำรวจเรื่องราว</a><a href="#creators" data-i18n="navCreators">สำหรับนักวาด</a><div class="lang-switch" aria-label="Choose language"><button type="button" class="active" data-lang="th" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="nav-cta" href="auth.html" data-i18n="navLogin">เข้าสู่ระบบ / สมัครสมาชิก ↗</a></nav>
+ <nav class="navlinks"><a href="#explore" data-i18n="navExplore">สำรวจเรื่องราว</a><a href="#creators" data-i18n="navCreators">สำหรับนักวาด</a><div class="lang-switch" aria-label="Choose language"><button type="button" class="active" data-lang="th" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="nav-cta" id="navAuth" href="auth.html" data-i18n="navLogin">เข้าสู่ระบบ / สมัครสมาชิก ↗</a><a class="nav-account" id="navAccount" href="profile.html" aria-label="โปรไฟล์สมาชิก"></a><button class="nav-logout" id="navLogout" type="button">ออกจากระบบ</button></nav>
 </div></header>
 <main>
  <section class="hero"><div class="wrap hero-grid">
@@ -157,6 +162,29 @@ const SUPABASE_URL='https://yuaygaimfhcbuppmojnq.supabase.co';
 const SUPABASE_KEY='sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let publicWorks=[];
+const navAuth=document.getElementById("navAuth");
+const navAccount=document.getElementById("navAccount");
+const navLogout=document.getElementById("navLogout");
+async function updateMemberNavigation(user){
+  if(!user){
+    navAuth.style.display="inline-flex";navAccount.style.display="none";navLogout.style.display="none";
+    navAccount.replaceChildren();return;
+  }
+  navAuth.style.display="none";navAccount.style.display="inline-flex";navLogout.style.display="inline-flex";
+  let name=user.user_metadata?.display_name||user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split("@")[0]||"บัญชีของฉัน";
+  let avatarUrl="";
+  const {data:profile,error}=await db.from("profiles").select("username,display_name,avatar_url").eq("id",user.id).maybeSingle();
+  if(error)console.warn("อ่านข้อมูลโปรไฟล์บนหน้าแรกไม่สำเร็จ:",error.message);
+  if(profile){name=profile.display_name||profile.username||name;avatarUrl=profile.avatar_url||"";}
+  navAccount.replaceChildren();
+  if(avatarUrl){const img=document.createElement("img");img.src=avatarUrl;img.alt="";img.onerror=()=>img.remove();navAccount.appendChild(img);}
+  const label=document.createElement("span");label.textContent=name;navAccount.appendChild(label);
+  navAccount.title=name+" · ไปหน้าโปรไฟล์";
+}
+navLogout.addEventListener("click",async()=>{navLogout.disabled=true;const {error}=await db.auth.signOut();if(error){alert("ออกจากระบบไม่สำเร็จ: "+error.message);navLogout.disabled=false;}else{window.location.reload();}});
+db.auth.getSession().then(({data})=>updateMemberNavigation(data.session?.user||null));
+db.auth.onAuthStateChange((_event,session)=>{updateMemberNavigation(session?.user||null);});
+
 const translations = {
   th: {
     navExplore:"ค้นหาเรื่อง", navCreators:"สำหรับนักวาด", navLogin:"เข้าสู่ระบบ / สมัครสมาชิก ↗",
