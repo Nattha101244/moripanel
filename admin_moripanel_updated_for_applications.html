@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | MoriPanel</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+--black:#080E18;--navy:#14243B;--blue:#24639A;
+--sky:#65B9E8;--gold:#D6AD55;--white:#F4F7FC;
+--muted:#9EADC0;--panel:#101C2D;--border:#263B55;
+--green:#70C9A0;--red:#E87979;--orange:#E6B56C;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:'Mali',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{height:72px;padding:0 4%;display:flex;align-items:center;justify-content:space-between;background:#0B1422;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{font:800 29px 'Baloo 2';color:var(--gold)}
+.logo span{color:var(--sky)}
+.header-right{display:flex;align-items:center;gap:15px}
+.email{font-size:12px;color:var(--muted)}
+.btn{border:1px solid var(--border);border-radius:10px;padding:9px 15px;color:var(--white);background:var(--navy)}
+.btn:hover{border-color:var(--sky)}
+.btn.gold{background:var(--gold);color:#17130B;border:0;font-weight:700}
+.btn.green{background:#173B32;color:var(--green);border-color:#285C4D}
+.btn.red{background:#3C2028;color:var(--red);border-color:#69343E}
+.btn.small{padding:6px 10px;font-size:11px}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 72px)}
+.sidebar{background:#0B1422;border-right:1px solid var(--border);padding:25px 15px}
+.side-label{font-size:11px;color:#71849B;padding:12px 12px 7px}
+.nav{display:flex;width:100%;align-items:center;gap:12px;padding:12px;border:0;border-radius:10px;background:transparent;color:var(--muted);text-align:left;margin:3px 0}
+.nav:hover,.nav.active{background:var(--navy);color:var(--gold)}
+.nav span{font-size:18px;width:23px;text-align:center}
+main{padding:32px;max-width:1500px;width:100%;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0}
+h1{font-size:32px;color:var(--gold)}
+h2{font-size:21px;color:var(--sky);margin-bottom:17px}
+.subtitle{font-size:13px;color:var(--muted);margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-number{font:700 30px 'Baloo 2';margin-top:8px}
+.stat-icon{font-size:22px;float:right}
+.panel{margin-bottom:22px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+td{color:#DCE6F2}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:11px;background:var(--navy)}
+.pending{color:var(--orange)}
+.approved,.published,.owner{color:var(--green)}
+.rejected,.archived{color:var(--red)}
+.draft{color:var(--muted)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.notice{padding:13px 16px;border-radius:10px;background:#172B40;color:var(--sky);font-size:12px;margin-bottom:18px}
+.error{background:#3A2028;color:#F2A0A0}
+.success{background:#18352D;color:#8ED6B3}
+.section{display:none}
+.section.active{display:block}
+.search,.field{width:100%;max-width:360px;background:#0A1422;color:white;border:1px solid var(--border);padding:10px 13px;border-radius:10px}
+.field{max-width:none}
+.field-label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+.form-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.form-row>div{flex:1;min-width:190px}
+select option{background:#101C2D}
+.login-box{max-width:450px;margin:12vh auto;padding:30px;background:var(--panel);border:1px solid var(--border);border-radius:18px;text-align:center}
+.login-box p{font-size:13px;color:var(--muted);line-height:1.8}
+footer{text-align:center;padding:25px;color:#60738A;font-size:11px}
+.section-note{font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+.sidebar{display:flex;overflow-x:auto;padding:10px;gap:5px;border-right:0;border-bottom:1px solid var(--border)}
+.side-label{display:none}
+.nav{white-space:nowrap;width:auto;font-size:12px}
+main{padding:20px 13px}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.email{display:none}
+h1{font-size:26px}
+.stat{padding:14px}
+.stat-number{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Mori<span>Panel</span> <small style="font:500 11px Mali;color:var(--muted)">ADMIN</small></div>
+<div class="header-right">
+<span class="email" id="adminEmail">กำลังตรวจสอบบัญชี...</span>
+<button class="btn" id="logoutBtn">ออกจากระบบ</button>
+</div>
+</header>
+
+<div id="loginMessage" class="login-box" style="display:none">
+<h2>ไม่สามารถเข้าถึงระบบหลังบ้าน</h2>
+<p id="loginText">กรุณาเข้าสู่ระบบด้วยบัญชีผู้ดูแล MoriPanel</p>
+<a href="auth.html" class="btn gold" style="display:inline-block;text-decoration:none">เข้าสู่ระบบ</a>
+</div>
+
+<div class="layout" id="adminLayout" style="display:none">
+<aside class="sidebar">
+<div>
+<div class="side-label">MAIN MENU</div>
+<button class="nav active" data-page="dashboard"><span>▦</span> ภาพรวม</button>
+<button class="nav" data-page="applications"><span>✦</span> ใบสมัครนักวาด</button>
+<button class="nav" data-page="works"><span>▤</span> จัดการผลงาน</button>
+<button class="nav" data-page="episodes"><span>▧</span> จัดการตอน</button>
+<div class="side-label">MANAGEMENT</div>
+<button class="nav" data-page="members"><span>♙</span> สมาชิก</button>
+<button class="nav" data-page="finance"><span>฿</span> การเงิน</button>
+<button class="nav" data-page="reports"><span>▥</span> รายงาน</button>
+<button class="nav" data-page="admins" id="adminMenu" style="display:none"><span>♜</span> จัดการผู้ดูแล</button>
+</div>
+</aside>
+
+<main>
+<section class="section active" id="page-dashboard">
+<div class="heading">
+<div><h1>ภาพรวมระบบ</h1><div class="subtitle">ยินดีต้อนรับสู่ MoriPanel Admin Dashboard</div></div>
+<button class="btn" onclick="refreshAll()">↻ รีเฟรชข้อมูล</button>
+</div>
+<div id="globalMessage"></div>
+<div class="stats">
+<div class="stat"><span class="stat-icon">✦</span><div class="stat-label">ใบสมัครรอตรวจสอบ</div><div class="stat-number" id="pendingCount">—</div></div>
+<div class="stat"><span class="stat-icon">♙</span><div class="stat-label">นักวาดที่อนุมัติแล้ว</div><div class="stat-number" id="approvedCount">—</div></div>
+<div class="stat"><span class="stat-icon">▤</span><div class="stat-label">ผลงานทั้งหมด</div><div class="stat-number" id="worksCount">—</div></div>
+<div class="stat"><span class="stat-icon">▧</span><div class="stat-label">ตอนทั้งหมด</div><div class="stat-number" id="episodesCount">—</div></div>
+</div>
+<div class="panel"><h2>ใบสมัครล่าสุด</h2><div id="recentApplications" class="empty">กำลังโหลด...</div></div>
+<div class="panel"><h2>ผลงานล่าสุด</h2><div id="recentWorks" class="empty">กำลังโหลด...</div></div>
+</section>
+
+<section class="section" id="page-applications">
+<div class="heading"><div><h1>ใบสมัครนักวาด</h1><div class="subtitle">ตรวจสอบและอนุมัติผู้สมัครเป็นนักวาด</div></div><button class="btn" onclick="loadApplications()">↻ รีเฟรช</button></div>
+<div id="applicationMessage"></div>
+<div class="panel"><div class="table-wrap"><table>
+<thead><tr><th>ผู้สมัคร</th><th>ข้อมูลใบสมัครและเอกสาร</th><th>สถานะ</th><th>วันที่สมัคร</th><th>จัดการ</th></tr></thead>
+<tbody id="applicationsTable"><tr><td colspan="5" class="empty">กำลังโหลด...</td></tr></tbody>
+</table></div></div>
+</section>
+
+<section class="section" id="page-works">
+<div class="heading"><div><h1>จัดการผลงาน</h1><div class="subtitle">ดูผลงานทั้งหมดใน MoriPanel</div></div><button class="btn" onclick="loadWorks()">↻ รีเฟรช</button></div>
+<div class="panel"><input class="search" id="workSearch" placeholder="ค้นหาชื่อผลงาน...">
+<div class="table-wrap" style="margin-top:15px"><table>
+<thead><tr><th>ชื่อเรื่อง</th><th>นามปากกา</th><th>รูปแบบ</th><th>สถานะ</th><th>วันที่สร้าง</th></tr></thead>
+<tbody id="worksTable"><tr><td colspan="5" class="empty">กำลังโหลด...</td></tr></tbody>
+</table></div></div>
+</section>
+
+<section class="section" id="page-episodes">
+<div class="heading"><div><h1>จัดการตอน</h1><div class="subtitle">ตรวจสอบตอนทั้งหมดในระบบ</div></div><button class="btn" onclick="loadEpisodes()">↻ รีเฟรช</button></div>
+<div class="panel"><div class="table-wrap"><table>
+<thead><tr><th>ชื่อตอน</th><th>หมายเลขตอน</th><th>รหัสผลงาน</th><th>สถานะ</th><th>วันที่สร้าง</th></tr></thead>
+<tbody id="episodesTable"><tr><td colspan="5" class="empty">กำลังโหลด...</td></tr></tbody>
+</table></div></div>
+</section>
+
+<section class="section" id="page-members">
+<div class="heading"><div><h1>สมาชิก</h1><div class="subtitle">ระบบสมาชิก</div></div></div>
+<div class="panel"><div class="empty">ส่วนจัดการสมาชิกจะเชื่อมต่อหลังตรวจสอบโครงสร้าง profiles</div></div>
+</section>
+
+<section class="section" id="page-finance">
+<div class="heading"><div><h1>การเงิน</h1><div class="subtitle">ระบบบัญชีและการจ่ายเงิน MoriPanel</div></div></div>
+<div class="panel"><div class="empty">รอเชื่อมกับ creator_sales_ledger และ creator_payouts โดยรักษาสัดส่วนรายได้ 80/20 และกติกาการจ่ายเดิม</div></div>
+</section>
+
+<section class="section" id="page-reports">
+<div class="heading"><div><h1>รายงาน</h1><div class="subtitle">ภาพรวมข้อมูลและการดำเนินงาน</div></div></div>
+<div class="panel"><div class="empty">ส่วนรายงานจะพัฒนาต่อจากข้อมูลยอดอ่าน ยอดขาย และกิจกรรมสมาชิก</div></div>
+</section>
+
+<section class="section" id="page-admins">
+<div class="heading">
+<div><h1>จัดการผู้ดูแลระบบ</h1><div class="subtitle">เจ้าของเว็บสามารถเพิ่ม เปลี่ยนบทบาท และถอดสิทธิ์ผู้ดูแลได้</div></div>
+<button class="btn" onclick="loadAdmins()">↻ รีเฟรช</button>
+</div>
+<div id="adminMessage"></div>
+<div class="panel">
+<h2>เพิ่มผู้ดูแล</h2>
+<p class="section-note">เพิ่มอีเมลล่วงหน้าได้ แม้ยังไม่มีบัญชี ระบบจะเปิดสิทธิ์เมื่อเจ้าของอีเมลเข้าสู่ระบบด้วยอีเมลนั้น</p>
+<div class="form-row">
+<div><label class="field-label" for="newAdminEmail">อีเมลบัญชี</label><input class="field" type="email" id="newAdminEmail" placeholder="example@gmail.com"></div>
+<div><label class="field-label" for="newAdminRole">บทบาท</label>
+<select class="field" id="newAdminRole">
+<option value="owner">Owner — เจ้าของเว็บไซต์</option>\n<option value="admin">Admin — ผู้ดูแลทั่วไป</option>
+<option value="finance">Finance — การเงิน</option>
+<option value="moderator">Moderator — ตรวจสอบเนื้อหา</option>
+</select></div>
+<div style="flex:0 0 auto"><button class="btn gold" id="addAdminBtn" onclick="addAdmin()">+ เพิ่มผู้ดูแล</button></div>
+</div>
+</div>
+<div class="panel">
+<h2>รายชื่อผู้ดูแล</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>อีเมล</th><th>บทบาท</th><th>วันที่เพิ่ม</th><th>จัดการ</th></tr></thead>
+<tbody id="adminsTable"><tr><td colspan="4" class="empty">กำลังโหลด...</td></tr></tbody>
+</table></div>
+</div>
+</section>
+</main>
+</div>
+
+<footer>MoriPanel Admin · A home for independent stories.</footer>
+
+<script>
+const SUPABASE_URL='https://yuaygaimfhcbuppmojnq.supabase.co';
+const SUPABASE_KEY='sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-';
+const OWNER_EMAIL='Nattha101244@gmail.com';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
+let currentRole=null;
+let allWorks=[];
+
+const $=id=>document.getElementById(id);
+
+function safe(v){
+return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function dateText(v){
+if(!v)return '-';
+const d=new Date(v);
+return isNaN(d)?'-':d.toLocaleDateString('th-TH',{year:'numeric',month:'short',day:'numeric'});
+}
+function statusPill(s){
+s=String(s||'').toLowerCase();
+const labels={pending:'รอตรวจสอบ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ',published:'เผยแพร่แล้ว',draft:'ฉบับร่าง',archived:'เก็บถาวร'};
+return `<span class="pill ${safe(s)}">${safe(labels[s]||s||'-')}</span>`;
+}
+function roleLabel(role){
+return {owner:'Owner — เจ้าของเว็บ',admin:'Admin — ผู้ดูแล',finance:'Finance — การเงิน',moderator:'Moderator — ตรวจสอบเนื้อหา'}[role]||role;
+}
+function message(id,text,type='notice'){
+$(id).innerHTML=`<div class="notice ${type}">${safe(text)}</div>`;
+}
+function showPage(page){
+if(page==='admins'&&currentRole!=='owner'){return;}
+document.querySelectorAll('.section').forEach(e=>e.classList.remove('active'));
+document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('active',e.dataset.page===page));
+$('page-'+page).classList.add('active');
+if(page==='applications')loadApplications();
+if(page==='works')loadWorks();
+if(page==='episodes')loadEpisodes();
+if(page==='admins')loadAdmins();
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('logoutBtn').addEventListener('click',async()=>{
+await db.auth.signOut();
+location.href='auth.html';
+});
+
+async function checkAdmin(){
+const {data,error}=await db.auth.getSession();
+if(error||!data.session){
+$('loginMessage').style.display='block';
+$('loginText').textContent='กรุณาเข้าสู่ระบบก่อนใช้งาน';
+return;
+}
+currentUser=data.session.user;
+$('adminEmail').textContent=currentUser.email||'Admin';
+
+const {data:admin,error:adminError}=await db.from('admin_users')
+.select('user_id,role,created_at').eq('user_id',currentUser.id).maybeSingle();
+
+if(adminError){
+$('loginMessage').style.display='block';
+$('loginText').textContent='ตรวจสอบสิทธิ์ไม่สำเร็จ: '+adminError.message;
+return;
+}
+if(!admin){
+$('loginMessage').style.display='block';
+$('loginText').textContent='บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ';
+return;
+}
+currentRole=admin.role;
+if(currentRole==='owner')$('adminMenu').style.display='flex';
+$('adminLayout').style.display='grid';
+await refreshAll();
+}
+
+async function refreshAll(){
+$('globalMessage').innerHTML='';
+await Promise.all([loadApplications(true),loadWorks(true),loadEpisodes(true)]);
+}
+
+async function signedDocument(path){
+if(!path)return '';
+const {data,error}=await db.storage.from('creator-private-documents').createSignedUrl(path,600);
+if(error||!data?.signedUrl)return '';
+return data.signedUrl;
+}
+
+function detailLine(label,value){
+if(value===null||value===undefined||String(value).trim()==='')return '';
+return `<div style="margin:5px 0"><span style="color:var(--muted)">${safe(label)}:</span> ${safe(value)}</div>`;
+}
+
+async function loadApplications(quiet=false){
+const body=$('applicationsTable');
+if(!quiet)body.innerHTML='<tr><td colspan="5" class="empty">กำลังโหลดข้อมูลผู้สมัคร...</td></tr>';
+const {data,error}=await db.from('creator_profiles')
+.select('user_id,pen_name,bio,portfolio_url,social_link,status,created_at')
+.order('created_at',{ascending:false});
+if(error){body.innerHTML=`<tr><td colspan="5" class="empty">โหลดใบสมัครไม่สำเร็จ: ${safe(error.message)}</td></tr>`;return;}
+const rows=data||[];
+$('pendingCount').textContent=rows.filter(x=>x.status==='pending').length;
+$('approvedCount').textContent=rows.filter(x=>x.status==='approved').length;
+if(!rows.length){
+body.innerHTML='<tr><td colspan="5" class="empty">ยังไม่มีใบสมัครนักวาด</td></tr>';
+$('recentApplications').innerHTML='<div class="empty">ยังไม่มีใบสมัคร</div>';
+return;
+}
+
+// ข้อมูลยืนยันตัวตน/บัญชีรับเงินถูกเก็บแยกใน creator_verifications
+let verificationByUser={};
+let verificationError=null;
+if(currentRole==='owner'){
+ const {data:verifications,error:vError}=await db.from('creator_verifications')
+ .select('user_id,legal_name,date_of_birth,is_18_or_older,id_document_path,bank_name,bank_account_name,bank_account_number,bank_document_path,taxpayer_type,tax_id,consent_terms_at');
+ if(vError) verificationError=vError.message;
+ else (verifications||[]).forEach(v=>verificationByUser[v.user_id]=v);
+}
+if(verificationError){
+ message('applicationMessage','โหลดข้อมูลใบสมัครพื้นฐานได้ แต่ข้อมูลยืนยันตัวตนอ่านไม่ได้: '+verificationError+' ตรวจสอบสิทธิ์ RLS ของ creator_verifications','error');
+}
+
+const rendered=await Promise.all(rows.map(async x=>{
+ const v=verificationByUser[x.user_id]||{};
+ let idUrl='',bankUrl='';
+ if(currentRole==='owner'&&v.id_document_path)idUrl=await signedDocument(v.id_document_path);
+ if(currentRole==='owner'&&v.bank_document_path)bankUrl=await signedDocument(v.bank_document_path);
+ const profileDetails=`
+   ${detailLine('นามปากกา',x.pen_name)}
+   ${detailLine('ประวัติ/คำแนะนำตัว',x.bio)}
+   ${x.portfolio_url?`<div style="margin:5px 0"><span style="color:var(--muted)">Portfolio:</span> <a href="${safe(x.portfolio_url)}" target="_blank" rel="noopener" style="color:var(--sky)">เปิดผลงาน ↗</a></div>`:''}
+   ${x.social_link?`<div style="margin:5px 0"><span style="color:var(--muted)">Social:</span> <a href="${safe(x.social_link)}" target="_blank" rel="noopener" style="color:var(--sky)">เปิดโปรไฟล์ ↗</a></div>`:''}`;
+ const privateDetails=currentRole==='owner'?`
+   <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:9px"><b style="color:var(--gold)">ข้อมูลยืนยันตัวตนและรับเงิน (Owner เท่านั้น)</b>
+   ${detailLine('ชื่อ-นามสกุลตามกฎหมาย',v.legal_name)}
+   ${detailLine('วันเกิด',v.date_of_birth)}
+   ${detailLine('ยืนยันอายุ 18 ปีขึ้นไป',v.is_18_or_older===true?'ยืนยันแล้ว':v.is_18_or_older===false?'ไม่ยืนยัน':'ไม่ระบุ')}
+   ${idUrl?`<div style="margin:6px 0"><a href="${safe(idUrl)}" target="_blank" rel="noopener" style="color:var(--sky)">เปิดเอกสารยืนยันตัวตน ↗</a></div>`:detailLine('เอกสารยืนยันตัวตน','ไม่มีไฟล์หรือเปิดไฟล์ไม่ได้')}
+   ${detailLine('ธนาคาร',v.bank_name)}
+   ${detailLine('ชื่อบัญชี',v.bank_account_name)}
+   ${detailLine('เลขบัญชี',v.bank_account_number)}
+   ${bankUrl?`<div style="margin:6px 0"><a href="${safe(bankUrl)}" target="_blank" rel="noopener" style="color:var(--sky)">เปิดเอกสารบัญชีธนาคาร ↗</a></div>`:detailLine('เอกสารบัญชีธนาคาร','ไม่มีไฟล์หรือเปิดไฟล์ไม่ได้')}
+   ${detailLine('ประเภทผู้เสียภาษี',v.taxpayer_type)}
+   ${detailLine('เลขประจำตัวผู้เสียภาษี',v.tax_id)}
+   ${detailLine('วันที่ยอมรับเงื่อนไข',v.consent_terms_at)}
+   ${detailLine('สถานะตรวจเอกสาร',v.review_status)}</div>`:'';
+ return `<tr>
+ <td><b>${safe(x.pen_name||'ไม่ระบุนามปากกา')}</b><div style="color:var(--muted);font-size:10px;word-break:break-all">${safe(x.user_id)}</div></td>
+ <td><details open><summary style="cursor:pointer;color:var(--sky);font-weight:600">ข้อมูลผู้สมัครทั้งหมด</summary><div style="padding:10px 0;min-width:220px;line-height:1.7">${profileDetails}${privateDetails}</div></details></td>
+ <td>${statusPill(x.status)}</td><td>${dateText(x.created_at)}</td>
+ <td><div class="actions">
+ ${x.status!=='approved'?`<button class="btn green small" onclick="reviewApplication('${safe(x.user_id)}','approved')">อนุมัติ</button>`:''}
+ ${x.status!=='rejected'?`<button class="btn red small" onclick="reviewApplication('${safe(x.user_id)}','rejected')">ปฏิเสธ</button>`:''}
+ ${x.status!=='pending'?`<button class="btn small" onclick="reviewApplication('${safe(x.user_id)}','pending')">คืนสถานะ</button>`:''}
+ </div></td></tr>`;
+}));
+body.innerHTML=rendered.join('');
+$('recentApplications').innerHTML=rows.slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span>${safe(x.pen_name||'ไม่ระบุ')}</span>${statusPill(x.status)}</div>`).join('');
+}
+async function reviewApplication(userId,status){
+if(!['owner','admin','moderator'].includes(currentRole)){alert('ไม่มีสิทธิ์ดำเนินการ');return;}
+const labels={approved:'อนุมัติใบสมัครนี้',rejected:'ปฏิเสธใบสมัครนี้',pending:'คืนสถานะเป็นรอตรวจสอบ'};
+if(!confirm(labels[status]+' ใช่หรือไม่?'))return;
+const {error}=await db.from('creator_profiles').update({status,updated_at:new Date().toISOString()}).eq('user_id',userId);
+if(error){message('applicationMessage','ดำเนินการไม่สำเร็จ: '+error.message,'error');return;}
+message('applicationMessage','บันทึกสถานะใบสมัครแล้ว','success');
+await loadApplications();
+}
+
+async function loadWorks(quiet=false){
+const body=$('worksTable');
+if(!quiet)body.innerHTML='<tr><td colspan="5" class="empty">กำลังโหลด...</td></tr>';
+const {data,error}=await db.from('series').select('id,title,pen_name,format,status,created_at').order('created_at',{ascending:false});
+if(error){body.innerHTML=`<tr><td colspan="5" class="empty">โหลดผลงานไม่สำเร็จ: ${safe(error.message)}</td></tr>`;return;}
+allWorks=data||[];
+$('worksCount').textContent=allWorks.length;
+renderWorks(allWorks);
+$('recentWorks').innerHTML=allWorks.length?allWorks.slice(0,5).map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px"><span>${safe(x.title)}</span>${statusPill(x.status)}</div>`).join(''):'<div class="empty">ยังไม่มีผลงาน</div>';
+}
+function renderWorks(rows){
+$('worksTable').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${safe(x.title)}</b><div style="font-size:10px;color:var(--muted)">${safe(x.id)}</div></td><td>${safe(x.pen_name||'-')}</td><td>${safe(x.format||'-')}</td><td>${statusPill(x.status)}</td><td>${dateText(x.created_at)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ไม่พบผลงาน</td></tr>';
+}
+$('workSearch').addEventListener('input',e=>{
+const q=e.target.value.trim().toLowerCase();
+renderWorks(allWorks.filter(x=>String(x.title||'').toLowerCase().includes(q)||String(x.pen_name||'').toLowerCase().includes(q)));
+});
+
+async function loadEpisodes(quiet=false){
+const body=$('episodesTable');
+if(!quiet)body.innerHTML='<tr><td colspan="5" class="empty">กำลังโหลด...</td></tr>';
+const {data,error}=await db.from('episodes').select('id,series_id,title,episode_number,status,created_at').order('created_at',{ascending:false});
+if(error){body.innerHTML=`<tr><td colspan="5" class="empty">โหลดตอนไม่สำเร็จ: ${safe(error.message)}</td></tr>`;return;}
+const rows=data||[];
+$('episodesCount').textContent=rows.length;
+body.innerHTML=rows.length?rows.map(x=>`<tr><td><b>${safe(x.title||'ไม่มีชื่อตอน')}</b></td><td>${safe(x.episode_number??'-')}</td><td style="font-size:10px">${safe(x.series_id)}</td><td>${statusPill(x.status)}</td><td>${dateText(x.created_at)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ยังไม่มีตอน</td></tr>';
+}
+
+async function loadAdmins(){
+if(currentRole!=='owner')return;
+const body=$('adminsTable');
+body.innerHTML='<tr><td colspan="4" class="empty">กำลังโหลด...</td></tr>';
+const {data,error}=await db.from('admin_users').select('user_id,role,created_at').order('created_at',{ascending:true});
+if(error){body.innerHTML=`<tr><td colspan="4" class="empty">โหลดรายชื่อไม่สำเร็จ: ${safe(error.message)}</td></tr>`;return;}
+const ids=(data||[]).map(x=>x.user_id);
+if(!ids.length){body.innerHTML='<tr><td colspan="4" class="empty">ยังไม่มีผู้ดูแล</td></tr>';return;}
+const {data:users,error:userError}=await db.rpc('get_admin_emails',{p_user_ids:ids});
+if(userError){
+body.innerHTML=`<tr><td colspan="4" class="empty">อ่านอีเมลผู้ดูแลไม่สำเร็จ: ${safe(userError.message)} กรุณาติดตั้ง SQL สำหรับ get_admin_emails</td></tr>`;
+return;
+}
+body.innerHTML=(data||[]).map(a=>{
+const u=(users||[]).find(x=>x.user_id===a.user_id);
+const isOwner=a.role==='owner';
+return `<tr><td>${safe(u?.email||a.user_id)}</td>
+<td><span class="pill ${isOwner?'owner':''}">${safe(roleLabel(a.role))}</span></td>
+<td>${dateText(a.created_at)}</td><td>
+${!isOwner?`<div class="actions">
+<select class="field" style="max-width:180px;padding:5px" id="role-${safe(a.user_id)}">
+<option value="admin" ${a.role==='admin'?'selected':''}>Admin</option>
+<option value="finance" ${a.role==='finance'?'selected':''}>Finance</option>
+<option value="moderator" ${a.role==='moderator'?'selected':''}>Moderator</option>
+</select>
+<button class="btn small" onclick="changeAdminRole('${safe(a.user_id)}')">บันทึก</button>
+<button class="btn red small" onclick="removeAdmin('${safe(a.user_id)}')">ถอดสิทธิ์</button>
+</div>`:'เจ้าของระบบ'}</td></tr>`;
+}).join('');
+}
+
+async function addAdmin(){
+if(currentRole!=='owner'){message('adminMessage','เฉพาะ Owner เท่านั้นที่เพิ่มผู้ดูแลได้','error');return;}
+const email=$('newAdminEmail').value.trim();
+const role=$('newAdminRole').value;
+if(!email||!email.includes('@')){message('adminMessage','กรุณากรอกอีเมลให้ถูกต้อง','error');return;}
+if(email.toLowerCase()===OWNER_EMAIL.toLowerCase()){message('adminMessage','บัญชีนี้เป็น Owner อยู่แล้ว','error');return;}
+$('addAdminBtn').disabled=true;
+const {data,error}=await db.rpc('add_admin_by_email',{p_email:email,p_role:role});
+$('addAdminBtn').disabled=false;
+if(error){message('adminMessage','เพิ่มผู้ดูแลไม่สำเร็จ: '+error.message,'error');return;}
+message('adminMessage',data||'เพิ่มผู้ดูแลสำเร็จ','success');
+$('newAdminEmail').value='';
+await loadAdmins();
+}
+
+async function changeAdminRole(userId){
+if(currentRole!=='owner')return;
+const role=$('role-'+userId).value;
+const {data,error}=await db.rpc('change_admin_role',{p_user_id:userId,p_role:role});
+if(error){message('adminMessage','เปลี่ยนบทบาทไม่สำเร็จ: '+error.message,'error');return;}
+message('adminMessage',data||'เปลี่ยนบทบาทสำเร็จ','success');
+await loadAdmins();
+}
+
+async function removeAdmin(userId){
+if(currentRole!=='owner')return;
+if(!confirm('ต้องการถอดสิทธิ์ผู้ดูแลบัญชีนี้ใช่ไหม?'))return;
+const {data,error}=await db.rpc('remove_admin',{p_user_id:userId});
+if(error){message('adminMessage','ถอดสิทธิ์ไม่สำเร็จ: '+error.message,'error');return;}
+message('adminMessage',data||'ถอดสิทธิ์สำเร็จ','success');
+await loadAdmins();
+}
+
+checkAdmin();
+</script>
+</body>
+</html>
