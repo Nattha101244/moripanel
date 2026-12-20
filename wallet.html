@@ -6,82 +6,251 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080E18">
 <title>กระเป๋าเหรียญ | MoriPanel</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
- --black:#080E18;--navy:#14243B;--blue:#24639A;
- --sky:#65B9E8;--gold:#D6AD55;
- --white:#F4F7FC;--muted:#9BAFC5;
- --panel:#101D30;--border:#263B55;
+ --black:#080E18;
+ --navy:#14243B;
+ --blue:#24639A;
+ --sky:#65B9E8;
+ --gold:#D6AD55;
+ --white:#F4F7FC;
+ --muted:#9BAFC5;
+ --panel:#101D30;
+ --border:#263B55;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--black);color:var(--white);font-family:'Mali',sans-serif;min-height:100vh}
+body{
+ margin:0;
+ background:var(--black);
+ color:var(--white);
+ font-family:'Mali',sans-serif;
+ min-height:100vh;
+}
 button,input,textarea{font-family:inherit}
 header{
- padding:16px 5%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid var(--border);
- background:#0b1422;position:sticky;top:0;z-index:10
+ padding:16px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--border);
+ background:#0b1422;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-.logo{font-family:'Baloo 2';font-size:25px;font-weight:800;color:var(--gold)}
+.logo{
+ font-family:'Baloo 2';
+ font-size:25px;
+ font-weight:800;
+ color:var(--gold);
+}
 a{color:var(--sky);text-decoration:none}
-.container{max-width:1050px;margin:30px auto;padding:0 16px}
+.container{
+ max-width:1050px;
+ margin:30px auto;
+ padding:0 16px;
+}
 h1{font-size:26px;margin:0 0 5px}
+h2{font-family:'Baloo 2';margin:0 0 8px}
 .sub{color:var(--muted);font-size:13px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin-top:20px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:22px;
+ margin-top:20px;
+}
 .balance{
  background:linear-gradient(135deg,#14243B,#174d78);
- border:1px solid #35658b;border-radius:20px;padding:25px;margin-top:22px
+ border:1px solid #35658b;
+ border-radius:20px;
+ padding:25px;
+ margin-top:22px;
 }
 .balance small{color:#c3d9ed}
-.amount{font-size:38px;font-weight:700;color:var(--gold);margin:5px 0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.amount{
+ font-size:38px;
+ font-weight:700;
+ color:var(--gold);
+ margin:5px 0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:16px;
+}
 .package{
- background:#14243B;border:1px solid var(--border);
- padding:17px 10px;border-radius:14px;text-align:center;
- cursor:pointer;transition:.2s;color:white
+ background:#14243B;
+ border:1px solid var(--border);
+ padding:17px 10px;
+ border-radius:14px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+ color:white;
 }
-.package:hover,.package.active{border-color:var(--gold);background:#1c3551;transform:translateY(-2px)}
-.package strong{display:block;font-size:23px;color:var(--gold)}
+.package:hover,.package.active{
+ border-color:var(--gold);
+ background:#1c3551;
+ transform:translateY(-2px);
+}
+.package strong{
+ display:block;
+ font-size:23px;
+ color:var(--gold);
+}
 .package span{font-size:13px;color:#c2d2e4}
-.package em{display:block;font-style:normal;color:var(--sky);font-size:11px;margin-top:5px}
-input,textarea{
- width:100%;padding:13px;border-radius:10px;background:#091321;
- border:1px solid var(--border);color:white;margin-top:8px;font-size:14px
+.package em{
+ display:block;
+ font-style:normal;
+ color:var(--sky);
+ font-size:11px;
+ margin-top:5px;
 }
-button{border:0;border-radius:11px;padding:13px 18px;background:var(--gold);color:#101722;font-weight:700;cursor:pointer;font-size:14px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ background:#091321;
+ border:1px solid var(--border);
+ color:white;
+ margin-top:8px;
+ font-size:14px;
+}
+input[type="file"]{padding:10px}
+button{
+ border:0;
+ border-radius:11px;
+ padding:13px 18px;
+ background:var(--gold);
+ color:#101722;
+ font-weight:700;
+ cursor:pointer;
+ font-size:14px;
+}
 button:disabled{opacity:.45;cursor:not-allowed}
 .btn-secondary{background:#243b58;color:white}
 .btn-blue{background:var(--blue);color:white}
-.bank{border:1px solid #48617c;background:#0b1727;padding:18px;border-radius:14px;margin-top:15px}
-.bank-title{font-size:17px;color:var(--sky);font-weight:700}
-.account{font-size:25px;letter-spacing:1px;color:var(--gold);font-weight:700;margin:10px 0}
+.bank{
+ border:1px solid #48617c;
+ background:#0b1727;
+ padding:18px;
+ border-radius:14px;
+ margin-top:15px;
+}
+.bank-title{
+ font-size:17px;
+ color:var(--sky);
+ font-weight:700;
+}
+.account{
+ font-size:25px;
+ letter-spacing:1px;
+ color:var(--gold);
+ font-weight:700;
+ margin:10px 0;
+}
 .qr-box{
- background:#fff;border-radius:18px;padding:16px;
- max-width:390px;margin:18px auto 20px;text-align:center;
+ background:#fff;
+ border-radius:18px;
+ padding:14px;
+ max-width:390px;
+ margin:18px auto 12px;
+ text-align:center;
  box-shadow:0 8px 30px #0005;
 }
 .qr-box img{
- display:block;width:100%;height:auto;max-width:100%;
+ display:block;
+ width:100%;
+ height:auto;
+ max-width:100%;
  border-radius:8px;
+ object-fit:contain;
 }
-.qr-caption{color:#14243B;font-size:13px;font-weight:700;margin-top:10px}
-.qr-hint{color:#d7e8f7;font-size:12px;text-align:center;line-height:1.8;margin-top:10px}
-.notice{padding:14px;background:#192b40;border-left:3px solid var(--sky);border-radius:8px;font-size:13px;line-height:1.8;color:#d4e1ef;margin-top:14px}
-.warning{padding:14px;background:#352c1b;border-left:3px solid var(--gold);border-radius:8px;font-size:13px;line-height:1.8;margin-top:14px}
-.status{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;background:#34465c}
+.qr-caption{
+ color:#14243B;
+ font-size:13px;
+ font-weight:700;
+ margin-top:10px;
+}
+.qr-hint{
+ color:#d7e8f7;
+ font-size:12px;
+ text-align:center;
+ line-height:1.8;
+ margin-top:10px;
+}
+.qr-error{
+ display:none;
+ color:#a33;
+ background:#fff0f0;
+ padding:15px;
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.7;
+}
+.notice{
+ padding:14px;
+ background:#192b40;
+ border-left:3px solid var(--sky);
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.8;
+ color:#d4e1ef;
+ margin-top:14px;
+}
+.warning{
+ padding:14px;
+ background:#352c1b;
+ border-left:3px solid var(--gold);
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.8;
+ margin-top:14px;
+}
+.status{
+ display:inline-block;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:11px;
+ background:#34465c;
+}
 .status.approved{background:#174d38;color:#a8f1c9}
 .status.rejected{background:#572b35;color:#ffb8c1}
 .status.payment_submitted{background:#55431f;color:#ffe0a0}
-.bill{border:1px solid var(--border);padding:16px;border-radius:13px;margin-top:12px}
-.bill-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bill{
+ border:1px solid var(--border);
+ padding:16px;
+ border-radius:13px;
+ margin-top:12px;
+}
+.bill-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+}
 .muted{color:var(--muted);font-size:12px}
 .hidden{display:none!important}
 #message{margin-top:15px;font-size:13px;line-height:1.8}
 .success{color:#9ee6ba}
 .error{color:#ff9eaa}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}
-label{font-size:13px;color:#c9d7e6;display:block;margin-top:13px}
+hr{
+ border:0;
+ border-top:1px solid var(--border);
+ margin:20px 0;
+}
+label{
+ font-size:13px;
+ color:#c9d7e6;
+ display:block;
+ margin-top:13px;
+}
 @media(max-width:650px){
  .grid{grid-template-columns:repeat(2,1fr)}
  .amount{font-size:31px}
@@ -92,19 +261,23 @@ label{font-size:13px;color:#c9d7e6;display:block;margin-top:13px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">MoriPanel</div>
  <a href="index.html">กลับหน้าหลัก ↗</a>
 </header>
 
 <main class="container">
+
  <h1>กระเป๋าเหรียญของฉัน</h1>
  <div class="sub">จัดการเหรียญ เติมเหรียญ และตรวจสอบประวัติของคุณ</div>
 
  <div id="loading" class="panel">กำลังโหลดข้อมูล...</div>
 
  <div id="walletContent" class="hidden">
+
   <section class="balance">
    <small>ยอดเหรียญคงเหลือ</small>
    <div class="amount"><span id="balance">0</span> 🪙</div>
@@ -116,39 +289,79 @@ label{font-size:13px;color:#c9d7e6;display:block;margin-top:13px}
    <div class="sub">1 บาท = 10 เหรียญ ทุกแพ็กเกจไม่มีโบนัสเพิ่มเติม</div>
 
    <div class="grid" id="packages">
-    <div class="package" data-price="35"><strong>350</strong><span>35 บาท</span><em>350 เหรียญ</em></div>
-    <div class="package" data-price="50"><strong>500</strong><span>50 บาท</span><em>500 เหรียญ</em></div>
-    <div class="package" data-price="100"><strong>1,000</strong><span>100 บาท</span><em>1,000 เหรียญ</em></div>
-    <div class="package" data-price="200"><strong>2,000</strong><span>200 บาท</span><em>2,000 เหรียญ</em></div>
-    <div class="package" data-price="300"><strong>3,000</strong><span>300 บาท</span><em>3,000 เหรียญ</em></div>
-    <div class="package" data-price="500"><strong>5,000</strong><span>500 บาท</span><em>5,000 เหรียญ</em></div>
-    <div class="package" data-price="999"><strong>9,990</strong><span>999 บาท</span><em>9,990 เหรียญ</em></div>
+    <div class="package" data-price="35">
+     <strong>350</strong><span>35 บาท</span><em>350 เหรียญ</em>
+    </div>
+    <div class="package" data-price="50">
+     <strong>500</strong><span>50 บาท</span><em>500 เหรียญ</em>
+    </div>
+    <div class="package" data-price="100">
+     <strong>1,000</strong><span>100 บาท</span><em>1,000 เหรียญ</em>
+    </div>
+    <div class="package" data-price="200">
+     <strong>2,000</strong><span>200 บาท</span><em>2,000 เหรียญ</em>
+    </div>
+    <div class="package" data-price="300">
+     <strong>3,000</strong><span>300 บาท</span><em>3,000 เหรียญ</em>
+    </div>
+    <div class="package" data-price="500">
+     <strong>5,000</strong><span>500 บาท</span><em>5,000 เหรียญ</em>
+    </div>
+    <div class="package" data-price="999">
+     <strong>9,990</strong><span>999 บาท</span><em>9,990 เหรียญ</em>
+    </div>
    </div>
 
    <label>หรือกำหนดยอดเติมเงินเอง (ขั้นต่ำ 35 บาท)</label>
    <input id="customAmount" type="number" min="35" max="100000" step="1" placeholder="ระบุจำนวนเงินบาท">
-   <div class="notice">เติมเงินแบบกำหนดเองได้รับ 10 เหรียญต่อ 1 บาท ไม่มีโบนัส</div>
+
+   <div class="notice">
+    เติมเงินแบบกำหนดเองได้รับ 10 เหรียญต่อ 1 บาท ไม่มีโบนัส
+   </div>
 
    <div style="margin-top:17px">
     <div class="muted">ยอดที่เลือก</div>
-    <div style="font-size:24px;color:var(--gold);font-weight:700" id="selectedInfo">ยังไม่ได้เลือกแพ็กเกจ</div>
+    <div style="font-size:24px;color:var(--gold);font-weight:700" id="selectedInfo">
+     ยังไม่ได้เลือกแพ็กเกจ
+    </div>
    </div>
 
-   <button id="createBillBtn" style="width:100%;margin-top:15px" disabled>สร้างรายการเติมเหรียญ</button>
+   <button id="createBillBtn" style="width:100%;margin-top:15px" disabled>
+    สร้างรายการเติมเหรียญ
+   </button>
+
    <div id="message"></div>
   </section>
 
   <section class="panel hidden" id="paymentPanel">
    <h2>ชำระเงิน</h2>
-   <div class="sub">สแกน QR PromptPay หรือโอนผ่านบัญชีธนาคารตามข้อมูลด้านล่าง</div>
+   <div class="sub">
+    สแกน QR PromptPay หรือโอนผ่านบัญชีธนาคารตามข้อมูลด้านล่าง
+   </div>
 
    <div class="bank">
     <div class="bank-title">สแกน QR เพื่อชำระเงิน</div>
+
     <div class="qr-box">
-     <!-- ชื่อไฟล์ต้องตรงกับไฟล์ใน GitHub -->
-     <img src="./qr-payment.webp.jpg" alt="QR PromptPay ธนาคารกรุงไทย" loading="eager">
-     <div class="qr-caption">KRUNGTHAI · THAI QR PAYMENT · PROMPTPAY</div>
+     <!-- ชื่อไฟล์ตรงกับไฟล์ที่อัปโหลดไว้ใน GitHub -->
+     <img
+      id="paymentQR"
+      src="./qr-payment.webp.jpg"
+      alt="QR PromptPay ธนาคารกรุงไทย"
+      loading="eager"
+      onerror="this.style.display='none';document.getElementById('qrError').style.display='block';"
+     >
+
+     <div id="qrError" class="qr-error">
+      ไม่สามารถโหลดรูป QR ได้<br>
+      กรุณาตรวจสอบว่าไฟล์ qr-payment.webp.jpg อยู่ในโฟลเดอร์หลักของเว็บไซต์
+     </div>
+
+     <div class="qr-caption">
+      KRUNGTHAI · THAI QR PAYMENT · PROMPTPAY
+     </div>
     </div>
+
     <div class="qr-hint">
      เปิดแอปธนาคารของคุณ แล้วสแกน QR Code ด้านบน<br>
      ตรวจสอบชื่อผู้รับและกรอกยอดเงินให้ตรงกับรายการเติมเหรียญ
@@ -157,11 +370,16 @@ label{font-size:13px;color:#c9d7e6;display:block;margin-top:13px}
 
    <div class="bank">
     <div class="bank-title">หรือโอนผ่านบัญชีธนาคารกรุงไทย</div>
+
     <div class="muted">ชื่อบัญชี</div>
     <strong>ณัฐพร วรรณประภา</strong>
+
     <div class="muted" style="margin-top:12px">เลขที่บัญชี</div>
     <div class="account">510-3-03648-7</div>
-    <button class="btn-secondary" id="copyAccount">คัดลอกเลขบัญชี</button>
+
+    <button class="btn-secondary" id="copyAccount">
+     คัดลอกเลขบัญชี
+    </button>
    </div>
 
    <div class="notice">
@@ -178,9 +396,17 @@ label{font-size:13px;color:#c9d7e6;display:block;margin-top:13px}
     <div class="muted">หมายเลขรายการ</div>
     <strong id="billCode">-</strong>
     <hr>
-    <div>ยอดชำระ: <strong id="billAmount" style="color:var(--gold)">-</strong></div>
-    <div>เหรียญที่จะได้รับ: <strong id="billCoins" style="color:var(--gold)">-</strong></div>
-    <div class="muted" style="margin-top:8px">โปรดโอนยอดเงินให้ตรงกับรายการนี้</div>
+    <div>
+     ยอดชำระ:
+     <strong id="billAmount" style="color:var(--gold)">-</strong>
+    </div>
+    <div>
+     เหรียญที่จะได้รับ:
+     <strong id="billCoins" style="color:var(--gold)">-</strong>
+    </div>
+    <div class="muted" style="margin-top:8px">
+     โปรดโอนยอดเงินให้ตรงกับรายการนี้
+    </div>
    </div>
 
    <label>แนบสลิปการโอนเงิน</label>
@@ -192,8 +418,13 @@ label{font-size:13px;color:#c9d7e6;display:block;margin-top:13px}
    <label>หมายเหตุ (ถ้ามี)</label>
    <textarea id="customerNote" rows="2" placeholder="ข้อความถึงผู้ดูแล"></textarea>
 
-   <button id="submitPaymentBtn" style="width:100%;margin-top:16px">ส่งหลักฐานการชำระเงิน</button>
-   <div class="muted" style="margin-top:10px">เหรียญจะเข้ากระเป๋าหลังผู้ดูแลตรวจสอบและอนุมัติเท่านั้น</div>
+   <button id="submitPaymentBtn" style="width:100%;margin-top:16px">
+    ส่งหลักฐานการชำระเงิน
+   </button>
+
+   <div class="muted" style="margin-top:10px">
+    เหรียญจะเข้ากระเป๋าหลังผู้ดูแลตรวจสอบและอนุมัติเท่านั้น
+   </div>
   </section>
 
   <section class="panel">
@@ -206,13 +437,18 @@ label{font-size:13px;color:#c9d7e6;display:block;margin-top:13px}
    <h2>ประวัติการใช้เหรียญ</h2>
    <div id="transactionHistory"></div>
   </section>
+
  </div>
 </main>
 
 <script>
 const SUPABASE_URL = 'https://yuaygaimfhcbuppmojnq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-';
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
 let currentUser = null;
 let selectedPrice = 0;
@@ -224,216 +460,385 @@ const $ = id => document.getElementById(id);
 
 function escapeHTML(value){
  return String(value ?? '').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
  }[c]));
 }
+
 function setMessage(text,type=''){
  $('message').className = type;
  $('message').textContent = text;
 }
+
 function formatMoney(n){
- return Number(n).toLocaleString('th-TH',{maximumFractionDigits:2});
+ return Number(n).toLocaleString('th-TH',{
+  maximumFractionDigits:2
+ });
 }
+
 function formatDate(d){
  return new Date(d).toLocaleString('th-TH');
 }
+
 function getCoins(price){
  return Number(price) * 10;
 }
+
 function selectPackage(price){
  selectedPrice = Number(price);
  $('customAmount').value = '';
+
  document.querySelectorAll('.package').forEach(el=>{
-  el.classList.toggle('active',Number(el.dataset.price)===selectedPrice);
+  el.classList.toggle(
+   'active',
+   Number(el.dataset.price)===selectedPrice
+  );
  });
+
  updateSelection();
 }
+
 function updateSelection(){
  const custom = $('customAmount').value;
+
  if(custom !== ''){
   selectedPrice = Number(custom);
-  document.querySelectorAll('.package').forEach(el=>el.classList.remove('active'));
+
+  document.querySelectorAll('.package').forEach(el=>{
+   el.classList.remove('active');
+  });
  }
- const valid = Number.isInteger(selectedPrice) && selectedPrice >= 35 && selectedPrice <= 100000;
+
+ const valid =
+  Number.isInteger(selectedPrice) &&
+  selectedPrice >= 35 &&
+  selectedPrice <= 100000;
+
  $('createBillBtn').disabled = !valid || creatingBill;
+
  $('selectedInfo').textContent = valid
   ? `${formatMoney(selectedPrice)} บาท = ${formatMoney(getCoins(selectedPrice))} เหรียญ`
   : 'ยังไม่ได้เลือกแพ็กเกจ';
 }
+
 document.querySelectorAll('.package').forEach(el=>{
- el.addEventListener('click',()=>selectPackage(el.dataset.price));
+ el.addEventListener('click',()=>{
+  selectPackage(el.dataset.price);
+ });
 });
+
 $('customAmount').addEventListener('input',updateSelection);
 
 async function init(){
  const {data:{session},error} = await db.auth.getSession();
+
  if(error) throw error;
+
  if(!session){
-  $('loading').innerHTML = 'กรุณาเข้าสู่ระบบก่อนใช้งานกระเป๋าเหรียญ<br><br><a href="auth.html">เข้าสู่ระบบ</a>';
+  $('loading').innerHTML =
+   'กรุณาเข้าสู่ระบบก่อนใช้งานกระเป๋าเหรียญ<br><br><a href="auth.html">เข้าสู่ระบบ</a>';
   return;
  }
+
  currentUser = session.user;
+
  $('userEmail').textContent = currentUser.email || '';
  $('loading').classList.add('hidden');
  $('walletContent').classList.remove('hidden');
+
  await refreshAll();
 }
+
 async function refreshAll(){
- await Promise.all([loadBalance(),loadBills(),loadTransactions()]);
+ await Promise.all([
+  loadBalance(),
+  loadBills(),
+  loadTransactions()
+ ]);
 }
+
 async function loadBalance(){
- const {data,error} = await db.from('coin_wallets').select('balance')
-  .eq('user_id',currentUser.id).maybeSingle();
- if(error) throw error;
- $('balance').textContent = formatMoney(data?.balance || 0);
-}
-async function loadBills(){
- const {data,error} = await db.from('coin_topup_bills')
-  .select('id,bill_code,amount_thb,coins,status,created_at,submitted_at,admin_note')
-  .eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
+ const {data,error} = await db
+  .from('coin_wallets')
+  .select('balance')
+  .eq('user_id',currentUser.id)
+  .maybeSingle();
+
  if(error) throw error;
 
- const labels={
+ $('balance').textContent = formatMoney(data?.balance || 0);
+}
+
+async function loadBills(){
+ const {data,error} = await db
+  .from('coin_topup_bills')
+  .select('id,bill_code,amount_thb,coins,status,created_at,submitted_at,admin_note')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false})
+  .limit(30);
+
+ if(error) throw error;
+
+ const labels = {
   pending:'รอชำระเงิน',
   payment_submitted:'รอตรวจสอบ',
   approved:'อนุมัติแล้ว',
   rejected:'ไม่อนุมัติ',
   expired:'หมดอายุ'
  };
- $('billHistory').innerHTML = data.length ? data.map(b=>`
-  <div class="bill">
-   <div class="bill-top">
-    <strong>${escapeHTML(b.bill_code)}</strong>
-    <span class="status ${escapeHTML(b.status)}">${labels[b.status] || escapeHTML(b.status)}</span>
+
+ $('billHistory').innerHTML = data.length
+  ? data.map(b=>`
+   <div class="bill">
+    <div class="bill-top">
+     <strong>${escapeHTML(b.bill_code)}</strong>
+     <span class="status ${escapeHTML(b.status)}">
+      ${labels[b.status] || escapeHTML(b.status)}
+     </span>
+    </div>
+
+    <div style="margin-top:9px">
+     ยอด ${formatMoney(b.amount_thb)} บาท · ${formatMoney(b.coins)} เหรียญ
+    </div>
+
+    <div class="muted">${formatDate(b.created_at)}</div>
+
+    ${b.admin_note
+     ? `<div class="muted">หมายเหตุ: ${escapeHTML(b.admin_note)}</div>`
+     : ''
+    }
+
+    ${b.status==='pending'
+     ? `<button class="btn-blue" style="margin-top:10px" onclick="continueBill('${b.id}')">ชำระรายการนี้</button>`
+     : ''
+    }
    </div>
-   <div style="margin-top:9px">ยอด ${formatMoney(b.amount_thb)} บาท · ${formatMoney(b.coins)} เหรียญ</div>
-   <div class="muted">${formatDate(b.created_at)}</div>
-   ${b.admin_note ? `<div class="muted">หมายเหตุ: ${escapeHTML(b.admin_note)}</div>`:''}
-   ${b.status==='pending' ? `<button class="btn-blue" style="margin-top:10px" onclick="continueBill('${b.id}')">ชำระรายการนี้</button>`:''}
-  </div>
- `).join('') : '<div class="muted" style="margin-top:15px">ยังไม่มีประวัติการเติมเหรียญ</div>';
+  `).join('')
+  : '<div class="muted" style="margin-top:15px">ยังไม่มีประวัติการเติมเหรียญ</div>';
 }
+
 async function loadTransactions(){
- const {data,error} = await db.from('coin_transactions')
+ const {data,error} = await db
+  .from('coin_transactions')
   .select('id,transaction_type,coin_amount,balance_after,description,created_at')
-  .eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false})
+  .limit(30);
+
  if(error) throw error;
 
- const names={topup:'เติมเหรียญ',purchase:'ใช้เหรียญ',refund:'คืนเหรียญ',adjustment:'ปรับยอด'};
- $('transactionHistory').innerHTML = data.length ? data.map(t=>`
-  <div class="bill">
-   <div class="bill-top">
-    <strong>${names[t.transaction_type] || escapeHTML(t.transaction_type)}</strong>
-    <strong style="color:${t.coin_amount>=0?'#91e2ae':'#ff9ca7'}">
-     ${t.coin_amount>0?'+':''}${formatMoney(t.coin_amount)} 🪙
-    </strong>
+ const names = {
+  topup:'เติมเหรียญ',
+  purchase:'ใช้เหรียญ',
+  refund:'คืนเหรียญ',
+  adjustment:'ปรับยอด'
+ };
+
+ $('transactionHistory').innerHTML = data.length
+  ? data.map(t=>`
+   <div class="bill">
+    <div class="bill-top">
+     <strong>${names[t.transaction_type] || escapeHTML(t.transaction_type)}</strong>
+
+     <strong style="color:${t.coin_amount>=0?'#91e2ae':'#ff9ca7'}">
+      ${t.coin_amount>0?'+':''}${formatMoney(t.coin_amount)} 🪙
+     </strong>
+    </div>
+
+    <div class="muted">
+     คงเหลือ ${formatMoney(t.balance_after)} เหรียญ
+    </div>
+
+    <div class="muted">
+     ${escapeHTML(t.description || '')} · ${formatDate(t.created_at)}
+    </div>
    </div>
-   <div class="muted">คงเหลือ ${formatMoney(t.balance_after)} เหรียญ</div>
-   <div class="muted">${escapeHTML(t.description || '')} · ${formatDate(t.created_at)}</div>
-  </div>
- `).join('') : '<div class="muted" style="margin-top:15px">ยังไม่มีประวัติการใช้เหรียญ</div>';
+  `).join('')
+  : '<div class="muted" style="margin-top:15px">ยังไม่มีประวัติการใช้เหรียญ</div>';
 }
 
 $('createBillBtn').addEventListener('click',async()=>{
- if(creatingBill || !Number.isInteger(selectedPrice) || selectedPrice<35 || selectedPrice>100000) return;
- creatingBill=true;
+ if(
+  creatingBill ||
+  !Number.isInteger(selectedPrice) ||
+  selectedPrice<35 ||
+  selectedPrice>100000
+ ) return;
+
+ creatingBill = true;
  updateSelection();
+
  try{
   setMessage('กำลังสร้างรายการเติมเหรียญ...');
-  const {data,error}=await db.rpc('create_coin_topup_bill',{p_amount_thb:selectedPrice});
-  if(error) throw error;
-  if(!data || !data.success) throw new Error(data?.message || 'สร้างรายการไม่สำเร็จ');
 
-  selectedBill={
+  const {data,error} = await db.rpc(
+   'create_coin_topup_bill',
+   {p_amount_thb:selectedPrice}
+  );
+
+  if(error) throw error;
+
+  if(!data || !data.success){
+   throw new Error(data?.message || 'สร้างรายการไม่สำเร็จ');
+  }
+
+  selectedBill = {
    id:data.bill_id,
    bill_code:data.bill_code,
    amount_thb:data.amount_thb,
    coins:data.coins
   };
+
   showPayment(selectedBill);
-  setMessage('สร้างรายการเรียบร้อยแล้ว กรุณาโอนเงินและแนบสลิป','success');
+
+  setMessage(
+   'สร้างรายการเรียบร้อยแล้ว กรุณาโอนเงินและแนบสลิป',
+   'success'
+  );
+
   await loadBills();
+
  }catch(e){
   setMessage(e.message || 'เกิดข้อผิดพลาด','error');
+
  }finally{
-  creatingBill=false;
+  creatingBill = false;
   updateSelection();
  }
 });
 
 function showPayment(b){
- selectedBill=b;
+ selectedBill = b;
+
  $('paymentPanel').classList.remove('hidden');
- $('billCode').textContent=b.bill_code;
- $('billAmount').textContent=formatMoney(b.amount_thb)+' บาท';
- $('billCoins').textContent=formatMoney(b.coins)+' เหรียญ';
- $('paymentPanel').scrollIntoView({behavior:'smooth'});
+
+ $('billCode').textContent = b.bill_code;
+ $('billAmount').textContent = formatMoney(b.amount_thb)+' บาท';
+ $('billCoins').textContent = formatMoney(b.coins)+' เหรียญ';
+
+ $('paymentPanel').scrollIntoView({
+  behavior:'smooth',
+  block:'start'
+ });
 }
+
 async function continueBill(id){
  try{
-  const {data,error}=await db.from('coin_topup_bills')
+  const {data,error} = await db
+   .from('coin_topup_bills')
    .select('id,bill_code,amount_thb,coins,status')
-   .eq('id',id).eq('user_id',currentUser.id).single();
+   .eq('id',id)
+   .eq('user_id',currentUser.id)
+   .single();
+
   if(error) throw error;
-  if(data.status!=='pending') throw new Error('รายการนี้ไม่อยู่ในสถานะรอชำระเงินแล้ว');
+
+  if(data.status!=='pending'){
+   throw new Error('รายการนี้ไม่อยู่ในสถานะรอชำระเงินแล้ว');
+  }
+
   showPayment(data);
- }catch(e){alert(e.message);}
+
+ }catch(e){
+  alert(e.message);
+ }
 }
+
 $('copyAccount').addEventListener('click',async()=>{
  try{
   await navigator.clipboard.writeText('5103036487');
-  $('copyAccount').textContent='คัดลอกแล้ว ✓';
- }catch(e){alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกเลขบัญชีด้วยตนเอง');}
+  $('copyAccount').textContent = 'คัดลอกแล้ว ✓';
+
+ }catch(e){
+  alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกเลขบัญชีด้วยตนเอง');
+ }
 });
 
 $('submitPaymentBtn').addEventListener('click',async()=>{
  if(!selectedBill || submittingPayment) return;
- const file=$('slipFile').files[0];
- if(!file){alert('กรุณาแนบสลิปการโอนเงิน');return;}
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-  alert('รองรับเฉพาะไฟล์ JPG, PNG และ WEBP');return;
- }
- if(file.size>5*1024*1024){alert('ไฟล์ต้องมีขนาดไม่เกิน 5 MB');return;}
 
- submittingPayment=true;
- const btn=$('submitPaymentBtn');
- btn.disabled=true;
- btn.textContent='กำลังส่งหลักฐาน...';
+ const file = $('slipFile').files[0];
+
+ if(!file){
+  alert('กรุณาแนบสลิปการโอนเงิน');
+  return;
+ }
+
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+  alert('รองรับเฉพาะไฟล์ JPG, PNG และ WEBP');
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  alert('ไฟล์ต้องมีขนาดไม่เกิน 5 MB');
+  return;
+ }
+
+ submittingPayment = true;
+
+ const btn = $('submitPaymentBtn');
+ btn.disabled = true;
+ btn.textContent = 'กำลังส่งหลักฐาน...';
 
  try{
-  const path=`${currentUser.id}/${selectedBill.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-  const {error:uploadError}=await db.storage.from('coin-topup-slips')
-   .upload(path,file,{upsert:false,contentType:file.type});
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+
+  const path =
+   `${currentUser.id}/${selectedBill.id}/${Date.now()}-${safeName}`;
+
+  const {error:uploadError} = await db.storage
+   .from('coin-topup-slips')
+   .upload(path,file,{
+    upsert:false,
+    contentType:file.type
+   });
+
   if(uploadError) throw uploadError;
 
-  const {data,error}=await db.rpc('submit_coin_topup_payment',{
-   p_bill_id:selectedBill.id,
-   p_payment_reference:$('paymentReference').value.trim()||null,
-   p_customer_note:$('customerNote').value.trim()||null,
-   p_payment_slip_path:path
-  });
+  const {data,error} = await db.rpc(
+   'submit_coin_topup_payment',
+   {
+    p_bill_id:selectedBill.id,
+    p_payment_reference:$('paymentReference').value.trim() || null,
+    p_customer_note:$('customerNote').value.trim() || null,
+    p_payment_slip_path:path
+   }
+  );
+
   if(error) throw error;
-  if(!data || !data.success) throw new Error(data?.message || 'ส่งหลักฐานไม่สำเร็จ');
+
+  if(!data || !data.success){
+   throw new Error(data?.message || 'ส่งหลักฐานไม่สำเร็จ');
+  }
 
   alert('ส่งหลักฐานเรียบร้อยแล้ว กรุณารอผู้ดูแลตรวจสอบ');
-  selectedBill=null;
+
+  selectedBill = null;
+
   $('paymentPanel').classList.add('hidden');
-  $('slipFile').value='';
-  $('paymentReference').value='';
-  $('customerNote').value='';
+  $('slipFile').value = '';
+  $('paymentReference').value = '';
+  $('customerNote').value = '';
+
   await refreshAll();
+
  }catch(e){
   alert('เกิดข้อผิดพลาด: '+(e.message || 'ไม่สามารถส่งหลักฐานได้'));
+
  }finally{
-  submittingPayment=false;
-  btn.disabled=false;
-  btn.textContent='ส่งหลักฐานการชำระเงิน';
+  submittingPayment = false;
+  btn.disabled = false;
+  btn.textContent = 'ส่งหลักฐานการชำระเงิน';
  }
 });
 
 init().catch(e=>{
- $('loading').textContent='โหลดข้อมูลไม่สำเร็จ: '+e.message;
+ $('loading').textContent = 'โหลดข้อมูลไม่สำเร็จ: '+e.message;
 });
 </script>
+
 </body>
 </html>
