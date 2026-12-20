@@ -126,7 +126,7 @@
     let signupInProgress = false;
 
     // อนุญาตเฉพาะหน้าในเว็บไซต์ MoriPanel ป้องกันการส่งต่อไปเว็บภายนอก
-    const allowedDestinations = new Set(["index.html", "profile.html", "creator.html", "creator-dashboard.html", "studio.html"]);
+    const allowedDestinations = new Set(["index.html", "profile.html", "creator.html", "studio.html"]);
     const requestedNext = new URLSearchParams(window.location.search).get("next");
     const nextPage = allowedDestinations.has(requestedNext) ? requestedNext : "profile.html";
 
