@@ -483,6 +483,40 @@ footer{text-align:center;color:#71869d;font-size:11px;margin-top:35px}
     <option value="">เลือกตอน</option>
    </select>
 
+   <div class="divider"></div>
+   <h3>ตั้งราคาตอน</h3>
+   <p class="sub">ปรับราคาเหรียญของตอนที่เลือกได้จากตรงนี้ โดยไม่ต้องสร้างตอนใหม่</p>
+
+   <label>รูปแบบการอ่าน</label>
+   <select id="pagesAccess">
+    <option value="free">อ่านฟรี</option>
+    <option value="paid">ใช้เหรียญเพื่อปลดล็อก</option>
+   </select>
+
+   <div id="pagesPriceWrap" class="hidden">
+    <label>กำหนดราคาตอน (เหรียญ)</label>
+    <input id="pagesPrice" type="number" min="1" max="100000" step="1" value="100">
+    <div class="hint">กำหนดราคาได้ตั้งแต่ 1–100,000 เหรียญ · 10 เหรียญ = 1 บาท</div>
+    <div class="revenue-box">
+     <div class="revenue-title">✦ ประมาณการรายได้จากการปลดล็อก 1 ครั้ง</div>
+     <div class="revenue-grid">
+      <div class="revenue-item">
+       <div class="revenue-label">นักอ่านต้องจ่าย</div>
+       <div class="revenue-value sky" id="pagesPreviewCoins">100 เหรียญ</div>
+       <div class="hint" id="pagesPreviewBaht">มูลค่า 10.00 บาท</div>
+      </div>
+      <div class="revenue-item">
+       <div class="revenue-label">นักเขียนได้รับ 80%</div>
+       <div class="revenue-value green" id="pagesPreviewCreator">8.00 บาท</div>
+      </div>
+     </div>
+     <div class="revenue-note">• คำนวณจาก 10 เหรียญ = 1 บาท<br>• นักเขียนได้รับ 80% ของมูลค่าราคาขาย<br>• ยอดรายได้แสดงก่อนหักภาษี</div>
+    </div>
+   </div>
+   <button class="btn btnline" type="button" id="savePagesPriceBtn">บันทึกราคาเหรียญ</button>
+   <div id="pagesPriceMessage" class="status hidden"></div>
+
+   <div class="divider"></div>
    <label>เลือกภาพหน้ามังงะ</label>
    <input id="pageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
 
@@ -1044,7 +1078,7 @@ $("pagesSeries").addEventListener("change",async()=>{
  }
 
  const {data,error}=await db.from("episodes")
-  .select("id,episode_number,title")
+  .select("id,episode_number,title,access_type,price_coins")
   .eq("series_id",seriesId)
   .eq("creator_id",user.id)
   .order("episode_number",{ascending:true});
@@ -1059,6 +1093,84 @@ $("pagesSeries").addEventListener("change",async()=>{
   (data||[]).map(ep=>
    `<option value="${ep.id}">ตอน ${ep.episode_number} · ${escapeHTML(ep.title)}</option>`
   ).join("");
+
+ $("pagesAccess").value="free";
+ $("pagesPrice").value="100";
+ $("pagesPriceWrap").classList.add("hidden");
+ hideMessage("pagesPriceMessage");
+});
+
+/* LOAD SELECTED EPISODE PRICE */
+$("pagesEpisode").addEventListener("change",async()=>{
+ const episodeId=$("pagesEpisode").value;
+ hideMessage("pagesPriceMessage");
+ if(!episodeId){
+  $("pagesAccess").value="free";
+  $("pagesPrice").value="100";
+  $("pagesPriceWrap").classList.add("hidden");
+  return;
+ }
+ const {data,error}=await db.from("episodes")
+  .select("access_type,price_coins")
+  .eq("id",episodeId)
+  .eq("creator_id",user.id)
+  .single();
+ if(error){
+  setMessage("pagesPriceMessage","โหลดราคาตอนไม่สำเร็จ: "+errorText(error),"bad");
+  return;
+ }
+ $("pagesAccess").value=data.access_type||"free";
+ $("pagesPrice").value=Number(data.price_coins)||100;
+ $("pagesPriceWrap").classList.toggle("hidden",$("pagesAccess").value!=="paid");
+ calculatePagesRevenue();
+});
+
+function calculatePagesRevenue(){
+ const coins=Math.max(0,Number($("pagesPrice").value)||0);
+ const gross=coins*0.10;
+ const creator=gross*0.80;
+ $("pagesPreviewCoins").textContent=coins.toLocaleString("th-TH")+" เหรียญ";
+ $("pagesPreviewBaht").textContent="มูลค่า "+formatMoney(gross)+" บาท";
+ $("pagesPreviewCreator").textContent=formatMoney(creator)+" บาท";
+}
+$("pagesAccess").addEventListener("change",()=>{
+ const paid=$("pagesAccess").value==="paid";
+ $("pagesPriceWrap").classList.toggle("hidden",!paid);
+ if(paid)calculatePagesRevenue();
+});
+$("pagesPrice").addEventListener("input",calculatePagesRevenue);
+
+$("savePagesPriceBtn").addEventListener("click",async()=>{
+ const btn=$("savePagesPriceBtn");
+ const episodeId=$("pagesEpisode").value;
+ const access=$("pagesAccess").value;
+ const price=access==="paid"?Number($("pagesPrice").value):0;
+ hideMessage("pagesPriceMessage");
+ if(!episodeId){
+  setMessage("pagesPriceMessage","กรุณาเลือกตอนก่อนบันทึกราคา","bad");
+  return;
+ }
+ if(access==="paid"&&(!Number.isInteger(price)||price<1||price>100000)){
+  setMessage("pagesPriceMessage","ราคาต้องอยู่ระหว่าง 1–100,000 เหรียญ","bad");
+  return;
+ }
+ btn.disabled=true;
+ try{
+  const {error}=await db.from("episodes")
+   .update({access_type:access,price_coins:price})
+   .eq("id",episodeId)
+   .eq("creator_id",user.id);
+  if(error)throw error;
+  setMessage("pagesPriceMessage",access==="paid"
+   ?`บันทึกราคาแล้ว ${price.toLocaleString("th-TH")} เหรียญ (นักเขียนได้รับ ${formatMoney(price*0.10*0.80)} บาทต่อการปลดล็อก 1 ครั้ง)`
+   :"บันทึกแล้ว ตอนนี้เป็นตอนอ่านฟรี","good");
+  await loadWorks();
+ }catch(err){
+  setMessage("pagesPriceMessage","บันทึกราคาไม่สำเร็จ: "+errorText(err),"bad");
+  console.error("MoriPanel save episode price:",err);
+ }finally{
+  btn.disabled=false;
+ }
 });
 
 /* UPLOAD EPISODE PAGES */
