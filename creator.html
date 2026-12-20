@@ -892,6 +892,9 @@ async function loadState(){
    $("settingsEmail").textContent=user.email||"—";
    await loadWorks();
    await loadDashboard();
+   const requestedTab=(location.hash||"").replace("#","");
+   const allowedTabs=["dashboard","works","newWork","episodes","uploadPages","earnings","settings"];
+   if(allowedTabs.includes(requestedTab))openTab(requestedTab);
   }else if(status==="rejected"){
    $("rejectedNote").textContent=verification.review_note||"กรุณาติดต่อทีมงานเพื่อสอบถามรายละเอียด";
    show("rejected");
