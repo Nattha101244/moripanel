@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -395,7 +394,7 @@ footer{text-align:center;color:#71869d;font-size:11px;margin-top:35px}
  <!-- NEW EPISODE WITH LIVE REVENUE CALCULATOR -->
  <div id="tab-newEpisode" class="panel hidden">
   <h2>เพิ่มตอนใหม่</h2>
-  <p class="sub">กำหนดราคาตอนและดูส่วนแบ่งรายได้ก่อนบันทึก</p>
+  <p class="sub">กำหนดราคาเป็นเหรียญ และดูรายได้ที่คุณจะได้รับก่อนบันทึก</p>
 
   <form id="episodeForm">
    <label>เลือกผลงาน</label>
@@ -424,15 +423,15 @@ footer{text-align:center;color:#71869d;font-size:11px;margin-top:35px}
    </select>
 
    <div id="priceWrap" class="hidden">
-    <label>ราคาปลดล็อกตอน (เหรียญ)</label>
+    <label>กำหนดราคาตอน (เหรียญ)</label>
     <input id="episodePrice" type="number" min="1" max="100000" step="1" value="100">
 
     <div class="hint">
-     10 เหรียญ = 1 บาท · ราคาตั้งแต่ 1–100,000 เหรียญ
+     กำหนดราคาได้ตั้งแต่ 1–100,000 เหรียญ · 10 เหรียญ = 1 บาท
     </div>
 
     <div class="revenue-box">
-     <div class="revenue-title">✦ ประมาณการรายได้จากตอนนี้</div>
+     <div class="revenue-title">✦ ประมาณการรายได้จากการปลดล็อก 1 ครั้ง</div>
 
      <div class="revenue-grid">
       <div class="revenue-item">
@@ -445,26 +444,14 @@ footer{text-align:center;color:#71869d;font-size:11px;margin-top:35px}
        <div class="revenue-label">นักเขียนได้รับ 80%</div>
        <div class="revenue-value green" id="previewCreator">8.00 บาท</div>
       </div>
-
-      <div class="revenue-item">
-       <div class="revenue-label">MoriPanel ได้รับ 20%</div>
-       <div class="revenue-value gold" id="previewPlatform">2.00 บาท</div>
-      </div>
-
-      <div class="revenue-item">
-       <div class="revenue-label">ส่วนแบ่งรายได้</div>
-       <div class="revenue-value">80 / 20</div>
-       <div class="hint">นักเขียน / MoriPanel</div>
-      </div>
      </div>
 
      <div class="divider"></div>
      <div class="revenue-note">
-      • คำนวณจาก 1 เหรียญ = 0.10 บาท<br>
-      • นักเขียนได้รับ 80% และ MoriPanel ได้รับ 20%<br>
-      • ยอดที่แสดงเป็นยอดก่อนหักภาษี<br>
-      • ภาษีหัก ณ ที่จ่ายคำนวณแยกตามกฎหมาย<br>
-      • ค่าธรรมเนียมโอนเงิน MoriPanel รับผิดชอบ
+      • คำนวณจาก 10 เหรียญ = 1 บาท<br>
+      • นักเขียนได้รับ 80% ของมูลค่าราคาขาย<br>
+      • ยอดรายได้ที่แสดงเป็นยอดก่อนหักภาษี<br>
+      • ภาษีหัก ณ ที่จ่ายคำนวณแยกตามกฎหมาย
      </div>
     </div>
    </div>
@@ -580,12 +567,10 @@ function calculateEpisodeRevenue(){
  const coins=Math.max(0,Number($("episodePrice").value)||0);
  const gross=coins*0.10;
  const creator=gross*0.80;
- const platform=gross*0.20;
 
  $("previewCoins").textContent=coins.toLocaleString("th-TH")+" เหรียญ";
  $("previewBaht").textContent="มูลค่า "+formatMoney(gross)+" บาท";
  $("previewCreator").textContent=formatMoney(creator)+" บาท";
- $("previewPlatform").textContent=formatMoney(platform)+" บาท";
 }
 
 $("episodePrice").addEventListener("input",calculateEpisodeRevenue);
@@ -881,9 +866,8 @@ async function loadWorkEpisodes(seriesId,container){
   const coins=Number(ep.price_coins)||0;
   const gross=coins*0.10;
   const creator=gross*0.80;
-  const platform=gross*0.20;
 
-  return `ตอน ${ep.episode_number}: ${ep.title} · ${coins.toLocaleString("th-TH")} เหรียญ (${formatMoney(gross)} บาท) · นักเขียน ${formatMoney(creator)} บาท · MoriPanel ${formatMoney(platform)} บาท · ${ep.status}`;
+  return `ตอน ${ep.episode_number}: ${ep.title} · ${coins.toLocaleString("th-TH")} เหรียญ (${formatMoney(gross)} บาท) · นักเขียนได้รับ ${formatMoney(creator)} บาท · ${ep.status}`;
  }).join(" | ");
 }
 
@@ -1028,9 +1012,8 @@ $("episodeForm").addEventListener("submit",async e=>{
   if(access==="paid"){
    const gross=price*0.10;
    const creator=gross*0.80;
-   const platform=gross*0.20;
 
-   message+=` ราคาขาย ${price.toLocaleString("th-TH")} เหรียญ (${formatMoney(gross)} บาท) · นักเขียน ${formatMoney(creator)} บาท · MoriPanel ${formatMoney(platform)} บาท`;
+   message+=` ราคาขาย ${price.toLocaleString("th-TH")} เหรียญ (${formatMoney(gross)} บาท) · นักเขียนได้รับ ${formatMoney(creator)} บาทต่อการปลดล็อก 1 ครั้ง`;
   }
 
   setMessage("episodeMessage",message,"good");
