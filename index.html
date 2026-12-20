@@ -461,11 +461,11 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
 </section>
 
 
-<section class="wrap creator-dashboard" id="creatorDashboard" aria-live="polite">
- <div class="overline">CREATOR SPACE</div>
- <h2>พื้นที่สำหรับนักวาด</h2>
- <p class="section-desc">จัดการผลงาน ติดตามผู้อ่าน และตรวจสอบรายได้ของคุณในแดชบอร์ดส่วนตัว</p>
- <div class="dash-links"><a href="creator-dashboard.html">เปิดแดชบอร์ดนักวาด ↗</a></div>
+<section class="wrap creator-dashboard" id="creatorDashboard">
+ <div class="overline">FOR CREATORS</div>
+ <h2>พื้นที่นักวาด MoriPanel</h2>
+ <p class="section-desc">สมัครเป็นนักวาด หรือนักวาดที่ได้รับอนุมัติแล้วสามารถกลับมาจัดการผลงานและดูรายได้ได้จากพื้นที่เดียวกัน</p>
+ <div class="dash-links"><a href="creator.html">เข้าสู่หน้าสมัคร / แดชบอร์ดนักวาด ↗</a></div>
 </section>
 
 <section id="creators">
@@ -804,21 +804,8 @@ const navAuth = document.getElementById('navAuth');
 const navAccount = document.getElementById('navAccount');
 const navLogout = document.getElementById('navLogout');
 
-async function loadCreatorHomeDashboard(user){
- const panel=document.getElementById('creatorDashboard');
- if(!panel)return;
- panel.style.display='none';
- try{
-  const {data,error}=await db.from('creator_verifications').select('review_status')
-   .eq('user_id',user.id).maybeSingle();
-  if(error)throw error;
-  if(data?.review_status==='approved')panel.style.display='block';
- }catch(error){console.warn('Creator dashboard access check:',error.message);}
-}
-
 async function updateMemberNavigation(user){
  if(!user){
-  document.getElementById('creatorDashboard').style.display='none';
   navAuth.style.display = 'inline-flex';
   navAccount.style.display = 'none';
   navLogout.style.display = 'none';
@@ -829,7 +816,6 @@ async function updateMemberNavigation(user){
  navAuth.style.display = 'none';
  navAccount.style.display = 'inline-flex';
  navLogout.style.display = 'inline-flex';
- loadCreatorHomeDashboard(user);
 
  let name =
   user.user_metadata?.display_name ||
