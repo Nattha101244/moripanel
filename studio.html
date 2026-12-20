@@ -108,6 +108,8 @@ main{margin-top:25px;padding-left:14px;padding-right:14px}
 <a class="logo" href="index.html">MoriPanel</a>
 <div class="header-right">
 <span class="user-label" id="userLabel"></span>
+<a href="creator.html" class="btn ghost" style="text-decoration:none">กลับสู่ Creator Studio</a>
+<a href="index.html" class="btn ghost" style="text-decoration:none">หน้าแรก</a>
 <button class="lang active" id="thBtn" onclick="setLang('th')">TH</button>
 <button class="lang" id="enBtn" onclick="setLang('en')">EN</button>
 </div>
@@ -465,7 +467,7 @@ async function initialize(){
 setLang(currentLang);
 const {data,error}=await db.auth.getSession();
 if(error||!data.session){
-document.getElementById('seriesList').innerHTML='<div class="empty">'+safeText(t('loginRequired'))+' <a href="auth.html" style="color:var(--sky)">เข้าสู่ระบบ / Log in</a></div>';
+document.getElementById('seriesList').innerHTML='<div class="empty">'+safeText(t('loginRequired'))+' <a href="auth.html?next=studio.html" style="color:var(--sky)">เข้าสู่ระบบ / Log in</a></div>';
 document.getElementById('formMessage').textContent=t('loginRequired');
 document.getElementById('seriesForm').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);
 return;
