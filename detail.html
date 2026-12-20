@@ -4,140 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080E18">
+<meta name="description" content="MoriPanel — รายละเอียดมังงะและเว็บตูน">
 <title>รายละเอียดเรื่อง | MoriPanel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
- --black:#080E18;--navy:#14243B;--blue:#24639A;
- --sky:#65B9E8;--gold:#D6AD55;--white:#F4F7FC;
- --muted:#9EADC0;--panel:#101C2D;--border:#263B55;
+ --black:#080E18;
+ --navy:#14243B;
+ --blue:#24639A;
+ --sky:#65B9E8;
+ --gold:#D6AD55;
+ --white:#F4F7FC;
+ --muted:#9EADC0;
+ --panel:#101C2D;
+ --border:#263B55;
+ --thai:'Mali',sans-serif;
+ --latin:'Baloo 2',sans-serif;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;background:radial-gradient(ellipse at 15% 0%,#142d49 0,transparent 38%),var(--black);
- color:var(--white);font-family:'Mali',sans-serif;min-height:100vh
+ margin:0;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 15% 0%,#142d49 0,transparent 38%),
+ var(--black);
+ color:var(--white);
+ font-family:var(--thai);
 }
+body.locked{overflow:hidden}
 button,a{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
 a{color:inherit;text-decoration:none}
 header{
- height:72px;padding:0 6%;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--border);
- background:#0B1422;position:sticky;top:0;z-index:20
+ height:72px;
+ padding:0 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ background:rgba(11,20,34,.94);
+ backdrop-filter:blur(15px);
+ position:sticky;
+ top:0;
+ z-index:20;
 }
-.logo{font-family:'Baloo 2';font-size:30px;font-weight:800;color:var(--gold)}
-.nav{display:flex;align-items:center;gap:12px}
+.logo{
+ font-family:var(--latin);
+ font-size:30px;
+ font-weight:800;
+ color:var(--gold);
+}
+.nav{display:flex;align-items:center;gap:9px}
 .nav a,.lang{
- color:var(--muted);font-size:12px;background:transparent;
- border:1px solid var(--border);padding:8px 13px;border-radius:20px
+ color:var(--muted);
+ font-size:12px;
+ background:transparent;
+ border:1px solid var(--border);
+ padding:8px 13px;
+ border-radius:20px;
 }
-.lang.active{color:var(--gold);border-color:var(--gold)}
-main{max-width:1100px;margin:35px auto;padding:0 20px 70px}
-.back{display:inline-block;color:var(--sky);font-size:13px;margin-bottom:22px}
+.lang.active{
+ color:var(--gold);
+ border-color:var(--gold);
+}
+main{
+ max-width:1100px;
+ margin:35px auto;
+ padding:0 20px 70px;
+}
+.back{
+ display:inline-block;
+ color:var(--sky);
+ font-size:13px;
+ margin-bottom:22px;
+}
 .hero{
- display:grid;grid-template-columns:280px 1fr;gap:35px;
- padding:25px;background:linear-gradient(145deg,#14243bf2,#101c2df2);
- border:1px solid var(--border);border-radius:22px
+ display:grid;
+ grid-template-columns:280px 1fr;
+ gap:35px;
+ padding:25px;
+ background:linear-gradient(145deg,#14243bf2,#101c2df2);
+ border:1px solid var(--border);
+ border-radius:22px;
 }
-.cover{
- width:100%;aspect-ratio:3/4;object-fit:cover;
- border-radius:15px;background:var(--navy);
- box-shadow:0 15px 35px #0005
+.cover,.cover-placeholder{
+ width:100%;
+ aspect-ratio:3/4;
+ object-fit:cover;
+ border-radius:15px;
+ background:var(--navy);
+ box-shadow:0 15px 35px #0005;
 }
 .cover-placeholder{
- width:100%;aspect-ratio:3/4;border-radius:15px;
- background:var(--navy);display:grid;place-items:center;
- color:var(--gold);font-size:50px
+ display:grid;
+ place-items:center;
+ color:var(--gold);
+ font-size:50px;
 }
-.info{min-width:0;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{color:var(--sky);font-size:12px;letter-spacing:1px}
-h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0}
-h1{font-size:38px;line-height:1.25;margin:8px 0}
-.pen{color:var(--muted);font-size:14px;margin-bottom:17px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.info{
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.eyebrow{
+ color:var(--sky);
+ font-size:12px;
+ letter-spacing:1px;
+}
+h1,h2,h3{
+ font-family:var(--latin);
+ margin:0;
+}
+h1{
+ font-size:38px;
+ line-height:1.25;
+ margin:8px 0;
+ overflow-wrap:anywhere;
+}
+.pen{
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:17px;
+}
+.tags{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-bottom:18px;
+}
 .tag{
- background:#183653;color:var(--sky);border:1px solid #294968;
- border-radius:20px;padding:5px 11px;font-size:11px
+ background:#183653;
+ color:var(--sky);
+ border:1px solid #294968;
+ border-radius:20px;
+ padding:5px 11px;
+ font-size:11px;
 }
-.tag.gold{background:#3A3020;color:var(--gold);border-color:#68532C}
-.description{font-size:14px;line-height:2;color:#D5DFEC;white-space:pre-wrap}
+.tag.gold{
+ background:#3A3020;
+ color:var(--gold);
+ border-color:#68532C;
+}
+.tag.locked-tag{
+ background:#382B20;
+ color:#F0C78A;
+ border-color:#70502A;
+}
+.description{
+ font-size:14px;
+ line-height:2;
+ color:#D5DFEC;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
 .meta{
- display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;
- padding-top:17px;border-top:1px solid var(--border);
- color:var(--muted);font-size:12px
+ display:flex;
+ flex-wrap:wrap;
+ gap:20px;
+ margin-top:20px;
+ padding-top:17px;
+ border-top:1px solid var(--border);
+ color:var(--muted);
+ font-size:12px;
 }
 .primary{
- border:0;background:var(--gold);color:#17130A;
- border-radius:12px;padding:12px 22px;font-weight:700
+ border:0;
+ background:linear-gradient(110deg,#F0DDA9,#D6AD55);
+ color:#17130A;
+ border-radius:12px;
+ padding:12px 22px;
+ font-weight:700;
 }
 .secondary{
- border:1px solid var(--border);background:var(--navy);
- color:var(--white);border-radius:11px;padding:10px 16px
+ border:1px solid var(--border);
+ background:var(--navy);
+ color:var(--white);
+ border-radius:11px;
+ padding:10px 16px;
+}
+.start-button{
+ margin-top:22px;
+ align-self:flex-start;
+ min-width:170px;
 }
 .section{margin-top:35px}
 .section-head{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;margin-bottom:16px
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:16px;
 }
-.section h2{font-size:25px;color:var(--sky)}
-.section-sub{font-size:12px;color:var(--muted)}
+.section h2{
+ font-size:25px;
+ color:var(--sky);
+}
+.section-sub{
+ font-size:12px;
+ color:var(--muted);
+}
 .episode-list{display:grid;gap:10px}
 .episode{
- display:flex;align-items:center;gap:15px;padding:16px;
- background:#101C2D;border:1px solid var(--border);
- border-radius:14px;transition:.2s
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:16px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:14px;
+ transition:.2s;
 }
-.episode:hover{border-color:var(--sky);transform:translateY(-1px)}
+.episode:hover{
+ border-color:var(--sky);
+ transform:translateY(-1px);
+}
 .ep-number{
- width:45px;height:45px;flex-shrink:0;border-radius:12px;
- background:#183653;color:var(--sky);display:grid;place-items:center;
- font-family:'Baloo 2';font-size:19px;font-weight:700
+ width:45px;
+ height:45px;
+ flex-shrink:0;
+ border-radius:12px;
+ background:#183653;
+ color:var(--sky);
+ display:grid;
+ place-items:center;
+ font-family:var(--latin);
+ font-size:19px;
+ font-weight:700;
 }
 .ep-info{flex:1;min-width:0}
-.ep-info h3{font-size:17px;overflow-wrap:anywhere}
-.ep-info p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.ep-action{flex-shrink:0}
+.ep-info h3{
+ font-size:17px;
+ overflow-wrap:anywhere;
+}
+.ep-info p{
+ font-size:11px;
+ color:var(--muted);
+ margin:4px 0 0;
+}
+.ep-action{
+ flex-shrink:0;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-end;
+ gap:6px;
+}
+.ep-price{
+ font-size:11px;
+ color:var(--gold);
+}
 .empty,.loading,.error{
- text-align:center;padding:35px 15px;color:var(--muted);
- background:#101C2D;border:1px solid var(--border);
- border-radius:15px;font-size:13px;line-height:2
+ text-align:center;
+ padding:35px 15px;
+ color:var(--muted);
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:15px;
+ font-size:13px;
+ line-height:2;
 }
 .error{color:#E99A9A}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ padding:30px;
+}
 
 /* Reader */
 .reader{
- display:none;position:fixed;inset:0;background:#050911;
- z-index:100;overflow-y:auto
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#050911;
+ z-index:100;
+ overflow-y:auto;
 }
 .reader.open{display:block}
 .reader-top{
- position:sticky;top:0;background:#0B1422;
- border-bottom:1px solid var(--border);padding:12px 4%;
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;z-index:5
+ position:sticky;
+ top:0;
+ background:#0B1422;
+ border-bottom:1px solid var(--border);
+ padding:12px 4%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ z-index:5;
 }
-.reader-title{font-family:'Baloo 2';font-size:17px;color:var(--gold)}
-.reader-pages{max-width:850px;margin:20px auto;padding:0 12px}
-.reader-pages img{display:block;width:100%;height:auto;margin:0 auto}
-.reader-pages .page-loading{
- padding:35px;text-align:center;color:var(--muted);font-size:13px
+.reader-title{
+ font-family:var(--latin);
+ font-size:17px;
+ color:var(--gold);
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.reader-pages{
+ max-width:850px;
+ margin:20px auto;
+ padding:0 12px;
+}
+.reader-pages img{
+ display:block;
+ width:100%;
+ height:auto;
+ margin:0 auto;
+}
+.page-loading{
+ padding:35px;
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
 }
 .reader-bottom{
- max-width:850px;margin:25px auto 50px;padding:0 12px;
- display:flex;justify-content:space-between;gap:10px
+ max-width:850px;
+ margin:25px auto 50px;
+ padding:0 12px;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
 }
-.reader-bottom button:disabled{opacity:.35;cursor:not-allowed}
-.reader-error{color:#E99A9A;text-align:center;padding:30px}
+.reader-bottom button:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+}
+.reader-error{
+ color:#E99A9A;
+ text-align:center;
+ padding:30px;
+}
 @media(max-width:700px){
  header{padding:0 15px;height:64px}
  .logo{font-size:25px}
  .nav{gap:5px}
  .nav a{display:none}
  main{margin-top:22px;padding:0 13px 50px}
- .hero{grid-template-columns:115px 1fr;gap:15px;padding:15px}
+ .hero{
+  grid-template-columns:115px 1fr;
+  gap:15px;
+  padding:15px;
+ }
  h1{font-size:25px}
  .pen{font-size:12px}
  .description{font-size:12px;line-height:1.8}
@@ -148,6 +363,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
  .ep-info h3{font-size:14px}
  .ep-info p{font-size:10px}
  .ep-action .primary{padding:9px 12px;font-size:11px}
+ .ep-price{font-size:10px}
+ .start-button{min-width:0;padding:10px 14px}
+ .reader-top{padding:10px}
+ .reader-title{font-size:13px}
+}
+@media(max-width:380px){
+ .hero{grid-template-columns:95px 1fr}
+ h1{font-size:21px}
+ .ep-action .primary{padding:8px;font-size:10px}
 }
 </style>
 </head>
@@ -157,14 +381,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
  <a class="logo" href="index.html">MoriPanel</a>
  <div class="nav">
   <a href="index.html" data-i18n="home">หน้าหลัก</a>
-  <button class="lang active" id="thBtn">TH</button>
-  <button class="lang" id="enBtn">EN</button>
+  <button class="lang active" id="thBtn" type="button">TH</button>
+  <button class="lang" id="enBtn" type="button">EN</button>
  </div>
 </header>
 
 <main>
  <a href="index.html" class="back" data-i18n="back">← กลับหน้าหลัก</a>
-
  <div id="content">
   <div class="loading" data-i18n="loading">กำลังโหลดข้อมูลเรื่อง...</div>
  </div>
@@ -172,10 +395,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
 
 <footer>MoriPanel · A home for independent stories.</footer>
 
-<!-- Reading overlay -->
 <div class="reader" id="reader">
  <div class="reader-top">
-  <button class="secondary" id="closeReader">← <span data-i18n="close">ปิด</span></button>
+  <button class="secondary" id="closeReader" type="button">← <span data-i18n="close">ปิด</span></button>
   <div class="reader-title" id="readerTitle">MoriPanel</div>
   <span id="pageCounter" style="font-size:11px;color:#9EADC0"></span>
  </div>
@@ -183,12 +405,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
   <div class="page-loading">กำลังโหลดภาพ...</div>
  </div>
  <div class="reader-bottom">
-  <button class="secondary" id="prevEpisode">← <span data-i18n="previous">ตอนก่อนหน้า</span></button>
-  <button class="primary" id="nextEpisode"><span data-i18n="next">ตอนถัดไป</span> →</button>
+  <button class="secondary" id="prevEpisode" type="button">← <span data-i18n="previous">ตอนก่อนหน้า</span></button>
+  <button class="primary" id="nextEpisode" type="button"><span data-i18n="next">ตอนถัดไป</span> →</button>
  </div>
 </div>
 
 <script>
+/* SUPABASE */
 const SUPABASE_URL='https://yuaygaimfhcbuppmojnq.supabase.co';
 const SUPABASE_KEY='sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -198,17 +421,22 @@ const params=new URLSearchParams(location.search);
 const seriesId=params.get('id');
 
 let currentLang=localStorage.getItem('mori_lang')||'th';
+if(!['th','en'].includes(currentLang))currentLang='th';
+
 let currentSeries=null;
 let episodes=[];
 let currentEpisodeIndex=0;
+let readerRequest=0;
 
 const translations={
  th:{
   home:'หน้าหลัก',back:'← กลับหน้าหลัก',
-  loading:'กำลังโหลดข้อมูลเรื่อง...',notFound:'ไม่พบเรื่องนี้',
+  loading:'กำลังโหลดข้อมูลเรื่อง...',
+  notFound:'ไม่พบเรื่องนี้ หรือเรื่องยังไม่ได้เผยแพร่',
   loadError:'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่',
   episodes:'รายชื่อตอน',episodeCount:'ตอน',
-  read:'อ่านตอนนี้',free:'อ่านฟรี',coins:'เหรียญ',
+  read:'อ่านตอนนี้',start:'เริ่มอ่าน',
+  free:'อ่านฟรี',coins:'เหรียญ',
   manga:'มังงะ',webtoon:'เว็บตูน',
   general:'ทั่วไป',teen:'วัยรุ่น',mature:'18+',
   close:'ปิด',previous:'ตอนก่อนหน้า',next:'ตอนถัดไป',
@@ -216,14 +444,23 @@ const translations={
   noDescription:'ยังไม่มีเรื่องย่อ',
   pagesError:'ไม่สามารถโหลดภาพตอนนี้ได้',
   creator:'ผู้สร้าง',language:'ภาษา',
-  updated:'อัปเดตเมื่อ',page:'หน้า'
+  updated:'อัปเดตเมื่อ',page:'หน้า',
+  locked:'ตอนนี้ใช้เหรียญ',
+  freeBadge:'อ่านฟรี',
+  paidBadge:'ใช้เหรียญ',
+  noFreeEpisode:'ยังไม่มีตอนฟรีให้เริ่มอ่าน',
+  signIn:'เข้าสู่ระบบเพื่ออ่าน',
+  noPrice:'ราคาไม่ระบุ',
+  loadingPages:'กำลังโหลดภาพตอน...'
  },
  en:{
   home:'Home',back:'← Back to Home',
-  loading:'Loading series...',notFound:'Series not found',
+  loading:'Loading series...',
+  notFound:'Series not found or not published',
   loadError:'Could not load this series. Please try again.',
   episodes:'Episodes',episodeCount:'episodes',
-  read:'Read now',free:'Free',coins:'coins',
+  read:'Read now',start:'Start reading',
+  free:'Free',coins:'coins',
   manga:'Manga',webtoon:'Webtoon',
   general:'General',teen:'Teen',mature:'18+',
   close:'Close',previous:'Previous episode',next:'Next episode',
@@ -231,11 +468,20 @@ const translations={
   noDescription:'No description available',
   pagesError:'Could not load episode pages',
   creator:'Creator',language:'Language',
-  updated:'Updated',page:'Page'
+  updated:'Updated',page:'Page',
+  locked:'Coins required',
+  freeBadge:'Free',
+  paidBadge:'Coins required',
+  noFreeEpisode:'No free episode available to start',
+  signIn:'Sign in to read',
+  noPrice:'Price unavailable',
+  loadingPages:'Loading episode pages...'
  }
 };
 
-function t(key){return translations[currentLang][key]||translations.en[key]||key}
+function t(key){
+ return translations[currentLang][key]||translations.en[key]||key;
+}
 
 function safe(value){
  return String(value??'').replace(/[&<>"']/g,c=>({
@@ -247,6 +493,7 @@ function setLang(lang){
  currentLang=lang;
  localStorage.setItem('mori_lang',lang);
  document.documentElement.lang=lang;
+
  $('thBtn').classList.toggle('active',lang==='th');
  $('enBtn').classList.toggle('active',lang==='en');
 
@@ -271,15 +518,32 @@ function formatLabel(value){
  return value==='webtoon'?t('webtoon'):t('manga');
 }
 
+function isFreeEpisode(ep){
+ return ep.access_type==='free';
+}
+
+function episodePrice(ep){
+ const price=Number(ep.price_coins);
+ if(!Number.isFinite(price)||price<0)return null;
+ return price;
+}
+
+/* SERIES DISPLAY */
 function renderSeries(){
  const s=currentSeries;
- const genres=(s.genres||[]).map(g=>
+
+ const genres=(Array.isArray(s.genres)?s.genres:[]).map(g=>
   `<span class="tag">${safe(g)}</span>`
  ).join('');
 
  const cover=s.cover_url
-  ?`<img class="cover" src="${safe(s.cover_url)}" alt="${safe(s.title)}">`
+  ?`<img class="cover" src="${safe(s.cover_url)}" alt="${safe(s.title)}" loading="eager">`
   :`<div class="cover-placeholder">✦</div>`;
+
+ const firstFreeIndex=episodes.findIndex(isFreeEpisode);
+ const startButton=firstFreeIndex>=0
+  ?`<button class="primary start-button" id="startReading" type="button">✦ ${safe(t('start'))}</button>`
+  :'';
 
  $('content').innerHTML=`
   <section class="hero">
@@ -287,46 +551,51 @@ function renderSeries(){
    <div class="info">
     <div class="eyebrow">${safe(formatLabel(s.format))}</div>
     <h1>${safe(s.title)}</h1>
-    <div class="pen">${t('creator')}: ${safe(s.pen_name||'MoriPanel Creator')}</div>
-
+    <div class="pen">${safe(t('creator'))}: ${safe(s.pen_name||'MoriPanel Creator')}</div>
     <div class="tags">
      <span class="tag">${safe(ratingLabel(s.content_rating))}</span>
-     ${s.language?`<span class="tag">${safe(s.language.toUpperCase())}</span>`:''}
+     ${s.language?`<span class="tag">${safe(String(s.language).toUpperCase())}</span>`:''}
      ${genres}
     </div>
-
     <div class="description">${safe(s.description||t('noDescription'))}</div>
-
     <div class="meta">
-     <span>✦ ${episodes.length} ${t('episodeCount')}</span>
-     <span>${t('updated')}: ${s.updated_at?new Date(s.updated_at).toLocaleDateString(currentLang==='th'?'th-TH':'en-US'):'-'}</span>
+     <span>✦ ${episodes.length} ${safe(t('episodeCount'))}</span>
+     <span>${safe(t('updated'))}: ${s.updated_at?new Date(s.updated_at).toLocaleDateString(currentLang==='th'?'th-TH':'en-US'):'-'}</span>
     </div>
+    ${startButton}
    </div>
   </section>
-
   <section class="section">
    <div class="section-head">
-    <h2>${t('episodes')}</h2>
-    <span class="section-sub">${episodes.length} ${t('episodeCount')}</span>
+    <h2>${safe(t('episodes'))}</h2>
+    <span class="section-sub">${episodes.length} ${safe(t('episodeCount'))}</span>
    </div>
    <div class="episode-list" id="episodeList"></div>
   </section>
  `;
+
+ if(firstFreeIndex>=0){
+  $('startReading').onclick=()=>openEpisode(firstFreeIndex);
+ }
 
  renderEpisodes();
 }
 
 function renderEpisodes(){
  const list=$('episodeList');
+ if(!list)return;
 
  if(!episodes.length){
-  list.innerHTML=`<div class="empty">${t('noEpisodes')}</div>`;
+  list.innerHTML=`<div class="empty">${safe(t('noEpisodes'))}</div>`;
   return;
  }
 
  list.innerHTML='';
 
  episodes.forEach((ep,index)=>{
+  const free=isFreeEpisode(ep);
+  const price=episodePrice(ep);
+
   const item=document.createElement('article');
   item.className='episode';
 
@@ -338,7 +607,7 @@ function renderEpisodes(){
   info.className='ep-info';
 
   const title=document.createElement('h3');
-  title.textContent=ep.title;
+  title.textContent=ep.title||`Episode ${ep.episode_number}`;
 
   const desc=document.createElement('p');
   desc.textContent=ep.description||'';
@@ -348,20 +617,35 @@ function renderEpisodes(){
   const action=document.createElement('div');
   action.className='ep-action';
 
-  const button=document.createElement('button');
-  button.className='primary';
-  button.textContent=t('read');
-  button.onclick=()=>openEpisode(index);
+  const badge=document.createElement('span');
+  badge.className='ep-price';
+  badge.textContent=free
+   ?t('freeBadge')
+   :price===null?t('noPrice'):`${price} ${t('coins')}`;
 
-  action.appendChild(button);
+  const button=document.createElement('button');
+  button.className=free?'primary':'secondary';
+  button.type='button';
+
+  if(free){
+   button.textContent=t('read');
+   button.onclick=()=>openEpisode(index);
+  }else{
+   button.textContent=t('locked');
+   button.disabled=true;
+   button.title=t('paidBadge');
+  }
+
+  action.append(badge,button);
   item.append(number,info,action);
   list.appendChild(item);
  });
 }
 
+/* LOAD SERIES AND PUBLISHED EPISODES */
 async function loadSeries(){
  if(!seriesId){
-  $('content').innerHTML=`<div class="error">${t('notFound')}</div>`;
+  $('content').innerHTML=`<div class="error">${safe(t('notFound'))}</div>`;
   return;
  }
 
@@ -374,8 +658,9 @@ async function loadSeries(){
    .maybeSingle();
 
   if(seriesError)throw seriesError;
+
   if(!series){
-   $('content').innerHTML=`<div class="error">${t('notFound')}</div>`;
+   $('content').innerHTML=`<div class="error">${safe(t('notFound'))}</div>`;
    return;
   }
 
@@ -395,20 +680,38 @@ async function loadSeries(){
 
  }catch(error){
   console.error('MoriPanel detail error:',error);
-  $('content').innerHTML=`<div class="error">${t('loadError')}<br>${safe(error.message||'')}</div>`;
+  $('content').innerHTML=
+   `<div class="error">${safe(t('loadError'))}<br>${safe(error.message||'')}</div>`;
  }
 }
 
+/* READER */
 async function openEpisode(index){
  if(index<0||index>=episodes.length)return;
 
- currentEpisodeIndex=index;
  const ep=episodes[index];
 
+ // ป้องกันการอ่านตอนเสียเหรียญโดยไม่มีระบบปลดล็อก
+ if(!isFreeEpisode(ep)){
+  alert(currentLang==='th'
+   ?'ตอนนี้ต้องใช้เหรียญ ระบบปลดล็อกตอนยังไม่พร้อม'
+   :'This episode requires coins. Episode unlocking is not available yet.');
+  return;
+ }
+
+ const requestId=++readerRequest;
+ currentEpisodeIndex=index;
+
  $('reader').classList.add('open');
- document.body.style.overflow='hidden';
- $('readerTitle').textContent=`${currentSeries.title} · ตอนที่ ${ep.episode_number} ${ep.title}`;
- $('readerPages').innerHTML=`<div class="page-loading">${t('loading')}</div>`;
+ document.body.classList.add('locked');
+
+ $('readerTitle').textContent=
+  `${currentSeries.title} · ตอนที่ ${ep.episode_number} ${ep.title||''}`;
+
+ $('readerPages').innerHTML=
+  `<div class="page-loading">${safe(t('loadingPages'))}</div>`;
+
+ $('pageCounter').textContent='';
  updateReaderButtons();
 
  try{
@@ -420,13 +723,18 @@ async function openEpisode(index){
 
   if(error)throw error;
 
+  if(requestId!==readerRequest)return;
+
   if(!pages||!pages.length){
-   $('readerPages').innerHTML=`<div class="reader-error">${t('pagesError')}</div>`;
+   $('readerPages').innerHTML=
+    `<div class="reader-error">${safe(t('pagesError'))}</div>`;
    return;
   }
 
   const pageResults=await Promise.all(
    pages.map(async page=>{
+    if(!page.image_path)throw new Error('Missing image_path');
+
     const {data,error}=await db.storage
      .from('episode-pages')
      .createSignedUrl(page.image_path,3600);
@@ -440,6 +748,8 @@ async function openEpisode(index){
    })
   );
 
+  if(requestId!==readerRequest)return;
+
   $('readerPages').innerHTML='';
 
   pageResults.forEach((page,index)=>{
@@ -447,17 +757,23 @@ async function openEpisode(index){
    img.src=page.url;
    img.alt=`${t('page')} ${page.page_number}`;
    img.loading=index<2?'eager':'lazy';
-   img.addEventListener('error',()=>{
+   img.decoding='async';
+   img.onerror=()=>{
     img.alt=t('pagesError');
-   });
+   };
    $('readerPages').appendChild(img);
   });
 
-  $('pageCounter').textContent=`${pageResults.length} ${t('page')}`;
+  $('pageCounter').textContent=
+   `${pageResults.length} ${t('page')}`;
 
  }catch(error){
+  if(requestId!==readerRequest)return;
+
   console.error('Episode reader error:',error);
-  $('readerPages').innerHTML=`<div class="reader-error">${t('pagesError')}<br>${safe(error.message||'')}</div>`;
+
+  $('readerPages').innerHTML=
+   `<div class="reader-error">${safe(t('pagesError'))}<br>${safe(error.message||'')}</div>`;
  }
 }
 
@@ -466,10 +782,15 @@ function updateReaderButtons(){
  $('nextEpisode').disabled=currentEpisodeIndex>=episodes.length-1;
 }
 
-$('closeReader').onclick=()=>{
+function closeReader(){
+ readerRequest++;
  $('reader').classList.remove('open');
- document.body.style.overflow='';
-};
+ document.body.classList.remove('locked');
+ $('readerPages').innerHTML='';
+ $('pageCounter').textContent='';
+}
+
+$('closeReader').onclick=closeReader;
 
 $('prevEpisode').onclick=()=>{
  if(currentEpisodeIndex>0)openEpisode(currentEpisodeIndex-1);
@@ -481,10 +802,11 @@ $('nextEpisode').onclick=()=>{
 
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('reader').classList.contains('open')){
-  $('closeReader').click();
+  closeReader();
  }
 });
 
+/* START */
 setLang(currentLang);
 loadSeries();
 </script>
