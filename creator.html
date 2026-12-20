@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -6,143 +7,323 @@
 <meta name="theme-color" content="#080E18">
 <title>MoriPanel Creator Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Itim&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#080E18;--navy:#14243B;--blue:#24639A;--sky:#65B9E8;--gold:#D6AD55;--muted:#9aabc0;--line:rgba(101,185,232,.2);--white:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#1b3856 0,transparent 38%),var(--ink);color:var(--white);font-family:'Mali',sans-serif}
-button,input,textarea,select{font:inherit}a{color:inherit;text-decoration:none}
-.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);background:#080e18dd;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
-.brand{font:800 29px/1 'Baloo 2',sans-serif;color:#fff;text-shadow:0 2px 0 #24639a}.brand span{color:var(--gold)}
-.topright{display:flex;align-items:center;gap:18px}.lang{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#dcecff;font-size:13px}.lang button{background:none;border:0;color:inherit;cursor:pointer;padding:2px 5px}.lang button.active{color:var(--gold);font-weight:700}.back{font-size:13px;color:#c5d7e9}
-.wrap{max-width:1120px;margin:auto;padding:46px 22px 80px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:700}
-h1{font:800 clamp(36px,6vw,58px)/1.05 'Baloo 2';margin:8px 0}.lead{color:#b7c8da;line-height:1.9;margin:0;max-width:720px}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:30px}.spark{width:90px;height:90px;flex:none;border:1px solid #d6ad5566;border-radius:28px;display:grid;place-items:center;color:var(--gold);font:42px 'Baloo 2';background:linear-gradient(145deg,#24639a55,#14243b55);transform:rotate(7deg)}
-.panel{background:linear-gradient(145deg,#14243bf0,#0b1727f5);border:1px solid var(--line);border-radius:23px;padding:26px;box-shadow:0 18px 55px #0003;margin-bottom:20px}
-h2{font:700 24px 'Baloo 2';margin:0 0 5px}.sub{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:13px;color:#d8e7f6;margin:15px 0 7px}
-input,textarea,select{width:100%;border:1px solid #65b9e844;background:#091523;color:#fff;border-radius:12px;padding:12px 13px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px #65b9e822}input::placeholder,textarea::placeholder{color:#71869d}
-input[type=file]{padding:10px;background:#091523}input[type=file]::file-selector-button{border:1px solid #65b9e855;background:#14243b;color:#dcecff;border-radius:8px;padding:8px 10px;margin-right:10px;cursor:pointer}
-textarea{min-height:92px;resize:vertical}select option{background:#14243b}
-.hint{font-size:11px;color:#8fa5ba;line-height:1.75;margin-top:6px}.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(100deg,var(--gold),#f0d38b);color:#172235;font-weight:700;cursor:pointer}.btn:disabled{opacity:.5;cursor:not-allowed}.btnline{background:transparent;border:1px solid var(--line);color:#d8e7f6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.status{border-radius:13px;padding:13px 15px;margin:14px 0;font-size:13px;line-height:1.8;background:#102a40;border:1px solid #65b9e833;color:#d9edff;overflow-wrap:anywhere}.warn{background:#332a17;border-color:#d6ad5555;color:#f5dfaa}.bad{background:#351d27;border-color:#ef8c9c55;color:#ffd9df}.good{background:#123326;border-color:#6ac99b55;color:#c9f5dc}
-.hidden{display:none!important}.feature{display:flex;gap:12px;margin:18px 0}.ico{width:38px;height:38px;flex:none;border-radius:13px;background:#24639a35;border:1px solid #65b9e833;display:grid;place-items:center;color:var(--sky)}
-.feature b{display:block;font:600 16px 'Baloo 2'}.feature p{margin:2px 0;color:#9fb2c6;font-size:12px;line-height:1.7}
-.checkline{display:flex;gap:10px;align-items:flex-start;margin-top:17px;color:#d8e7f6;font-size:12px;line-height:1.8}.checkline input{width:auto;margin-top:5px;accent-color:#d6ad55}
-.note{font-size:12px;color:#a9bed2;line-height:1.8;margin-top:16px}.divider{height:1px;background:var(--line);margin:23px 0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#1b3856 0,transparent 38%),var(--ink);color:var(--white);font-family:'Mali',sans-serif}
+button,input,textarea,select{font:inherit}
+a{color:inherit;text-decoration:none}
+.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);background:#080e18ee;position:sticky;top:0;z-index:5}
+.brand{font:800 29px 'Baloo 2';color:white}.brand span{color:var(--gold)}
+.topright{display:flex;gap:15px;align-items:center}
+.wrap{max-width:1180px;margin:auto;padding:38px 20px 80px}
+.hero{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:700}
+h1{font:800 clamp(32px,5vw,52px)/1.1 'Baloo 2';margin:7px 0}
+h2{font:700 23px 'Baloo 2';margin:0 0 5px}
+h3{font:700 18px 'Baloo 2';margin:0 0 8px}
+.lead,.sub{color:#aebfd1;line-height:1.8;font-size:13px}
+.spark{width:75px;height:75px;border:1px solid #d6ad5566;border-radius:24px;display:grid;place-items:center;color:var(--gold);font:38px 'Baloo 2';background:#24639a33}
+.panel{background:linear-gradient(145deg,#14243bf0,#0b1727f5);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 18px 55px #0003;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:block;font-size:13px;color:#d8e7f6;margin:13px 0 6px}
+input,textarea,select{width:100%;border:1px solid #65b9e844;background:#091523;color:white;border-radius:11px;padding:11px 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px #65b9e822}
+input::placeholder,textarea::placeholder{color:#71869d}
+input[type=file]{padding:9px}
+input[type=file]::file-selector-button{border:1px solid #65b9e855;background:#14243b;color:#dcecff;border-radius:8px;padding:7px 9px;margin-right:8px}
+textarea{min-height:85px;resize:vertical}
+select option{background:#14243b}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 20px;background:linear-gradient(100deg,var(--gold),#f0d38b);color:#172235;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnline{background:transparent;border:1px solid var(--line);color:#d8e7f6}
+.btnblue{background:linear-gradient(100deg,#24639a,#65b9e8);color:white}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.status{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.8;background:#102a40;border:1px solid #65b9e833;color:#d9edff;overflow-wrap:anywhere}
+.warn{background:#332a17;border-color:#d6ad5555;color:#f5dfaa}
+.bad{background:#351d27;border-color:#ef8c9c55;color:#ffd9df}
+.good{background:#123326;border-color:#6ac99b55;color:#c9f5dc}
+.hidden{display:none!important}
+.hint{font-size:11px;color:#8fa5ba;line-height:1.7;margin-top:5px}
+.checkline{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.8;color:#d8e7f6}
+.checkline input{width:auto;margin-top:5px;accent-color:var(--gold)}
+.divider{height:1px;background:var(--line);margin:21px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:#d8e7f6;background:#091523;cursor:pointer}
+.tab.active{background:var(--gold);color:#172235;border-color:var(--gold);font-weight:700}
+.workcard,.episodecard{border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;background:#091523}
+.workcard b,.episodecard b{color:#fff}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.list{margin-top:15px}
 footer{text-align:center;color:#71869d;font-size:11px;margin-top:35px}
-@media(max-width:780px){.grid,.two{grid-template-columns:1fr}.hero{align-items:flex-start}.spark{width:68px;height:68px;font-size:32px;border-radius:22px}.wrap{padding-top:32px}.panel{padding:20px}.back{display:none}.top{height:64px}}
+@media(max-width:780px){.grid,.two{grid-template-columns:1fr}.hero{align-items:flex-start}.spark{width:58px;height:58px;font-size:28px}.panel{padding:18px}.wrap{padding-top:25px}}
 </style>
 </head>
 <body>
 <header class="top">
  <a class="brand" href="index.html">Mori<span>Panel</span></a>
- <div class="topright"><a class="back" href="index.html" data-i18n="home">กลับหน้าหลัก</a><div class="lang"><button id="thBtn" class="active" type="button">TH</button> | <button id="enBtn" type="button">EN</button></div></div>
+ <div class="topright">
+  <a class="muted" href="index.html">กลับหน้าหลัก</a>
+  <span class="muted" id="accountLabel"></span>
+ </div>
 </header>
+
 <main class="wrap">
- <section class="hero"><div><div class="eyebrow">CREATE · SHARE · GROW</div><h1>MoriPanel Creator Studio</h1><p class="lead" data-i18n="lead">พื้นที่สร้างสรรค์ผลงานและจัดการเรื่องราวของคุณ</p></div><div class="spark">✦</div></section>
- <section id="loading" class="panel">กำลังตรวจสอบบัญชี...</section>
- <section id="signedOut" class="panel hidden"><h2 data-i18n="needLogin">เข้าสู่ระบบก่อนสมัคร</h2><p class="sub" data-i18n="needLoginDesc">ใช้ MoriPanel Account บัญชีเดิมของคุณ</p><a class="btn" href="auth.html?next=creator.html" data-i18n="login">เข้าสู่ระบบ</a></section>
- <section id="application" class="grid hidden">
-  <div class="panel">
-   <h2 data-i18n="applyTitle">สมัครเป็นนักวาด</h2><p class="sub" data-i18n="applyDesc">กรอกข้อมูลสำหรับตรวจสอบตัวตนและเปิดใช้งานบัญชีนักวาด</p>
-   <div id="appStatus"></div>
-   <form id="applyForm">
-    <h2 data-i18n="creatorInfo">ข้อมูลนักวาด</h2>
-    <label for="penName" data-i18n="penName">นามปากกา</label><input id="penName" maxlength="40" required placeholder="ชื่อนักวาดที่ต้องการใช้">
-    <label for="creatorBio" data-i18n="bio">แนะนำตัวและแนวผลงาน</label><textarea id="creatorBio" maxlength="600" required></textarea>
-    <div class="two"><div><label for="portfolio" data-i18n="portfolio">ลิงก์ผลงาน (ถ้ามี)</label><input id="portfolio" type="url" placeholder="https://"></div><div><label for="social" data-i18n="social">ช่องทางติดตาม (ถ้ามี)</label><input id="social" type="url" placeholder="https://"></div></div>
-    <div class="divider"></div>
-    <h2 data-i18n="identity">ยืนยันตัวตนและอายุ</h2>
-    <div class="status warn" data-i18n="ageNotice">ผู้สมัครต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป การส่งข้อมูลไม่ได้หมายถึงได้รับอนุมัติทันที</div>
-    <label for="legalName" data-i18n="legalName">ชื่อ–นามสกุลตามบัตรประชาชน</label><input id="legalName" autocomplete="name" maxlength="150" required>
-    <label for="dob" data-i18n="dob">วันเดือนปีเกิด</label><input id="dob" type="date" required>
-    <label for="idFile" data-i18n="idPhoto">อัปโหลดภาพบัตรประชาชน</label><input id="idFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><div class="hint" data-i18n="fileHint">JPG, PNG, WebP หรือ PDF ขนาดไม่เกิน 5 MB</div>
-    <div class="divider"></div>
-    <h2 data-i18n="bankInfo">บัญชีธนาคารสำหรับรับเงิน</h2>
-    <div class="status" data-i18n="bankNotice">บัญชีต้องเป็นบัญชีส่วนตัวของผู้สมัคร และชื่อเจ้าของบัญชีต้องตรงกับชื่อบนเอกสารยืนยันตัวตน</div>
-    <label for="bankName" data-i18n="bankName">ธนาคาร</label>
-    <select id="bankName" required><option value="">เลือกธนาคาร</option><option>ธนาคารกรุงเทพ</option><option>ธนาคารกสิกรไทย</option><option>ธนาคารกรุงไทย</option><option>ธนาคารไทยพาณิชย์</option><option>ธนาคารกรุงศรีอยุธยา</option><option>ธนาคารทหารไทยธนชาต (ttb)</option><option>ธนาคารออมสิน</option><option>ธนาคาร ธ.ก.ส.</option><option>ธนาคารอาคารสงเคราะห์</option><option>ธนาคารซีไอเอ็มบี ไทย</option><option>ธนาคารยูโอบี</option><option>ธนาคารเกียรตินาคินภัทร</option><option>ธนาคารอื่น</option></select>
-    <div class="two"><div><label for="bankAccountName" data-i18n="accountName">ชื่อเจ้าของบัญชี</label><input id="bankAccountName" maxlength="150" required></div><div><label for="bankNumber" data-i18n="accountNumber">เลขที่บัญชี</label><input id="bankNumber" inputmode="numeric" autocomplete="off" maxlength="30" required></div></div>
-    <label for="bankFile" data-i18n="bankDoc">อัปโหลดหน้าสมุดบัญชีหรือเอกสารยืนยันบัญชี</label><input id="bankFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><div class="hint" data-i18n="fileHint">JPG, PNG, WebP หรือ PDF ขนาดไม่เกิน 5 MB</div>
-    <div class="divider"></div>
-    <h2 data-i18n="taxInfo">ข้อมูลภาษี</h2>
-    <label for="taxType" data-i18n="taxType">ประเภทผู้รับเงิน</label><select id="taxType" required><option value="">เลือกประเภท</option><option value="individual">บุคคลธรรมดา</option><option value="juristic_person">นิติบุคคล</option></select>
-    <label for="taxId" data-i18n="taxId">เลขประจำตัวผู้เสียภาษี (ถ้ามี/ตามที่กฎหมายกำหนด)</label><input id="taxId" inputmode="numeric" maxlength="20">
-    <div class="status" data-i18n="taxNotice">ภาษีจะคำนวณแยกจากค่าส่วนกลาง 20% โดยอัตราหัก ณ ที่จ่ายขึ้นอยู่กับประเภทเงินได้และสถานะทางภาษีของคุณ ระบบจะไม่กำหนดอัตราเดียวให้ทุกคน</div>
-    <div class="divider"></div>
-    <h2 data-i18n="revenueTerms">ส่วนแบ่งรายได้และเงื่อนไข</h2>
-    <div class="status"><b data-i18n="creator80">นักวาดได้รับ 80%</b><br><span data-i18n="platform20">MoriPanel ได้รับ 20% เป็นค่าส่วนกลางแพลตฟอร์ม</span><br><span data-i18n="taxSeparate">ภาษีหักแยกต่างหากตามกฎหมาย</span><br><span data-i18n="transferFee">ค่าธรรมเนียมโอน MoriPanel รับผิดชอบ ไม่หักจากนักวาด</span><br><span data-i18n="payoutDate">กำหนดจ่ายวันที่ 2 ของเดือน และยอดถอนขั้นต่ำ 100 บาท</span></div>
-    <label class="checkline"><input id="adultConfirm" type="checkbox" required><span data-i18n="adultCheck">ฉันยืนยันว่ามีอายุ 18 ปีบริบูรณ์ขึ้นไป และข้อมูลที่ส่งเป็นความจริง</span></label>
-    <label class="checkline"><input id="bankConfirm" type="checkbox" required><span data-i18n="bankCheck">ฉันยืนยันว่าบัญชีธนาคารเป็นบัญชีส่วนตัวของฉัน และชื่อเจ้าของบัญชีตรงกับเอกสารยืนยันตัวตน</span></label>
-    <label class="checkline"><input id="termsConfirm" type="checkbox" required><span data-i18n="termsCheck">ฉันอ่านและยอมรับเงื่อนไขส่วนแบ่งรายได้ 80/20 และการตรวจสอบใบสมัคร</span></label>
-    <div class="status warn" data-i18n="privacyWarning">คำเตือน: เอกสารบัตรประชาชนและบัญชีธนาคารเป็นข้อมูลอ่อนไหว โปรดอ่านประกาศความเป็นส่วนตัวและนโยบายเก็บรักษาข้อมูลของ MoriPanel ก่อนส่งใบสมัคร ระยะเวลาตรวจสอบไม่เกิน 3 วัน</div>
-    <div class="actions"><button class="btn" id="submitBtn" type="submit" data-i18n="submit">ส่งใบสมัคร</button></div>
-    <div id="formMessage" class="note" role="status"></div>
-   </form>
-  </div>
-  <aside class="panel">
-   <h2 data-i18n="processTitle">หลังส่งใบสมัคร</h2>
-   <div class="feature"><div class="ico">01</div><div><b data-i18n="step1">ตรวจสอบข้อมูล</b><p data-i18n="step1d">ทีมงานตรวจสอบข้อมูลตัวตนและบัญชีรับเงิน</p></div></div>
-   <div class="feature"><div class="ico">02</div><div><b data-i18n="step2">รอการอนุมัติ</b><p data-i18n="step2d">สถานะใบสมัครจะแสดงใน Creator Studio</p></div></div>
-   <div class="feature"><div class="ico">03</div><div><b data-i18n="step3">เปิด Creator Studio</b><p data-i18n="step3d">เมื่อผ่านการตรวจสอบ จึงเริ่มจัดการผลงานได้</p></div></div>
+<section class="hero">
+ <div>
+  <div class="eyebrow">CREATE · SHARE · GROW</div>
+  <h1>MoriPanel Creator Studio</h1>
+  <p class="lead">พื้นที่สร้างสรรค์ผลงานและจัดการเรื่องราวของคุณ</p>
+ </div>
+ <div class="spark">✦</div>
+</section>
+
+<section id="loading" class="panel">กำลังตรวจสอบบัญชี...</section>
+
+<section id="signedOut" class="panel hidden">
+ <h2>เข้าสู่ระบบก่อนใช้งาน</h2>
+ <p class="sub">ใช้ MoriPanel Account บัญชีเดิมของคุณ</p>
+ <a class="btn" href="auth.html?next=creator.html">เข้าสู่ระบบ</a>
+</section>
+
+<!-- APPLICATION -->
+<section id="application" class="grid hidden">
+ <div class="panel">
+  <h2>สมัครเป็นนักวาด</h2>
+  <p class="sub">กรอกข้อมูลเพื่อยืนยันตัวตนและเปิดใช้งานบัญชีนักวาด</p>
+  <div id="appStatus"></div>
+
+  <form id="applyForm">
+   <h3>ข้อมูลนักวาด</h3>
+   <label>นามปากกา</label>
+   <input id="penName" maxlength="40" required placeholder="ชื่อนักวาดที่ต้องการใช้">
+
+   <label>แนะนำตัวและแนวผลงาน</label>
+   <textarea id="creatorBio" maxlength="600" required></textarea>
+
+   <div class="two">
+    <div><label>ลิงก์ผลงาน (ถ้ามี)</label><input id="portfolio" type="url" placeholder="https://"></div>
+    <div><label>ช่องทางติดตาม (ถ้ามี)</label><input id="social" type="url" placeholder="https://"></div>
+   </div>
+
    <div class="divider"></div>
-   <h2 data-i18n="financeTitle">ระบบรายได้</h2>
-   <p class="sub" data-i18n="financeDesc">หน้ารายงานการขายและหน้าการจ่ายเงินจะแสดงข้อมูลจริงแยกกัน ได้แก่ ยอดขาย ค่าส่วนกลาง ภาษี และยอดสุทธิ ไม่แสดงยอดจำลอง</p>
-   <div class="status"><b>80 / 20</b><br><span data-i18n="shareDesc">นักวาด 80% · MoriPanel 20%</span></div>
-  </aside>
- </section>
- <section id="pending" class="panel hidden"><h2 data-i18n="pendingTitle">ส่งใบสมัครแล้ว</h2><div class="status warn" data-i18n="pendingDesc">ใบสมัครอยู่ระหว่างตรวจสอบ</div><p id="pendingName" class="sub"></p><button class="btn btnline" id="refreshBtn" data-i18n="refresh">ตรวจสอบสถานะอีกครั้ง</button></section>
- <section id="rejected" class="panel hidden"><h2 data-i18n="rejectedTitle">ใบสมัครยังไม่ได้รับอนุมัติ</h2><div class="status bad" data-i18n="rejectedDesc">กรุณาติดต่อทีมงาน MoriPanel เพื่อสอบถามรายละเอียด</div></section>
- <section id="approved" class="panel hidden"><div class="eyebrow">CREATOR ACCESS</div><h2 data-i18n="approvedTitle">บัญชีนักวาดเปิดใช้งานแล้ว</h2><p class="sub" data-i18n="approvedDesc">ขั้นต่อไปจะเชื่อมระบบลงผลงาน รายงานการขาย และการจ่ายเงินจากข้อมูลธุรกรรมจริง</p><div class="status">ส่วนแบ่งรายได้: นักวาด 80% · MoriPanel 20%<br>ภาษีหักแยกต่างหาก · ค่าธรรมเนียมโอน MoriPanel รับผิดชอบ</div><p class="note" data-i18n="noFake">ยังไม่มีการแสดงยอดขายหรือยอดจ่ายจนกว่าจะมีธุรกรรมจริง</p></section>
- <footer>A home for independent stories. · MoriPanel</footer>
+   <h3>ยืนยันตัวตนและอายุ</h3>
+   <div class="status warn">ผู้สมัครต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป การส่งข้อมูลไม่ได้หมายถึงได้รับอนุมัติทันที</div>
+
+   <label>ชื่อ–นามสกุลตามบัตรประชาชน</label>
+   <input id="legalName" autocomplete="name" maxlength="150" required>
+
+   <label>วันเดือนปีเกิด</label>
+   <input id="dob" type="date" required>
+
+   <label>อัปโหลดภาพบัตรประชาชน</label>
+   <input id="idFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+   <div class="hint">JPG, PNG, WebP หรือ PDF ขนาดไม่เกิน 5 MB</div>
+
+   <div class="divider"></div>
+   <h3>บัญชีธนาคารสำหรับรับเงิน</h3>
+   <div class="status">บัญชีต้องเป็นบัญชีส่วนตัวของผู้สมัคร และชื่อเจ้าของบัญชีต้องตรงกับชื่อบนเอกสารยืนยันตัวตน</div>
+
+   <label>ธนาคาร</label>
+   <select id="bankName" required>
+    <option value="">เลือกธนาคาร</option>
+    <option>ธนาคารกรุงเทพ</option><option>ธนาคารกสิกรไทย</option>
+    <option>ธนาคารกรุงไทย</option><option>ธนาคารไทยพาณิชย์</option>
+    <option>ธนาคารกรุงศรีอยุธยา</option><option>ธนาคารทหารไทยธนชาต (ttb)</option>
+    <option>ธนาคารออมสิน</option><option>ธนาคาร ธ.ก.ส.</option>
+    <option>ธนาคารอาคารสงเคราะห์</option><option>ธนาคารซีไอเอ็มบี ไทย</option>
+    <option>ธนาคารยูโอบี</option><option>ธนาคารเกียรตินาคินภัทร</option>
+    <option>ธนาคารอื่น</option>
+   </select>
+
+   <div class="two">
+    <div><label>ชื่อเจ้าของบัญชี</label><input id="bankAccountName" maxlength="150" required></div>
+    <div><label>เลขที่บัญชี</label><input id="bankNumber" inputmode="numeric" autocomplete="off" maxlength="30" required></div>
+   </div>
+
+   <label>อัปโหลดหน้าสมุดบัญชีหรือเอกสารยืนยันบัญชี</label>
+   <input id="bankFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+   <div class="hint">JPG, PNG, WebP หรือ PDF ขนาดไม่เกิน 5 MB</div>
+
+   <div class="divider"></div>
+   <h3>ข้อมูลภาษี</h3>
+   <label>ประเภทผู้รับเงิน</label>
+   <select id="taxType" required>
+    <option value="">เลือกประเภท</option>
+    <option value="individual">บุคคลธรรมดา</option>
+    <option value="juristic_person">นิติบุคคล</option>
+   </select>
+   <label>เลขประจำตัวผู้เสียภาษี (ถ้ามี/ตามที่กฎหมายกำหนด)</label>
+   <input id="taxId" inputmode="numeric" maxlength="20">
+   <div class="status">ภาษีจะคำนวณแยกจากค่าส่วนกลาง 20% โดยอัตราหัก ณ ที่จ่ายขึ้นอยู่กับประเภทเงินได้และสถานะทางภาษี ระบบจะไม่กำหนดอัตราเดียวให้ทุกคน</div>
+
+   <div class="divider"></div>
+   <h3>ส่วนแบ่งรายได้และเงื่อนไข</h3>
+   <div class="status">
+    <b>นักวาดได้รับ 80%</b><br>
+    MoriPanel ได้รับ 20% เป็นค่าส่วนกลางแพลตฟอร์ม<br>
+    ภาษีหักแยกต่างหากตามกฎหมาย<br>
+    ค่าธรรมเนียมโอน MoriPanel รับผิดชอบ ไม่หักจากนักวาด<br>
+    กำหนดจ่ายวันที่ 2 ของเดือน และยอดถอนขั้นต่ำ 100 บาท
+   </div>
+
+   <label class="checkline"><input id="adultConfirm" type="checkbox" required><span>ฉันยืนยันว่ามีอายุ 18 ปีบริบูรณ์ขึ้นไป และข้อมูลที่ส่งเป็นความจริง</span></label>
+   <label class="checkline"><input id="bankConfirm" type="checkbox" required><span>ฉันยืนยันว่าบัญชีธนาคารเป็นบัญชีส่วนตัวของฉัน และชื่อเจ้าของบัญชีตรงกับเอกสารยืนยันตัวตน</span></label>
+   <label class="checkline"><input id="termsConfirm" type="checkbox" required><span>ฉันอ่านและยอมรับเงื่อนไขส่วนแบ่งรายได้ 80/20 และการตรวจสอบใบสมัคร</span></label>
+
+   <div class="status warn">คำเตือน: เอกสารบัตรประชาชนและบัญชีธนาคารเป็นข้อมูลอ่อนไหว โปรดอ่านประกาศความเป็นส่วนตัวและนโยบายเก็บรักษาข้อมูลของ MoriPanel ก่อนส่งใบสมัคร ระยะเวลาตรวจสอบไม่เกิน 3 วัน</div>
+   <div class="actions"><button class="btn" id="submitBtn" type="submit">ส่งใบสมัคร</button></div>
+   <div id="formMessage" class="muted" role="status"></div>
+  </form>
+ </div>
+
+ <aside class="panel">
+  <h2>หลังส่งใบสมัคร</h2>
+  <div class="status">01 · ตรวจสอบข้อมูล<br><span class="muted">ทีมงานตรวจสอบข้อมูลตัวตนและบัญชีรับเงิน</span></div>
+  <div class="status">02 · รอการอนุมัติ<br><span class="muted">สถานะใบสมัครจะแสดงใน Creator Studio</span></div>
+  <div class="status">03 · เปิด Creator Studio<br><span class="muted">เมื่อผ่านการตรวจสอบ จึงเริ่มจัดการผลงานได้</span></div>
+  <div class="divider"></div>
+  <h2>ระบบรายได้</h2>
+  <p class="sub">ระบบจะแสดงข้อมูลจริงจากธุรกรรม ไม่สร้างยอดขายจำลอง</p>
+  <div class="status"><b>80 / 20</b><br>นักวาด 80% · MoriPanel 20%</div>
+ </aside>
+</section>
+
+<section id="pending" class="panel hidden">
+ <h2>ส่งใบสมัครแล้ว</h2>
+ <div class="status warn">ใบสมัครอยู่ระหว่างตรวจสอบ ระยะเวลาตรวจสอบไม่เกิน 3 วัน</div>
+ <p id="pendingName" class="sub"></p>
+ <button class="btn btnline" id="refreshBtn">ตรวจสอบสถานะอีกครั้ง</button>
+</section>
+
+<section id="rejected" class="panel hidden">
+ <h2>ใบสมัครยังไม่ได้รับอนุมัติ</h2>
+ <div class="status bad">กรุณาติดต่อทีมงาน MoriPanel เพื่อสอบถามรายละเอียดเพิ่มเติม</div>
+ <p id="rejectedNote" class="sub"></p>
+ <button class="btn btnline" id="refreshRejected">ตรวจสอบสถานะอีกครั้ง</button>
+</section>
+
+<!-- APPROVED CREATOR STUDIO -->
+<section id="approved" class="hidden">
+ <div class="panel">
+  <div class="eyebrow">CREATOR ACCESS</div>
+  <h2>ยินดีต้อนรับสู่ Creator Studio ✦</h2>
+  <p class="sub">จัดการผลงานมังงะ ตอน และภาพหน้าตอนของคุณได้จากที่นี่</p>
+  <div class="status good">บัญชีนักวาดได้รับการอนุมัติแล้ว</div>
+  <div class="tabs">
+   <button class="tab active" data-tab="works">ผลงานของฉัน</button>
+   <button class="tab" data-tab="newWork">สร้างผลงาน</button>
+   <button class="tab" data-tab="newEpisode">เพิ่มตอน</button>
+   <button class="tab" data-tab="uploadPages">อัปโหลดหน้ามังงะ</button>
+  </div>
+ </div>
+
+ <div id="tab-works" class="panel">
+  <h2>ผลงานของฉัน</h2>
+  <p class="sub">แสดงผลงานที่สร้างด้วยบัญชีนี้ ทั้งฉบับร่างและเผยแพร่แล้ว</p>
+  <button class="btn btnline" id="reloadWorks">รีเฟรชรายการ</button>
+  <div id="worksList" class="list">กำลังโหลด...</div>
+ </div>
+
+ <div id="tab-newWork" class="panel hidden">
+  <h2>สร้างผลงานใหม่</h2>
+  <p class="sub">ข้อมูลผลงานจะถูกบันทึกเป็นฉบับร่างก่อน</p>
+  <form id="workForm">
+   <label>ชื่อเรื่อง</label><input id="workTitle" maxlength="150" required>
+   <label>คำโปรย / เรื่องย่อ</label><textarea id="workDescription" maxlength="5000"></textarea>
+   <label>นามปากกา</label><input id="workPenName" maxlength="40" required>
+   <div class="two">
+    <div><label>รูปแบบผลงาน</label><select id="workFormat"><option value="manga">มังงะ</option><option value="webtoon">เว็บตูน</option><option value="comic">คอมิก</option><option value="novel">นิยาย</option></select></div>
+    <div><label>ภาษา</label><select id="workLanguage"><option value="th">ไทย</option><option value="en">อังกฤษ</option><option value="ja">ญี่ปุ่น</option><option value="other">อื่น ๆ</option></select></div>
+   </div>
+   <label>หมวดหมู่ (พิมพ์คั่นด้วยเครื่องหมายจุลภาค)</label>
+   <input id="workGenres" placeholder="แฟนตาซี, โรแมนซ์, แอ็กชัน">
+   <label>ระดับเนื้อหา</label>
+   <select id="workRating"><option value="general">ทั่วไป</option><option value="teen">วัยรุ่น</option><option value="mature">ผู้ใหญ่</option></select>
+   <label>ภาพปกผลงาน</label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
+   <div class="hint">แนะนำ JPG, PNG หรือ WebP ขนาดไม่เกิน 5 MB</div>
+   <div class="actions"><button class="btn" id="createWorkBtn">บันทึกผลงาน</button></div>
+  </form>
+  <div id="workMessage" class="status hidden"></div>
+ </div>
+
+ <div id="tab-newEpisode" class="panel hidden">
+  <h2>เพิ่มตอนใหม่</h2>
+  <p class="sub">เลือกผลงาน แล้วกำหนดชื่อตอนและรูปแบบการอ่าน</p>
+  <form id="episodeForm">
+   <label>เลือกผลงาน</label><select id="episodeSeries" required><option value="">กำลังโหลดผลงาน...</option></select>
+   <div class="two">
+    <div><label>เลขตอน</label><input id="episodeNumber" type="number" min="0" step="1" value="1" required></div>
+    <div><label>ชื่อตอน</label><input id="episodeTitle" maxlength="150" required></div>
+   </div>
+   <label>รายละเอียดตอน</label><textarea id="episodeDescription" maxlength="3000"></textarea>
+   <label>รูปแบบการอ่าน</label>
+   <select id="episodeAccess"><option value="free">อ่านฟรี</option><option value="paid">ใช้เหรียญเพื่อปลดล็อก</option></select>
+   <div id="priceWrap" class="hidden">
+    <label>ราคาเหรียญ</label><input id="episodePrice" type="number" min="1" max="100000" step="1" value="10">
+    <div class="hint">กำหนดราคาเป็นจำนวนเหรียญ 1–100,000 เหรียญ</div>
+   </div>
+   <div class="status warn">ตอนใหม่จะถูกบันทึกเป็นฉบับร่าง และยังไม่แสดงให้นักอ่านจนกว่าจะมีขั้นตอนเผยแพร่</div>
+   <div class="actions"><button class="btn" id="createEpisodeBtn">สร้างตอน</button></div>
+  </form>
+  <div id="episodeMessage" class="status hidden"></div>
+ </div>
+
+ <div id="tab-uploadPages" class="panel hidden">
+  <h2>อัปโหลดหน้ามังงะ</h2>
+  <p class="sub">เลือกตอนที่สร้างไว้แล้ว จากนั้นเลือกภาพหลายไฟล์เพื่ออัปโหลดเรียงตามชื่อไฟล์</p>
+  <form id="pagesForm">
+   <label>เลือกผลงาน</label><select id="pagesSeries" required><option value="">เลือกผลงาน</option></select>
+   <label>เลือกตอน</label><select id="pagesEpisode" required><option value="">เลือกตอน</option></select>
+   <label>เลือกภาพหน้ามังงะ</label>
+   <input id="pageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+   <div class="hint">รองรับ JPG, PNG, WebP แต่ละไฟล์ไม่เกิน 10 MB ระบบจะเรียงตามชื่อไฟล์ก่อนอัปโหลด</div>
+   <div class="status warn">ภาพจะถูกเก็บในพื้นที่ส่วนตัวของ MoriPanel ไม่ใช่ลิงก์สาธารณะ</div>
+   <div class="actions"><button class="btn" id="uploadPagesBtn">อัปโหลดภาพ</button></div>
+  </form>
+  <div id="pagesMessage" class="status hidden"></div>
+ </div>
+</section>
+
+<footer>A home for independent stories. · MoriPanel</footer>
 </main>
+
 <script>
 const SUPABASE_URL="https://yuaygaimfhcbuppmojnq.supabase.co";
 const SUPABASE_KEY="sb_publishable_U52s9BfGThZh2vTn0ZfDbw_NSbERSG-";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let user=null,lang="th";
-
-const translations={
-th:{home:"กลับหน้าหลัก",lead:"พื้นที่สร้างสรรค์ผลงานและจัดการเรื่องราวของคุณ",needLogin:"เข้าสู่ระบบก่อนสมัคร",needLoginDesc:"ใช้ MoriPanel Account บัญชีเดิมของคุณ",login:"เข้าสู่ระบบ",applyTitle:"สมัครเป็นนักวาด",applyDesc:"กรอกข้อมูลสำหรับตรวจสอบตัวตนและเปิดใช้งานบัญชีนักวาด",creatorInfo:"ข้อมูลนักวาด",penName:"นามปากกา",bio:"แนะนำตัวและแนวผลงาน",portfolio:"ลิงก์ผลงาน (ถ้ามี)",social:"ช่องทางติดตาม (ถ้ามี)",identity:"ยืนยันตัวตนและอายุ",ageNotice:"ผู้สมัครต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป การส่งข้อมูลไม่ได้หมายถึงได้รับอนุมัติทันที",legalName:"ชื่อ–นามสกุลตามบัตรประชาชน",dob:"วันเดือนปีเกิด",idPhoto:"อัปโหลดภาพบัตรประชาชน",fileHint:"JPG, PNG, WebP หรือ PDF ขนาดไม่เกิน 5 MB",bankInfo:"บัญชีธนาคารสำหรับรับเงิน",bankNotice:"บัญชีต้องเป็นบัญชีส่วนตัวของผู้สมัคร และชื่อเจ้าของบัญชีต้องตรงกับชื่อบนเอกสารยืนยันตัวตน",bankName:"ธนาคาร",accountName:"ชื่อเจ้าของบัญชี",accountNumber:"เลขที่บัญชี",bankDoc:"อัปโหลดหน้าสมุดบัญชีหรือเอกสารยืนยันบัญชี",taxInfo:"ข้อมูลภาษี",taxType:"ประเภทผู้รับเงิน",taxId:"เลขประจำตัวผู้เสียภาษี (ถ้ามี/ตามที่กฎหมายกำหนด)",taxNotice:"ภาษีจะคำนวณแยกจากค่าส่วนกลาง 20% โดยอัตราหัก ณ ที่จ่ายขึ้นอยู่กับประเภทเงินได้และสถานะทางภาษีของคุณ ระบบจะไม่กำหนดอัตราเดียวให้ทุกคน",revenueTerms:"ส่วนแบ่งรายได้และเงื่อนไข",creator80:"นักวาดได้รับ 80%",platform20:"MoriPanel ได้รับ 20% เป็นค่าส่วนกลางแพลตฟอร์ม",taxSeparate:"ภาษีหักแยกต่างหากตามกฎหมาย",transferFee:"ค่าธรรมเนียมโอน MoriPanel รับผิดชอบ ไม่หักจากนักวาด",payoutDate:"กำหนดจ่ายวันที่ 2 ของเดือน และยอดถอนขั้นต่ำ 100 บาท",adultCheck:"ฉันยืนยันว่ามีอายุ 18 ปีบริบูรณ์ขึ้นไป และข้อมูลที่ส่งเป็นความจริง",bankCheck:"ฉันยืนยันว่าบัญชีธนาคารเป็นบัญชีส่วนตัวของฉัน และชื่อเจ้าของบัญชีตรงกับเอกสารยืนยันตัวตน",termsCheck:"ฉันอ่านและยอมรับเงื่อนไขส่วนแบ่งรายได้ 80/20 และการตรวจสอบใบสมัคร",privacyWarning:"คำเตือน: เอกสารบัตรประชาชนและบัญชีธนาคารเป็นข้อมูลอ่อนไหว โปรดอ่านประกาศความเป็นส่วนตัวและนโยบายเก็บรักษาข้อมูลของ MoriPanel ก่อนส่งใบสมัคร ระยะเวลาตรวจสอบไม่เกิน 3 วัน",submit:"ส่งใบสมัคร",processTitle:"หลังส่งใบสมัคร",step1:"ตรวจสอบข้อมูล",step1d:"ทีมงานตรวจสอบข้อมูลตัวตนและบัญชีรับเงิน",step2:"รอการอนุมัติ",step2d:"สถานะใบสมัครจะแสดงใน Creator Studio",step3:"เปิด Creator Studio",step3d:"เมื่อผ่านการตรวจสอบ จึงเริ่มจัดการผลงานได้",financeTitle:"ระบบรายได้",financeDesc:"หน้ารายงานการขายและหน้าการจ่ายเงินจะแสดงข้อมูลจริงแยกกัน ได้แก่ ยอดขาย ค่าส่วนกลาง ภาษี และยอดสุทธิ ไม่แสดงยอดจำลอง",shareDesc:"นักวาด 80% · MoriPanel 20%",pendingTitle:"ส่งใบสมัครแล้ว",pendingDesc:"ใบสมัครอยู่ระหว่างตรวจสอบ",refresh:"ตรวจสอบสถานะอีกครั้ง",rejectedTitle:"ผลการสมัคร: ยังไม่ได้รับอนุมัติ",rejectedDesc:"ขณะนี้ใบสมัครของคุณยังไม่ได้รับการอนุมัติ หากต้องการสอบถามรายละเอียดเพิ่มเติม กรุณาติดต่อทีมงาน MoriPanel",approvedTitle:"ผลการสมัคร: อนุมัติแล้ว",approvedDesc:"ยินดีด้วย! บัญชีนักวาด MoriPanel ของคุณได้รับการอนุมัติแล้ว สามารถเข้าสู่ Creator Studio เพื่อเริ่มจัดการผลงานได้",noFake:"ยังไม่มีการแสดงยอดขายหรือยอดจ่ายจนกว่าจะมีธุรกรรมจริง"},
-en:{home:"Home",lead:"A creative space to build and manage your stories.",needLogin:"Sign in before applying",needLoginDesc:"Use your existing MoriPanel Account.",login:"Sign in",applyTitle:"Apply to become a creator",applyDesc:"Provide the information needed to verify your identity and creator account.",creatorInfo:"Creator information",penName:"Pen name",bio:"About you and your work",portfolio:"Portfolio link (optional)",social:"Social link (optional)",identity:"Identity and age verification",ageNotice:"Applicants must be at least 18 years old. Submission does not mean automatic approval.",legalName:"Full legal name as shown on ID",dob:"Date of birth",idPhoto:"Upload identity document",fileHint:"JPG, PNG, WebP or PDF, maximum 5 MB",bankInfo:"Bank account for payouts",bankNotice:"The bank account must be your personal account and the account holder name must match your identity document.",bankName:"Bank",accountName:"Bank account holder name",accountNumber:"Account number",bankDoc:"Upload bank book or account confirmation",taxInfo:"Tax information",taxType:"Payee type",taxId:"Tax identification number (if applicable)",taxNotice:"Tax is calculated separately from the 20% platform fee. Withholding depends on income classification and your tax status; one rate will not be applied to everyone.",revenueTerms:"Revenue share and terms",creator80:"Creator receives 80%",platform20:"MoriPanel receives 20% as the platform fee",taxSeparate:"Tax is withheld separately under applicable law",transferFee:"MoriPanel covers transfer fees; they are not deducted from creators",payoutDate:"Payouts are scheduled for the 2nd of each month; minimum payout is THB 100",adultCheck:"I confirm that I am at least 18 and the information submitted is true.",bankCheck:"I confirm this is my personal bank account and the holder name matches my identity document.",termsCheck:"I have read and accept the 80/20 revenue share and application review terms.",privacyWarning:"Warning: ID and bank documents are sensitive personal information. Please review MoriPanel's privacy notice and data retention policy before submitting. Application review takes no more than 3 days.",submit:"Submit application",processTitle:"What happens next",step1:"Information review",step1d:"The team reviews identity and payout account details.",step2:"Approval review",step2d:"Your application status appears in Creator Studio.",step3:"Creator Studio access",step3d:"Once approved, you can start managing your works.",financeTitle:"Earnings system",financeDesc:"Sales Report and Payout pages will separately show real sales, platform fee, tax and net payout. No simulated figures.",shareDesc:"Creator 80% · MoriPanel 20%",pendingTitle:"Application submitted",pendingDesc:"Your application is under review.",refresh:"Check status",rejectedTitle:"Application result: Not approved",rejectedDesc:"Your application has not been approved at this time. Please contact the MoriPanel team if you would like more information.",approvedTitle:"Application result: Approved",approvedDesc:"Congratulations! Your MoriPanel creator account has been approved. You can now enter Creator Studio to start managing your works.",noFake:"No sales or payout figures appear until real transactions exist."}
-};
-
-function setLang(v){
- lang=v;document.documentElement.lang=v;
- document.querySelectorAll("[data-i18n]").forEach(el=>{
-  const k=el.dataset.i18n;if(translations[v][k])el.textContent=translations[v][k];
- });
- $("thBtn").classList.toggle("active",v==="th");
- $("enBtn").classList.toggle("active",v==="en");
-}
-$("thBtn").onclick=()=>setLang("th");
-$("enBtn").onclick=()=>setLang("en");
+let user=null;
+let creatorProfile=null;
+let works=[];
 
 function show(id){
  ["loading","signedOut","application","pending","rejected","approved"]
  .forEach(x=>$(x).classList.toggle("hidden",x!==id));
 }
-function msg(t,kind=""){const e=$("formMessage");e.textContent=t;e.className="note "+kind;}
 function errorText(err){
  return [err?.message,err?.details,err?.hint,err?.code?("Code: "+err.code):""].filter(Boolean).join(" | ")||"ไม่ทราบสาเหตุ";
 }
 function age18(date){
  if(!date)return false;
  const d=new Date(date+"T00:00:00"),now=new Date();
- const cutoff=new Date(now.getFullYear()-18,now.getMonth(),now.getDate());
- return d<=cutoff;
+ return d<=new Date(now.getFullYear()-18,now.getMonth(),now.getDate());
 }
-function safeFile(file){
- return !!file&&["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type)&&file.size<=5*1024*1024;
+function safeFile(file,limit=5*1024*1024){
+ return !!file&&["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type)&&file.size<=limit;
 }
 function cleanFileName(name){
- return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)||"document";
+ return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)||"file";
 }
+function setMessage(id,text,kind=""){
+ const el=$(id);el.textContent=text;el.className="status "+kind;
+ el.classList.remove("hidden");
+}
+function hideMessage(id){$(id).classList.add("hidden");}
+
 async function loadState(){
  show("loading");
  try{
@@ -150,18 +331,19 @@ async function loadState(){
   if(authErr)throw authErr;
   if(!session){user=null;show("signedOut");return;}
   user=session.user;
+  $("accountLabel").textContent=user.email||"";
 
   const {data:app,error:appError}=await db.from("creator_profiles")
    .select("user_id,pen_name,bio,portfolio_url,social_link,status,created_at")
    .eq("user_id",user.id).maybeSingle();
   if(appError)throw appError;
+  creatorProfile=app;
 
   const {data:verification,error:verifyError}=await db.from("creator_verifications")
-   .select("review_status").eq("user_id",user.id).maybeSingle();
+   .select("review_status,review_note")
+   .eq("user_id",user.id).maybeSingle();
   if(verifyError)throw verifyError;
 
-  // A profile may have been saved even when the private verification insert failed.
-  // In that case, reopen the form so the applicant can complete the missing step.
   if(!verification){
    $("applyForm").classList.remove("hidden");
    if(app){
@@ -169,7 +351,7 @@ async function loadState(){
     $("creatorBio").value=app.bio||"";
     $("portfolio").value=app.portfolio_url||"";
     $("social").value=app.social_link||"";
-    $("appStatus").textContent="พบข้อมูลโปรไฟล์นักวาดเดิมแล้ว แต่ข้อมูลยืนยันตัวตนยังไม่ถูกบันทึก กรุณากรอกข้อมูลยืนยันตัวตนและแนบเอกสารอีกครั้ง ระบบจะเก็บโปรไฟล์เดิมไว้และไม่สร้างใบสมัครซ้ำ";
+    $("appStatus").textContent="พบข้อมูลโปรไฟล์นักวาดเดิมแล้ว แต่ข้อมูลยืนยันตัวตนยังไม่ถูกบันทึก กรุณากรอกข้อมูลยืนยันตัวตนและแนบเอกสารอีกครั้ง";
     $("appStatus").className="status warn";
    }else{
     $("appStatus").textContent="";
@@ -180,13 +362,17 @@ async function loadState(){
 
   $("pendingName").textContent="นามปากกา: "+(app?.pen_name||"");
   $("applyForm").classList.add("hidden");
-  // Use the profile status as the source of truth for the applicant-facing result.
-  // This ensures approval/rejection appears even if the verification row is absent
-  // or its review_status has not synced yet.
+
   const status=app?.status||verification?.review_status||"pending";
-  if(status==="approved")show("approved");
-  else if(status==="rejected")show("rejected");
-  else show("pending");
+  if(status==="approved"){
+   show("approved");
+   await loadWorks();
+  }else if(status==="rejected"){
+   $("rejectedNote").textContent=verification.review_note||"";
+   show("rejected");
+  }else{
+   show("pending");
+  }
  }catch(err){
   show("application");
   $("applyForm").classList.add("hidden");
@@ -196,30 +382,30 @@ async function loadState(){
  }
 }
 
+/* APPLICATION SUBMISSION */
 $("applyForm").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!user){msg("กรุณาเข้าสู่ระบบใหม่อีกครั้ง","bad");return;}
+ if(!user){$("formMessage").textContent="กรุณาเข้าสู่ระบบใหม่อีกครั้ง";return;}
 
  const dob=$("dob").value,idFile=$("idFile").files[0],bankFile=$("bankFile").files[0];
- if(!age18(dob)){msg("ผู้สมัครต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป","bad");return;}
- if(!safeFile(idFile)||!safeFile(bankFile)){msg("ไฟล์เอกสารต้องเป็น JPG, PNG, WebP หรือ PDF และมีขนาดไม่เกิน 5 MB","bad");return;}
+ if(!age18(dob)){ $("formMessage").textContent="ผู้สมัครต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป";return; }
+ if(!safeFile(idFile)||!safeFile(bankFile)){ $("formMessage").textContent="ไฟล์เอกสารต้องเป็น JPG, PNG, WebP หรือ PDF และมีขนาดไม่เกิน 5 MB";return; }
 
  const legal=$("legalName").value.trim();
  const bankHolder=$("bankAccountName").value.trim();
  if(legal.toLocaleLowerCase("th")!==bankHolder.toLocaleLowerCase("th")){
-  msg("ชื่อเจ้าของบัญชีธนาคารต้องตรงกับชื่อ–นามสกุลตามบัตรประชาชน","bad");return;
+  $("formMessage").textContent="ชื่อเจ้าของบัญชีธนาคารต้องตรงกับชื่อ–นามสกุลตามบัตรประชาชน";return;
  }
  if(!$("adultConfirm").checked||!$("bankConfirm").checked||!$("termsConfirm").checked){
-  msg("กรุณายืนยันเงื่อนไขที่จำเป็นให้ครบถ้วน","bad");return;
+  $("formMessage").textContent="กรุณายืนยันเงื่อนไขที่จำเป็นให้ครบถ้วน";return;
  }
  const accountNumber=$("bankNumber").value.replace(/\D/g,"");
  if(accountNumber.length<8||accountNumber.length>20){
-  msg("กรุณาตรวจสอบเลขที่บัญชีธนาคารอีกครั้ง","bad");return;
+  $("formMessage").textContent="กรุณาตรวจสอบเลขที่บัญชีธนาคารอีกครั้ง";return;
  }
 
  const btn=$("submitBtn");btn.disabled=true;
- msg("กำลังส่งใบสมัครและอัปโหลดเอกสาร...");
- const uploaded=[];
+ $("formMessage").textContent="กำลังส่งใบสมัครและอัปโหลดเอกสาร...";
  try{
   const stamp=Date.now();
   const idPath=`${user.id}/id-${stamp}-${cleanFileName(idFile.name)}`;
@@ -229,7 +415,6 @@ $("applyForm").addEventListener("submit",async e=>{
    const {error}=await db.storage.from("creator-private-documents")
     .upload(path,file,{upsert:false,contentType:file.type});
    if(error)throw error;
-   uploaded.push(path);
   }
 
   const creatorPayload={
@@ -256,36 +441,251 @@ $("applyForm").addEventListener("submit",async e=>{
    review_status:"pending"
   };
 
-  // Keep an already-saved creator profile; insert only if none exists.
   const {data:existingCreator,error:existingCreatorErr}=await db.from("creator_profiles")
    .select("user_id").eq("user_id",user.id).maybeSingle();
   if(existingCreatorErr)throw existingCreatorErr;
+
   if(!existingCreator){
    const {error:creatorErr}=await db.from("creator_profiles").insert(creatorPayload);
    if(creatorErr)throw creatorErr;
+  }else{
+   const {error:creatorUpdateErr}=await db.from("creator_profiles")
+    .update(creatorPayload).eq("user_id",user.id);
+   if(creatorUpdateErr)throw creatorUpdateErr;
   }
 
   const {error:verifyErr}=await db.from("creator_verifications").insert(verifyPayload);
-  if(verifyErr){
-   msg("บันทึกข้อมูลนักวาดแล้ว แต่ข้อมูลยืนยันตัวตนยังไม่สำเร็จ: "+errorText(verifyErr)+" กรุณาติดต่อผู้ดูแลก่อนส่งซ้ำ","bad");
-   console.error("MoriPanel verification insert:",verifyErr);
-   return;
-  }
+  if(verifyErr)throw verifyErr;
 
   $("applyForm").classList.add("hidden");
-  $("appStatus").textContent="ส่งใบสมัครเรียบร้อยแล้ว";
-  $("appStatus").className="status good";
   $("pendingName").textContent="นามปากกา: "+creatorPayload.pen_name;
   show("pending");
  }catch(err){
-  msg("ส่งใบสมัครไม่สำเร็จ: "+errorText(err), "bad");
-  console.error("MoriPanel Creator Studio submit:",err);
+  $("formMessage").textContent="ส่งใบสมัครไม่สำเร็จ: "+errorText(err);
+  console.error("MoriPanel application submit:",err);
  }finally{
   btn.disabled=false;
  }
 });
 
+/* CREATOR STUDIO TABS */
+document.querySelectorAll("[data-tab]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===btn));
+  ["works","newWork","newEpisode","uploadPages"].forEach(t=>{
+   $("tab-"+t).classList.toggle("hidden",t!==btn.dataset.tab);
+  });
+  if(btn.dataset.tab==="newEpisode"||btn.dataset.tab==="uploadPages")fillSeriesSelects();
+ });
+});
+
+/* LOAD WORKS */
+async function loadWorks(){
+ $("worksList").textContent="กำลังโหลด...";
+ const {data,error}=await db.from("series")
+  .select("id,title,description,pen_name,cover_url,format,language,genres,content_rating,status,created_at")
+  .eq("creator_id",user.id).order("created_at",{ascending:false});
+ if(error){
+  $("worksList").textContent="โหลดผลงานไม่สำเร็จ: "+errorText(error);
+  return;
+ }
+ works=data||[];
+ if(!works.length){
+  $("worksList").innerHTML='<div class="status">ยังไม่มีผลงาน กด “สร้างผลงาน” เพื่อเริ่มลงมังงะเรื่องแรกของคุณ</div>';
+ }else{
+  $("worksList").innerHTML="";
+  for(const w of works){
+   const card=document.createElement("div");
+   card.className="workcard";
+   const title=document.createElement("b");title.textContent=w.title;
+   const meta=document.createElement("div");meta.className="muted";
+   meta.textContent=`${w.pen_name||""} · ${w.format||""} · สถานะ: ${w.status}`;
+   const desc=document.createElement("p");desc.className="muted";desc.textContent=w.description||"ไม่มีเรื่องย่อ";
+   card.append(title,meta,desc);
+   const episodeList=document.createElement("div");episodeList.className="muted";episodeList.textContent="กำลังโหลดตอน...";
+   card.append(episodeList);
+   $("worksList").append(card);
+   loadWorkEpisodes(w.id,episodeList);
+  }
+ }
+ await fillSeriesSelects();
+}
+async function loadWorkEpisodes(seriesId,container){
+ const {data,error}=await db.from("episodes")
+  .select("id,episode_number,title,access_type,price_coins,status")
+  .eq("series_id",seriesId).eq("creator_id",user.id)
+  .order("episode_number",{ascending:true});
+ if(error){container.textContent="โหลดรายการตอนไม่สำเร็จ: "+error.message;return;}
+ if(!data?.length){container.textContent="ยังไม่มีตอน";return;}
+ container.textContent=data.map(ep=>
+  `ตอน ${ep.episode_number}: ${ep.title} · ${ep.access_type==="paid"?(ep.price_coins+" เหรียญ"):"ฟรี"} · ${ep.status}`
+ ).join(" | ");
+}
+$("reloadWorks").onclick=loadWorks;
+
+/* CREATE WORK */
+$("workForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("createWorkBtn");btn.disabled=true;
+ hideMessage("workMessage");
+ try{
+  const title=$("workTitle").value.trim();
+  const penName=$("workPenName").value.trim();
+  if(!title||!penName)throw new Error("กรุณากรอกชื่อเรื่องและนามปากกา");
+
+  const genres=$("workGenres").value.split(",").map(x=>x.trim()).filter(Boolean);
+  const payload={
+   creator_id:user.id,
+   title,
+   description:$("workDescription").value.trim(),
+   pen_name:penName,
+   format:$("workFormat").value,
+   language:$("workLanguage").value,
+   genres,
+   content_rating:$("workRating").value,
+   status:"draft"
+  };
+
+  const {data,error}=await db.from("series").insert(payload).select("id").single();
+  if(error)throw error;
+
+  const cover=$("coverFile").files[0];
+  if(cover){
+   if(!["image/jpeg","image/png","image/webp"].includes(cover.type)||cover.size>5*1024*1024)
+    throw new Error("ภาพปกต้องเป็น JPG, PNG หรือ WebP ขนาดไม่เกิน 5 MB");
+   const path=`${user.id}/${data.id}/${Date.now()}_${cleanFileName(cover.name)}`;
+   const {error:uploadErr}=await db.storage.from("series-covers")
+    .upload(path,cover,{upsert:false,contentType:cover.type});
+   if(uploadErr)throw uploadErr;
+   const {data:publicData}=db.storage.from("series-covers").getPublicUrl(path);
+   const {error:updateErr}=await db.from("series")
+    .update({cover_url:publicData.publicUrl}).eq("id",data.id).eq("creator_id",user.id);
+   if(updateErr)throw updateErr;
+  }
+
+  setMessage("workMessage","สร้างผลงานเรียบร้อยแล้ว สถานะ: ฉบับร่าง","good");
+  $("workForm").reset();
+  await loadWorks();
+  document.querySelector('[data-tab="works"]').click();
+ }catch(err){
+  setMessage("workMessage","สร้างผลงานไม่สำเร็จ: "+errorText(err),"bad");
+  console.error("MoriPanel create work:",err);
+ }finally{btn.disabled=false;}
+});
+
+/* SERIES SELECTS */
+async function fillSeriesSelects(){
+ const options=works.map(w=>`<option value="${w.id}">${escapeHTML(w.title)}</option>`).join("");
+ $("episodeSeries").innerHTML='<option value="">เลือกผลงาน</option>'+options;
+ $("pagesSeries").innerHTML='<option value="">เลือกผลงาน</option>'+options;
+}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+$("episodeAccess").addEventListener("change",()=>{
+ $("priceWrap").classList.toggle("hidden",$("episodeAccess").value!=="paid");
+});
+
+/* CREATE EPISODE */
+$("episodeForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("createEpisodeBtn");btn.disabled=true;hideMessage("episodeMessage");
+ try{
+  const seriesId=$("episodeSeries").value;
+  const number=Number($("episodeNumber").value);
+  const access=$("episodeAccess").value;
+  const price=access==="paid"?Number($("episodePrice").value):0;
+  if(!seriesId)throw new Error("กรุณาเลือกผลงาน");
+  if(!Number.isInteger(number)||number<0)throw new Error("เลขตอนต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป");
+  if(access==="paid"&&(!Number.isInteger(price)||price<1||price>100000))
+   throw new Error("ราคาต้องอยู่ระหว่าง 1–100,000 เหรียญ");
+
+  const {error}=await db.from("episodes").insert({
+   series_id:seriesId,
+   creator_id:user.id,
+   episode_number:number,
+   title:$("episodeTitle").value.trim(),
+   description:$("episodeDescription").value.trim(),
+   access_type:access,
+   price_coins:price,
+   status:"draft"
+  });
+  if(error)throw error;
+
+  setMessage("episodeMessage","สร้างตอนเรียบร้อยแล้ว สถานะ: ฉบับร่าง","good");
+  $("episodeForm").reset();
+  $("priceWrap").classList.add("hidden");
+  await loadWorks();
+ }catch(err){
+  setMessage("episodeMessage","สร้างตอนไม่สำเร็จ: "+errorText(err),"bad");
+  console.error("MoriPanel create episode:",err);
+ }finally{btn.disabled=false;}
+});
+
+/* EPISODE SELECT FOR PAGE UPLOAD */
+$("pagesSeries").addEventListener("change",async()=>{
+ const seriesId=$("pagesSeries").value;
+ $("pagesEpisode").innerHTML='<option value="">กำลังโหลดตอน...</option>';
+ if(!seriesId){$("pagesEpisode").innerHTML='<option value="">เลือกตอน</option>';return;}
+ const {data,error}=await db.from("episodes")
+  .select("id,episode_number,title")
+  .eq("series_id",seriesId).eq("creator_id",user.id)
+  .order("episode_number",{ascending:true});
+ if(error){$("pagesEpisode").innerHTML='<option value="">โหลดตอนไม่สำเร็จ</option>';return;}
+ $("pagesEpisode").innerHTML='<option value="">เลือกตอน</option>'+(data||[]).map(ep=>
+  `<option value="${ep.id}">ตอน ${ep.episode_number} · ${escapeHTML(ep.title)}</option>`
+ ).join("");
+});
+
+/* UPLOAD EPISODE PAGES */
+$("pagesForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("uploadPagesBtn");btn.disabled=true;hideMessage("pagesMessage");
+ try{
+  const episodeId=$("pagesEpisode").value;
+  const files=Array.from($("pageFiles").files||[]);
+  if(!episodeId)throw new Error("กรุณาเลือกตอน");
+  if(!files.length)throw new Error("กรุณาเลือกภาพอย่างน้อย 1 ภาพ");
+  for(const f of files){
+   if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>10*1024*1024)
+    throw new Error("ทุกภาพต้องเป็น JPG, PNG หรือ WebP และขนาดไม่เกิน 10 MB");
+  }
+
+  files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+
+  const {data:existing,error:readErr}=await db.from("episode_pages")
+   .select("page_number").eq("episode_id",episodeId)
+   .order("page_number",{ascending:false}).limit(1);
+  if(readErr)throw readErr;
+  let nextPage=(existing?.[0]?.page_number||0)+1;
+
+  for(const file of files){
+   const pageNumber=nextPage++;
+   const path=`${user.id}/${episodeId}/${pageNumber}_${Date.now()}_${cleanFileName(file.name)}`;
+   const {error:uploadErr}=await db.storage.from("episode-pages")
+    .upload(path,file,{upsert:false,contentType:file.type});
+   if(uploadErr)throw uploadErr;
+
+   const {error:insertErr}=await db.from("episode_pages").insert({
+    episode_id:episodeId,
+    creator_id:user.id,
+    page_number:pageNumber,
+    image_path:path
+   });
+   if(insertErr)throw insertErr;
+  }
+
+  setMessage("pagesMessage",`อัปโหลดภาพเรียบร้อยแล้ว ${files.length} หน้า`,"good");
+  $("pagesForm").reset();
+ }catch(err){
+  setMessage("pagesMessage","อัปโหลดไม่สำเร็จ: "+errorText(err),"bad");
+  console.error("MoriPanel upload pages:",err);
+ }finally{btn.disabled=false;}
+});
+
 $("refreshBtn").onclick=loadState;
+$("refreshRejected").onclick=loadState;
+
 loadState();
 </script>
 </body>
