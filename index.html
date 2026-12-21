@@ -147,6 +147,12 @@ h1{
  background:var(--sky);margin-right:8px;
 }
 .visual{height:440px;position:relative;display:grid;place-items:center}
+.visual-mascots{overflow:visible}
+.mascot-hero-image{
+ display:block;width:100%;height:100%;max-width:540px;
+ object-fit:contain;border-radius:28px;
+ filter:drop-shadow(0 22px 38px rgba(0,0,0,.38));
+}
 .ring{
  width:350px;height:350px;position:absolute;
  border:1px solid rgba(101,185,232,.25);border-radius:50%;
@@ -317,6 +323,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
  .hero{padding-top:48px}
  .hero-copy{font-size:.94rem}
  .visual{height:330px}
+ .mascot-hero-image{max-width:390px;border-radius:20px}
  .ring{width:270px;height:270px}
  .book{width:185px;height:260px}
  .book-moon{width:100px;height:100px;left:42px;top:49px}
@@ -400,16 +407,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
    </div>
   </div>
 
-  <div class="visual" aria-hidden="true">
-   <div class="ring"></div>
-   <div class="book">
-    <div class="book-moon"></div>
-    <div class="book-stars">✦　　·　✧<br>　·　✦　　·</div>
-    <div class="book-title">MORI<br>PANEL</div>
-    <div class="book-sub">STORIES BEYOND LIMITS</div>
-   </div>
-   <div class="float a">✦ Discover new worlds</div>
-   <div class="float b">✧ Create your story</div>
+  <div class="visual visual-mascots">
+   <img class="mascot-hero-image"
+    src="moripanel-mascots.webp.png"
+    alt="มาสคอต MoriPanel ลูกแมวสองตัวกำลังอ่านหนังสือเวทมนตร์">
   </div>
  </div>
 </section>
