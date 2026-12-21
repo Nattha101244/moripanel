@@ -299,6 +299,46 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
 .loading-dot{display:inline-block;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.35}}
 
+/* MORIPANEL BRAND REFRESH */
+header{height:auto;min-height:82px}.navbar{min-height:82px}
+.logo{gap:9px;font-size:1.95rem;letter-spacing:-.035em}
+.logo-icon{overflow:hidden;position:relative;width:43px;height:43px;border-radius:15px;color:transparent;background:#14243B url('moripanel-mascots.webp.png') center 27%/190% auto no-repeat;border:1px solid rgba(214,173,85,.7);box-shadow:0 0 22px rgba(101,185,232,.18),inset 0 0 12px rgba(8,14,24,.2)}
+.logo-icon:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,rgba(101,185,232,.08),rgba(214,173,85,.18))}
+.navlinks{gap:clamp(9px,1.35vw,18px);font-size:.84rem}.navlinks>a{white-space:nowrap}
+.hero{min-height:660px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 48%,rgba(36,99,154,.17),transparent 39%)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,14,24,.1),transparent 55%,rgba(20,36,59,.12))}
+.hero-grid{grid-template-columns:1fr 1.06fr;gap:30px}
+.hero h1{max-width:680px;font-size:clamp(2.7rem,5vw,4.5rem);text-wrap:balance}
+.hero-copy{max-width:590px}
+.visual{height:500px;isolation:isolate}
+.visual-mascots:before{content:"";position:absolute;z-index:-1;width:76%;height:76%;border-radius:50%;background:radial-gradient(circle,rgba(101,185,232,.24),rgba(36,99,154,.1) 48%,transparent 72%);filter:blur(15px)}
+.visual-mascots:after{content:"✦     ·       ✧       ·     ✦";position:absolute;z-index:-1;top:5%;left:4%;right:4%;text-align:center;color:rgba(214,173,85,.78);font-size:1.25rem;letter-spacing:1.1em;text-shadow:0 0 18px rgba(214,173,85,.6)}
+.mascot-hero-image{max-width:590px;width:108%;height:auto;max-height:540px;object-fit:contain;border-radius:30px;transform:translateY(-4px);filter:drop-shadow(0 26px 42px rgba(0,0,0,.46)) drop-shadow(0 0 28px rgba(101,185,232,.13))}
+.hero-stamp{position:absolute;right:1%;bottom:7%;z-index:3;padding:10px 16px;border-radius:999px;border:1px solid rgba(214,173,85,.45);background:rgba(8,14,24,.84);color:#F1DDA7;box-shadow:0 10px 30px rgba(0,0,0,.24);font-size:.76rem}
+.hero-stamp b{color:var(--sky);font-family:var(--latin);margin-right:5px}
+.brand-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-6px;padding:0 0 36px}
+.brand-point{display:flex;align-items:center;gap:13px;padding:17px 19px;border:1px solid rgba(101,185,232,.17);border-radius:18px;background:linear-gradient(135deg,rgba(20,36,59,.72),rgba(8,18,31,.72))}
+.brand-point-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#F1DDA7;font-size:1.3rem;background:linear-gradient(145deg,rgba(36,99,154,.55),rgba(214,173,85,.14));border:1px solid rgba(214,173,85,.25)}
+.brand-point strong{display:block;color:#F3E7C5;font-size:.9rem}.brand-point small{display:block;color:#91A8BD;font-size:.73rem;line-height:1.55;margin-top:2px}
+.brand-story{padding-top:45px;padding-bottom:72px}
+.brand-story-card{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:35px 42px;border-radius:28px;border:1px solid rgba(214,173,85,.25);background:radial-gradient(ellipse at 85% 45%,rgba(36,99,154,.24),transparent 42%),linear-gradient(125deg,rgba(20,36,59,.92),rgba(8,18,31,.95))}
+.brand-story-card:after{content:"✧";position:absolute;right:34%;top:12%;font-size:2rem;color:rgba(214,173,85,.45)}
+.brand-story-copy{position:relative;z-index:1}.brand-story-copy p{color:#A9B8CA;font-size:.92rem;line-height:2;max-width:570px}
+.brand-story-label{font-family:var(--latin);letter-spacing:.15em;color:var(--sky);font-size:.78rem;font-weight:800}
+.brand-story-art{display:flex;justify-content:center;align-items:center;min-width:0}
+.brand-story-art img{display:block;width:min(100%,340px);height:auto;aspect-ratio:1;object-fit:cover;object-position:center 44%;border-radius:24px;border:1px solid rgba(214,173,85,.42);box-shadow:0 18px 45px rgba(0,0,0,.32),0 0 35px rgba(101,185,232,.12)}
+.creator{position:relative;overflow:hidden;padding:38px 42px;border-radius:28px;background:radial-gradient(ellipse at 92% 10%,rgba(101,185,232,.18),transparent 34%),linear-gradient(115deg,rgba(20,44,70,.96),rgba(10,23,39,.94));box-shadow:0 20px 55px rgba(0,0,0,.16)}
+.creator:before{content:"✦";position:absolute;right:31%;top:16%;font-size:2.6rem;color:rgba(214,173,85,.2)}
+.creator h2{max-width:700px}.creator .btn{white-space:nowrap}
+footer{padding:36px 0 40px;background:rgba(5,10,18,.42)}.foot{align-items:center}
+.foot-brand{display:flex;align-items:center;gap:10px;font-size:1.55rem}
+.foot-brand:before{content:"M";display:grid;place-items:center;width:34px;height:34px;border-radius:12px;color:#BCEBFC;background:linear-gradient(145deg,#24639A,#14243B);border:1px solid rgba(214,173,85,.55);font-size:1.1rem}
+.foot-links{display:flex;gap:17px;flex-wrap:wrap}.foot-links a{color:#A9B8CA}.foot-links a:hover{color:var(--gold)}
+@media(max-width:1050px){.navlinks{gap:9px;font-size:.78rem}.hero-grid{grid-template-columns:1fr 1fr;gap:12px}.visual{height:440px}}
+@media(max-width:900px){header{min-height:74px}.navbar{min-height:74px}.hero-grid{grid-template-columns:1fr;gap:0}.hero{min-height:auto;padding:55px 0 35px}.hero-grid>div:first-child{text-align:center}.hero .kicker,.hero .actions{justify-content:center}.hero-copy{margin-left:auto;margin-right:auto}.hero-small{text-align:center}.visual{height:min(78vw,490px);margin-top:10px}.mascot-hero-image{width:100%;max-height:490px}.hero-stamp{right:7%;bottom:5%}.brand-points{margin-top:5px}.brand-story-card{gap:18px;padding:30px}}
+@media(max-width:600px){.logo{font-size:1.35rem}.logo-icon{width:35px;height:35px;border-radius:12px}.hero{padding:42px 0 22px}.hero h1{font-size:clamp(2.25rem,9vw,3.25rem);line-height:1.28}.hero-copy{font-size:.91rem;line-height:1.85}.visual{height:auto;min-height:0;aspect-ratio:1/1;margin:6px -8px 0}.mascot-hero-image{width:100%;height:100%;max-height:none;object-fit:contain;border-radius:20px}.hero-stamp{right:5%;bottom:3%;font-size:.66rem;padding:7px 11px}.brand-points{grid-template-columns:1fr;gap:9px;padding-bottom:20px}.brand-point{padding:13px 15px}.brand-story{padding:30px 0 45px}.brand-story-card{grid-template-columns:1fr;padding:24px 20px;gap:14px}.brand-story-art{grid-row:1}.brand-story-art img{width:min(78%,280px)}.brand-story-copy{text-align:center}.creator{padding:27px 21px}.creator .btn{justify-self:center}.foot{justify-content:center;text-align:center}.foot-links{justify-content:center}}
+
+
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:8px}
  .hero{padding:55px 0 35px}
@@ -357,7 +397,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
 <header>
  <div class="wrap navbar">
   <a class="logo" href="index.html">
-   <span class="logo-icon">M</span>
+   <span class="logo-icon" aria-hidden="true"></span>
    <span>MoriPanel</span>
   </a>
 
@@ -411,8 +451,15 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
    <img class="mascot-hero-image"
     src="moripanel-mascots.webp.png"
     alt="มาสคอต MoriPanel ลูกแมวสองตัวกำลังอ่านหนังสือเวทมนตร์">
+   <div class="hero-stamp"><b>✦ MORIPANEL</b> · Stories with magic</div>
   </div>
  </div>
+</section>
+
+<section class="wrap brand-points" aria-label="จุดเด่นของ MoriPanel">
+ <div class="brand-point"><span class="brand-point-icon">✧</span><div><strong data-i18n="pointReaders">โลกของเรื่องเล่าหลากหลาย</strong><small data-i18n="pointReadersSub">ค้นพบเรื่องใหม่ในทุกครั้งที่เปิดอ่าน</small></div></div>
+ <div class="brand-point"><span class="brand-point-icon">✎</span><div><strong data-i18n="pointCreators">พื้นที่ของนักสร้างสรรค์</strong><small data-i18n="pointCreatorsSub">เผยแพร่ผลงานและเติบโตไปกับผู้อ่าน</small></div></div>
+ <div class="brand-point"><span class="brand-point-icon">✦</span><div><strong data-i18n="pointWorld">เรื่องราวในแบบของคุณ</strong><small data-i18n="pointWorldSub">มังงะและเว็บตูนจากจินตนาการอิสระ</small></div></div>
 </section>
 
 <section id="explore">
@@ -463,6 +510,19 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
  </div>
 </section>
 
+<section class="brand-story">
+ <div class="wrap">
+  <div class="brand-story-card">
+   <div class="brand-story-copy">
+    <div class="brand-story-label">A LITTLE MAGIC, A LOT OF STORIES</div>
+    <h2 data-i18n="brandStoryTitle">ยินดีต้อนรับสู่โลกของ MoriPanel</h2>
+    <p data-i18n="brandStoryCopy">ที่ที่ทุกจินตนาการมีพื้นที่เติบโต และทุกเรื่องเล่ามีโอกาสได้พบกับคนที่รออ่าน ไม่ว่าคุณจะมาที่นี่เพื่อค้นพบเรื่องโปรด หรือแบ่งปันโลกที่สร้างขึ้นด้วยหัวใจ เราอยากให้ MoriPanel เป็นบ้านหลังเล็ก ๆ ของเรื่องราวเหล่านั้น</p>
+    <a class="btn btn-gold" href="#explore" data-i18n="brandStoryButton">ออกเดินทางไปค้นหาเรื่องราว ✦</a>
+   </div>
+   <div class="brand-story-art"><img src="moripanel-mascots.webp.png" alt="มาสคอตคู่ MoriPanel กับหนังสือแห่งจินตนาการ" loading="lazy"></div>
+  </div>
+ </div>
+</section>
 
 <section class="wrap creator-dashboard" id="creatorDashboard">
  <div class="overline">FOR CREATORS</div>
@@ -499,8 +559,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#8295AA;font-s
 <footer>
  <div class="wrap foot">
   <span class="foot-brand">MoriPanel</span>
-  <span>A home for independent stories. · พื้นที่ของเรื่องเล่าอิสระ</span>
-  <span>© 2026 MoriPanel</span>
+  <div class="foot-links"><a href="#explore" data-i18n="footerExplore">สำรวจเรื่องราว</a><a href="#creators" data-i18n="footerCreators">สำหรับนักวาด</a><a href="auth.html" data-i18n="footerJoin">เข้าร่วมกับเรา</a></div>
+  <span>A home for independent stories. · © 2026 MoriPanel</span>
  </div>
 </footer>
 
@@ -533,6 +593,12 @@ const translations = {
   discover:'ค้นพบเรื่องราว ✦',
   join:'เข้าร่วม MoriPanel',
   heroSmall:'พื้นที่สำหรับนักอ่านและนักสร้างสรรค์',
+  pointReaders:'โลกของเรื่องเล่าหลากหลาย',pointReadersSub:'ค้นพบเรื่องใหม่ในทุกครั้งที่เปิดอ่าน',
+  pointCreators:'พื้นที่ของนักสร้างสรรค์',pointCreatorsSub:'เผยแพร่ผลงานและเติบโตไปกับผู้อ่าน',
+  pointWorld:'เรื่องราวในแบบของคุณ',pointWorldSub:'มังงะและเว็บตูนจากจินตนาการอิสระ',
+  brandStoryTitle:'ยินดีต้อนรับสู่โลกของ MoriPanel',
+  brandStoryCopy:'ที่ที่ทุกจินตนาการมีพื้นที่เติบโต และทุกเรื่องเล่ามีโอกาสได้พบกับคนที่รออ่าน ไม่ว่าคุณจะมาที่นี่เพื่อค้นพบเรื่องโปรด หรือแบ่งปันโลกที่สร้างขึ้นด้วยหัวใจ เราอยากให้ MoriPanel เป็นบ้านหลังเล็ก ๆ ของเรื่องราวเหล่านั้น',
+  brandStoryButton:'ออกเดินทางไปค้นหาเรื่องราว ✦',footerExplore:'สำรวจเรื่องราว',footerCreators:'สำหรับนักวาด',footerJoin:'เข้าร่วมกับเรา',
   libraryTitle:'สำรวจเรื่องราว',
   libraryDesc:'เปิดประตูสู่โลกของมังงะและเว็บตูนหลากหลายแนว ทั้งภาษาไทยและภาษาอังกฤษ',
   creatorTitle:'จินตนาการของคุณ ควรมีบ้านเป็นของตัวเอง',
@@ -565,6 +631,12 @@ const translations = {
   discover:'Discover stories ✦',
   join:'Join MoriPanel',
   heroSmall:'A home for readers and creators',
+  pointReaders:'A universe of stories',pointReadersSub:'Discover something new with every visit',
+  pointCreators:'A home for creators',pointCreatorsSub:'Publish your work and grow with readers',
+  pointWorld:'Stories in your own style',pointWorldSub:'Manga and webtoons born from imagination',
+  brandStoryTitle:'Welcome to the world of MoriPanel',
+  brandStoryCopy:'A place where imagination has room to grow and every story can find the readers waiting for it. Whether you are here to discover your next favourite or share a world made with heart, we hope MoriPanel feels like a little home for those stories.',
+  brandStoryButton:'Begin exploring stories ✦',footerExplore:'Explore stories',footerCreators:'For creators',footerJoin:'Join us',
   libraryTitle:'Explore stories',
   libraryDesc:'Step into a world of original manga and webtoons across genres, in Thai and English.',
   creatorTitle:'Your imagination deserves a home of its own',
