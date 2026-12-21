@@ -942,48 +942,35 @@ async function loadState(){
  }
 }
 
-/* APPLICATION SUBMISSION */
+/* APPLICATION SUBMISSION — atomic database save */
 $("applyForm").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!user){$("formMessage").textContent="กรุณาเข้าสู่ระบบใหม่อีกครั้ง";return}
+ if(!user){$("formMessage").textContent="กรุณาเข้าสู่ระบบใหม่อีกครั้ง";return;}
 
  const dob=$("dob").value;
  const idFile=$("idFile").files[0];
  const bankFile=$("bankFile").files[0];
-
- if(!age18(dob)){
-  $("formMessage").textContent="ผู้สมัครต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป";
-  return;
- }
- if(!safeFile(idFile)||!safeFile(bankFile)){
-  $("formMessage").textContent="ไฟล์เอกสารต้องเป็น JPG, PNG, WebP หรือ PDF และมีขนาดไม่เกิน 5 MB";
-  return;
- }
+ if(!age18(dob)){setMessage("formMessage","ผู้สมัครต้องมีอายุ 18 ปีบริบูรณ์ขึ้นไป","bad");return;}
+ if(!safeFile(idFile)||!safeFile(bankFile)){setMessage("formMessage","ไฟล์เอกสารต้องเป็น JPG, PNG, WebP หรือ PDF และมีขนาดไม่เกิน 5 MB","bad");return;}
 
  const nationalId=$("nationalIdNumber").value.replace(/\D/g,"");
- if(!validThaiId(nationalId)){$("formMessage").textContent="เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบ 13 หลัก";return;}
-
+ if(!validThaiId(nationalId)){setMessage("formMessage","เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบ 13 หลัก","bad");return;}
  const legal=$("legalName").value.trim();
  const bankHolder=$("bankAccountName").value.trim();
  if(legal.toLocaleLowerCase("th")!==bankHolder.toLocaleLowerCase("th")){
-  $("formMessage").textContent="ชื่อเจ้าของบัญชีธนาคารต้องตรงกับชื่อ–นามสกุลตามบัตรประชาชน";
-  return;
+  setMessage("formMessage","ชื่อเจ้าของบัญชีธนาคารต้องตรงกับชื่อ–นามสกุลตามบัตรประชาชน","bad");return;
  }
  if(!$("adultConfirm").checked||!$("bankConfirm").checked||!$("termsConfirm").checked){
-  $("formMessage").textContent="กรุณายืนยันเงื่อนไขที่จำเป็นให้ครบถ้วน";
-  return;
+  setMessage("formMessage","กรุณายืนยันเงื่อนไขที่จำเป็นให้ครบถ้วน","bad");return;
  }
-
  const accountNumber=$("bankNumber").value.replace(/\D/g,"");
  if(accountNumber.length<8||accountNumber.length>20){
-  $("formMessage").textContent="กรุณาตรวจสอบเลขที่บัญชีธนาคารอีกครั้ง";
-  return;
+  setMessage("formMessage","กรุณาตรวจสอบเลขที่บัญชีธนาคารอีกครั้ง","bad");return;
  }
 
- const btn=$("submitBtn");
+ const btn=$("submitBtn"),uploadedPaths=[];
  btn.disabled=true;
- $("formMessage").textContent="กำลังส่งใบสมัครและอัปโหลดเอกสาร...";
-
+ setMessage("formMessage","กำลังอัปโหลดเอกสารและบันทึกข้อมูลแบบตรวจสอบครบทุกขั้นตอน...","");
  try{
   const stamp=Date.now();
   const idPath=`${user.id}/id-${stamp}-${cleanFileName(idFile.name)}`;
@@ -993,59 +980,41 @@ $("applyForm").addEventListener("submit",async e=>{
    const {error}=await db.storage.from("creator-private-documents")
     .upload(path,file,{upsert:false,contentType:file.type});
    if(error)throw error;
+   uploadedPaths.push(path);
   }
 
-  const creatorPayload={
-   user_id:user.id,
-   pen_name:$("penName").value.trim(),
-   bio:$("creatorBio").value.trim(),
-   portfolio_url:$("portfolio").value.trim()||null,
-   social_link:$("social").value.trim()||null
-  };
+  // One server-side transaction saves the profile, verification, and encrypted ID together.
+  const {data,error}=await db.rpc("submit_own_creator_application",{
+   p_pen_name:$("penName").value.trim(),
+   p_bio:$("creatorBio").value.trim(),
+   p_portfolio_url:$("portfolio").value.trim()||null,
+   p_social_link:$("social").value.trim()||null,
+   p_legal_name:legal,
+   p_date_of_birth:dob,
+   p_id_document_path:idPath,
+   p_national_id:nationalId,
+   p_bank_name:$("bankName").value,
+   p_bank_account_name:bankHolder,
+   p_bank_account_number:accountNumber,
+   p_bank_document_path:bankPath,
+   p_taxpayer_type:$("taxType").value,
+   p_tax_id:$("taxId").value.trim()||null
+  });
+  if(error)throw error;
+  if(!data?.success)throw new Error("ระบบไม่ยืนยันผลการบันทึก กรุณาติดต่อทีมงาน");
 
-  const verifyPayload={
-   user_id:user.id,
-   legal_name:legal,
-   date_of_birth:dob,
-   is_18_or_older:true,
-   id_document_path:idPath,
-   bank_name:$("bankName").value,
-   bank_account_name:bankHolder,
-   bank_account_number:accountNumber,
-   bank_document_path:bankPath,
-   taxpayer_type:$("taxType").value,
-   tax_id:$("taxId").value.trim()||null,
-   consent_terms_at:new Date().toISOString(),
-   review_status:"pending"
-  };
-
-  const {data:existingCreator,error:existingCreatorErr}=await db.from("creator_profiles")
-   .select("user_id").eq("user_id",user.id).maybeSingle();
-  if(existingCreatorErr)throw existingCreatorErr;
-
-  if(!existingCreator){
-   const {error}=await db.from("creator_profiles").insert(creatorPayload);
-   if(error)throw error;
-  }else{
-   const {error}=await db.from("creator_profiles").update(creatorPayload).eq("user_id",user.id);
-   if(error)throw error;
-  }
-
-  const {error:verifyErr}=await db.from("creator_verifications").insert(verifyPayload);
-   if(verifyErr)throw verifyErr;
-  const {error:idError}=await db.rpc("save_own_creator_id_value",{p_id_value:nationalId});
-  if(idError)throw idError;
-
+  uploadedPaths.length=0; // Keep files only after the database transaction commits.
   $("applyForm").classList.add("hidden");
-  $("pendingName").textContent="นามปากกา: "+creatorPayload.pen_name;
+  $("pendingName").textContent="นามปากกา: "+$("penName").value.trim();
   show("pending");
-
  }catch(err){
-  $("formMessage").textContent="ส่งใบสมัครไม่สำเร็จ: "+errorText(err);
+  if(uploadedPaths.length){
+   const {error:cleanupError}=await db.storage.from("creator-private-documents").remove(uploadedPaths);
+   if(cleanupError)console.error("Private document cleanup:",cleanupError);
+  }
+  setMessage("formMessage","ส่งใบสมัครไม่สำเร็จ: "+errorText(err)+(uploadedPaths.length?" · ระบบพยายามลบไฟล์ที่อัปโหลดในรอบนี้แล้ว":""),"bad");
   console.error("Application submit:",err);
- }finally{
-  btn.disabled=false;
- }
+ }finally{btn.disabled=false;}
 });
 
 /* WORKS */
