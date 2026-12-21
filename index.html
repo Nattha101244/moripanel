@@ -715,20 +715,6 @@ function setLanguage(lang){
   btn.setAttribute('aria-pressed',String(active));
  });
 
- const contactToggle=document.getElementById('contactToggle');
-const contactPanel=document.getElementById('contactPanel');
-const contactClose=document.getElementById('contactClose');
-const contactCopy=document.getElementById('contactCopy');
-const contactStatus=document.getElementById('contactStatus');
-function setContactOpen(open){contactPanel.hidden=!open;contactToggle.setAttribute('aria-expanded',String(open));}
-contactToggle.addEventListener('click',()=>setContactOpen(contactPanel.hidden));
-contactClose.addEventListener('click',()=>setContactOpen(false));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!contactPanel.hidden)setContactOpen(false);});
-contactCopy.addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText('moripanel.official@gmail.com');contactStatus.textContent='คัดลอกอีเมลแล้ว';}
- catch(error){contactStatus.textContent='กรุณาคัดลอกอีเมลจากด้านบน';}
-});
-
 renderGenreFilter();
  renderStoryResults();
 }
@@ -1003,6 +989,38 @@ document.querySelectorAll('[data-lang]').forEach(btn=>{
 /* =====================================
    START
 ===================================== */
+
+/* FLOATING CONTACT BUTTON — bind once, independently from language switching */
+const contactToggle=document.getElementById('contactToggle');
+const contactPanel=document.getElementById('contactPanel');
+const contactClose=document.getElementById('contactClose');
+const contactCopy=document.getElementById('contactCopy');
+const contactStatus=document.getElementById('contactStatus');
+if(contactToggle && contactPanel && contactClose && contactCopy && contactStatus){
+ contactToggle.addEventListener('click',()=>{
+  const isOpen=contactPanel.hidden;
+  contactPanel.hidden=!isOpen;
+  contactToggle.setAttribute('aria-expanded',String(isOpen));
+ });
+ contactClose.addEventListener('click',()=>{
+  contactPanel.hidden=true;
+  contactToggle.setAttribute('aria-expanded','false');
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!contactPanel.hidden){
+   contactPanel.hidden=true;
+   contactToggle.setAttribute('aria-expanded','false');
+  }
+ });
+ contactCopy.addEventListener('click',async()=>{
+  try{
+   await navigator.clipboard.writeText('moripanel.official@gmail.com');
+   contactStatus.textContent='คัดลอกอีเมลแล้ว';
+  }catch(error){
+   contactStatus.textContent='กรุณาคัดลอกอีเมลจากด้านบน';
+  }
+ });
+}
 
 renderGenreFilter();
 loadPublicStories();
