@@ -253,6 +253,10 @@ footer{text-align:center;color:#71869d;font-size:10px;margin-top:35px}
    <label>ชื่อ–นามสกุลตามบัตรประชาชน</label>
    <input id="legalName" autocomplete="name" maxlength="150" required>
 
+   <label>เลขบัตรประชาชน 13 หลัก</label>
+   <input id="nationalIdNumber" inputmode="numeric" autocomplete="off" maxlength="13" required>
+   <div class="hint">ระบบตรวจสอบเลข 13 หลักและเข้ารหัสก่อนจัดเก็บ</div>
+
    <label>วันเดือนปีเกิด</label>
    <input id="dob" type="date" required>
 
@@ -795,6 +799,13 @@ function errorText(err){
  ].filter(Boolean).join(" | ")||"ไม่ทราบสาเหตุ";
 }
 
+function validThaiId(value){
+ const digits=String(value||"").replace(/\D/g,"");
+ if(!/^\d{13}$/.test(digits))return false;
+ let sum=0;for(let i=0;i<12;i++)sum+=Number(digits[i])*(13-i);
+ return ((11-(sum%11))%10)===Number(digits[12]);
+}
+
 function age18(date){
  if(!date)return false;
  const d=new Date(date+"T00:00:00"),now=new Date();
@@ -949,6 +960,9 @@ $("applyForm").addEventListener("submit",async e=>{
   return;
  }
 
+ const nationalId=$("nationalIdNumber").value.replace(/\D/g,"");
+ if(!validThaiId(nationalId)){$("formMessage").textContent="เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบ 13 หลัก";return;}
+
  const legal=$("legalName").value.trim();
  const bankHolder=$("bankAccountName").value.trim();
  if(legal.toLocaleLowerCase("th")!==bankHolder.toLocaleLowerCase("th")){
@@ -1017,8 +1031,10 @@ $("applyForm").addEventListener("submit",async e=>{
    if(error)throw error;
   }
 
-  const {error:verifyErr}=await db.from("creator_verifications").upsert(verifyPayload,{onConflict:"user_id"});
+  const {error:verifyErr}=await db.from("creator_verifications").insert(verifyPayload);
    if(verifyErr)throw verifyErr;
+  const {error:idError}=await db.rpc("save_own_creator_id_value",{p_id_value:nationalId});
+  if(idError)throw idError;
 
   $("applyForm").classList.add("hidden");
   $("pendingName").textContent="นามปากกา: "+creatorPayload.pen_name;
