@@ -383,6 +383,8 @@ footer{text-align:center;color:#71869d;font-size:10px;margin-top:35px}
    <span class="pill green">อนุมัติแล้ว</span>
   </div>
 
+  <div id="creatorRecoveryNotice" class="status warn hidden">บัญชีนักวาดนี้ได้รับอนุมัติแล้ว แต่ระบบยังไม่พบข้อมูลยืนยันตัวตนเดิม จึงปิดการสมัครซ้ำไว้เพื่อป้องกันข้อมูลซ้ำ กรุณาติดต่อทีมงานเพื่อกู้คืนข้อมูลยืนยันตัวตน บัญชีนักวาดและผลงานเดิมยังคงอยู่</div>
+
   <nav class="nav">
    <button class="active" data-tab="dashboard">ภาพรวม</button>
    <button data-tab="works">ผลงานของฉัน</button>
@@ -978,6 +980,23 @@ async function loadState(){
 
   $("applyForm").classList.remove("hidden");
 
+  // An approved creator profile must never be routed back to the new-application form,
+  // even if its legacy verification row is missing and needs support recovery.
+  if(app?.status==="approved" && !verification){
+   $("applyForm").classList.add("hidden");
+   $("creatorRecoveryNotice").classList.remove("hidden");
+   show("approved");
+   $("creatorWelcome").textContent="ยินดีต้อนรับ "+(app.pen_name||"นักสร้างสรรค์");
+   $("creatorPenName").textContent="บัญชีนักวาดของคุณได้รับอนุมัติแล้ว สามารถจัดการผลงานได้ตามปกติ";
+   await loadWorks();
+   await loadDashboard();
+   const requestedTab=(location.hash||"").replace("#","");
+   const allowedTabs=["dashboard","works","newWork","episodes","uploadPages","earnings","settings"];
+   if(allowedTabs.includes(requestedTab))openTab(requestedTab);
+   return;
+  }
+
+  $("creatorRecoveryNotice").classList.add("hidden");
   if(!verification){
    if(app){
     $("penName").value=app.pen_name||"";
