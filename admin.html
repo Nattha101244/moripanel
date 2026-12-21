@@ -60,6 +60,7 @@ h1{font-size:32px;color:var(--gold)}
 h2{font-size:21px;color:var(--sky);margin-bottom:17px}
 .subtitle{font-size:13px;color:var(--muted);margin-top:3px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
+.application-stats{grid-template-columns:repeat(3,1fr)}
 .stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px}
 .stat-label{font-size:12px;color:var(--muted)}
 .stat-number{font:700 30px 'Baloo 2';margin-top:8px;overflow-wrap:anywhere}
@@ -173,9 +174,14 @@ h1{font-size:26px}
 
 <div id="globalMessage"></div>
 
-<div class="stats">
+<div class="stats application-stats">
 <div class="stat">
 <span class="stat-icon">✦</span>
+<div class="stat-label">ใบสมัครทั้งหมด</div>
+<div class="stat-number" id="applicationTotalCount">—</div>
+</div>
+<div class="stat">
+<span class="stat-icon">◷</span>
 <div class="stat-label">ใบสมัครรอตรวจสอบ</div>
 <div class="stat-number" id="pendingCount">—</div>
 </div>
@@ -183,6 +189,11 @@ h1{font-size:26px}
 <span class="stat-icon">♙</span>
 <div class="stat-label">นักวาดที่อนุมัติแล้ว</div>
 <div class="stat-number" id="approvedCount">—</div>
+</div>
+<div class="stat">
+<span class="stat-icon">!</span>
+<div class="stat-label">ใบสมัครที่ไม่อนุมัติ</div>
+<div class="stat-number" id="rejectedCount">—</div>
 </div>
 <div class="stat">
 <span class="stat-icon">▤</span>
@@ -573,12 +584,50 @@ $('financeMenu').style.display='flex';
 
 $('adminLayout').style.display='grid';
 await refreshAll();
+
+// Keep application totals current without requiring a manual page refresh.
+if(!window.__moriApplicationCountTimer){
+window.__moriApplicationCountTimer=window.setInterval(()=>{
+if(currentUser&&!document.hidden)loadApplicationCounts();
+},60000);
+}
+document.addEventListener('visibilitychange',()=>{
+if(!document.hidden&&currentUser)loadApplicationCounts();
+});
+}
+
+async function loadApplicationCounts(){
+const countQuery=(status)=>{
+let query=db.from('creator_profiles').select('user_id',{count:'exact',head:true});
+if(status)query=query.eq('status',status);
+return query;
+};
+
+const [total,pending,approved,rejected]=await Promise.all([
+countQuery(null),
+countQuery('pending'),
+countQuery('approved'),
+countQuery('rejected')
+]);
+
+const errors=[total.error,pending.error,approved.error,rejected.error].filter(Boolean);
+if(errors.length){
+['applicationTotalCount','pendingCount','approvedCount','rejectedCount'].forEach(id=>$(id).textContent='—');
+message('globalMessage','อ่านจำนวนใบสมัครไม่สำเร็จ: '+errors.map(e=>e.message).join(' | '),'error');
+return;
+}
+
+$('applicationTotalCount').textContent=total.count??0;
+$('pendingCount').textContent=pending.count??0;
+$('approvedCount').textContent=approved.count??0;
+$('rejectedCount').textContent=rejected.count??0;
 }
 
 async function refreshAll(){
 $('globalMessage').innerHTML='';
 
 const tasks=[
+loadApplicationCounts(),
 loadApplications(true),
 loadWorks(true),
 loadEpisodes(true)
@@ -626,9 +675,7 @@ return;
 }
 
 const rows=data||[];
-
-$('pendingCount').textContent=rows.filter(x=>x.status==='pending').length;
-$('approvedCount').textContent=rows.filter(x=>x.status==='approved').length;
+await loadApplicationCounts();
 
 if(!rows.length){
 body.innerHTML='<tr><td colspan="5" class="empty">ยังไม่มีใบสมัครนักวาด</td></tr>';
