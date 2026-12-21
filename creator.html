@@ -259,6 +259,7 @@ footer{text-align:center;color:#71869d;font-size:10px;margin-top:35px}
 
    <label>วันเดือนปีเกิด</label>
    <input id="dob" type="date" required>
+   <div id="dobAgeHint" class="hint">เลือกวันเกิดจากปฏิทิน ระบบจะคำนวณอายุให้อัตโนมัติ (ต้องมีอายุครบ 18 ปี)</div>
 
    <label>อัปโหลดภาพบัตรประชาชน</label>
    <input id="idFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
@@ -809,7 +810,38 @@ function validThaiId(value){
 function age18(date){
  if(!date)return false;
  const d=new Date(date+"T00:00:00"),now=new Date();
- return d<=new Date(now.getFullYear()-18,now.getMonth(),now.getDate());
+ return !Number.isNaN(d.getTime())&&d<=new Date(now.getFullYear()-18,now.getMonth(),now.getDate());
+}
+
+function calculateAge(date){
+ if(!date)return null;
+ const birth=new Date(date+"T00:00:00"),today=new Date();
+ if(Number.isNaN(birth.getTime())||birth>today)return null;
+ let age=today.getFullYear()-birth.getFullYear();
+ if(today.getMonth()<birth.getMonth()||
+   (today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate()))age--;
+ return age;
+}
+
+function setupDobCalendar(){
+ const field=$("dob"),hint=$("dobAgeHint");
+ const today=new Date();
+ const latest=new Date(today.getFullYear()-18,today.getMonth(),today.getDate());
+ const toISO=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ field.max=toISO(latest);
+ field.addEventListener("change",()=>{
+  const age=calculateAge(field.value);
+  if(age===null){
+   hint.textContent="กรุณาเลือกวันเกิดที่ถูกต้อง";
+   hint.style.color="var(--red)";
+  }else if(age<18){
+   hint.textContent="อายุ "+age+" ปี — ผู้สมัครต้องมีอายุครบ 18 ปีบริบูรณ์ขึ้นไป";
+   hint.style.color="var(--red)";
+  }else{
+   hint.textContent="อายุ "+age+" ปี · ผ่านเกณฑ์อายุขั้นต่ำ 18 ปี";
+   hint.style.color="var(--green)";
+  }
+ });
 }
 
 function safeFile(file,limit=5*1024*1024){
@@ -845,6 +877,8 @@ function escapeHTML(s){
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+
+setupDobCalendar();
 
 /* NAVIGATION */
 function openTab(tab){
