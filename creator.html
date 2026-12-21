@@ -92,6 +92,15 @@ input[type=file]::file-selector-button{
 }
 textarea{min-height:85px;resize:vertical}
 select option{background:#14243b}
+.dob-calendar{margin-top:9px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#091523}
+.dob-calendar-head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:7px;align-items:center}
+.dob-calendar-head .btn{padding:8px 12px;font-size:18px}
+.dob-weekdays,.dob-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px;text-align:center}
+.dob-weekdays span{font-size:11px;color:var(--gold);padding:5px 0}
+.dob-day{min-width:0;padding:9px 2px;border:1px solid transparent;border-radius:8px;background:#14243b;color:#e8f2fc;font-size:12px}
+.dob-day:hover:not(:disabled){border-color:var(--sky);background:#24639a}
+.dob-day:disabled{opacity:.22;cursor:not-allowed}
+.dob-day.selected{background:var(--gold);color:#172235;font-weight:800}
 .btn{
  border:0;border-radius:999px;padding:11px 19px;
  background:linear-gradient(100deg,var(--gold),#f0d38b);
@@ -257,9 +266,20 @@ footer{text-align:center;color:#71869d;font-size:10px;margin-top:35px}
    <input id="nationalIdNumber" inputmode="numeric" autocomplete="off" maxlength="13" required>
    <div class="hint">ระบบตรวจสอบเลข 13 หลักและเข้ารหัสก่อนจัดเก็บ</div>
 
-   <label>วันเดือนปีเกิด</label>
-   <input id="dob" type="date" required>
-   <div id="dobAgeHint" class="hint">เลือกวันเกิดจากปฏิทิน ระบบจะคำนวณอายุให้อัตโนมัติ (ต้องมีอายุครบ 18 ปี)</div>
+   <label>วันเดือนปีเกิด (พ.ศ.)</label>
+   <input id="dob" type="hidden">
+   <input id="dobDisplay" type="text" readonly required placeholder="แตะเพื่อเลือกวันเกิดจากปฏิทิน พ.ศ." aria-label="วันเดือนปีเกิด พ.ศ.">
+   <div id="dobCalendar" class="dob-calendar hidden">
+    <div class="dob-calendar-head">
+     <button type="button" id="dobPrev" class="btn btnline">‹</button>
+     <select id="dobMonth" aria-label="เลือกเดือน"></select>
+     <select id="dobYear" aria-label="เลือกปี พ.ศ."></select>
+     <button type="button" id="dobNext" class="btn btnline">›</button>
+    </div>
+    <div class="dob-weekdays"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+    <div id="dobDays" class="dob-days"></div>
+   </div>
+   <div id="dobAgeHint" class="hint">เลือกวันเกิดจากปฏิทิน พ.ศ. ระบบจะคำนวณอายุให้อัตโนมัติ (ต้องมีอายุครบ 18 ปี)</div>
 
    <label>อัปโหลดภาพบัตรประชาชน</label>
    <input id="idFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
@@ -824,24 +844,52 @@ function calculateAge(date){
 }
 
 function setupDobCalendar(){
- const field=$("dob"),hint=$("dobAgeHint");
- const today=new Date();
+ const field=$("dob"),display=$("dobDisplay"),hint=$("dobAgeHint");
+ const calendar=$("dobCalendar"),monthSelect=$("dobMonth"),yearSelect=$("dobYear"),daysBox=$("dobDays");
+ const months=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+ const today=new Date();today.setHours(0,0,0,0);
  const latest=new Date(today.getFullYear()-18,today.getMonth(),today.getDate());
+ let viewYear=latest.getFullYear(),viewMonth=latest.getMonth();
  const toISO=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
- field.max=toISO(latest);
- field.addEventListener("change",()=>{
-  const age=calculateAge(field.value);
-  if(age===null){
-   hint.textContent="กรุณาเลือกวันเกิดที่ถูกต้อง";
-   hint.style.color="var(--red)";
-  }else if(age<18){
-   hint.textContent="อายุ "+age+" ปี — ผู้สมัครต้องมีอายุครบ 18 ปีบริบูรณ์ขึ้นไป";
-   hint.style.color="var(--red)";
-  }else{
-   hint.textContent="อายุ "+age+" ปี · ผ่านเกณฑ์อายุขั้นต่ำ 18 ปี";
-   hint.style.color="var(--green)";
+ const fromISO=value=>{const [y,m,d]=value.split("-").map(Number);return new Date(y,m-1,d)};
+ for(let m=0;m<12;m++)monthSelect.add(new Option(months[m],String(m)));
+ const firstYear=latest.getFullYear()-100;
+ for(let y=firstYear;y<=latest.getFullYear();y++)yearSelect.add(new Option(String(y+543),String(y)));
+ function render(){
+  monthSelect.value=String(viewMonth);yearSelect.value=String(viewYear);
+  daysBox.innerHTML="";
+  const first=new Date(viewYear,viewMonth,1).getDay();
+  const count=new Date(viewYear,viewMonth+1,0).getDate();
+  for(let i=0;i<first;i++){const blank=document.createElement("span");daysBox.append(blank);}
+  for(let day=1;day<=count;day++){
+   const date=new Date(viewYear,viewMonth,day),btn=document.createElement("button");
+   btn.type="button";btn.className="dob-day";btn.textContent=String(day);
+   btn.disabled=date>latest;
+   if(field.value===toISO(date))btn.classList.add("selected");
+   btn.addEventListener("click",()=>{
+    field.value=toISO(date);
+    display.value=day+" "+months[viewMonth]+" "+(viewYear+543)+" พ.ศ.";
+    const age=calculateAge(field.value);
+    hint.textContent="อายุ "+age+" ปี · ผ่านเกณฑ์อายุขั้นต่ำ 18 ปี";
+    hint.style.color="var(--green)";
+    calendar.classList.add("hidden");
+    display.setCustomValidity("");
+   });
+   daysBox.append(btn);
   }
+  $("dobPrev").disabled=viewYear===firstYear&&viewMonth===0;
+  $("dobNext").disabled=viewYear===latest.getFullYear()&&viewMonth===latest.getMonth();
+ }
+ display.addEventListener("click",()=>{calendar.classList.toggle("hidden");render();});
+ monthSelect.addEventListener("change",()=>{viewMonth=Number(monthSelect.value);render();});
+ yearSelect.addEventListener("change",()=>{viewYear=Number(yearSelect.value);render();});
+ $("dobPrev").addEventListener("click",()=>{viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}render();});
+ $("dobNext").addEventListener("click",()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}render();});
+ $("applyForm").addEventListener("submit",e=>{
+  if(!field.value){display.setCustomValidity("กรุณาเลือกวันเดือนปีเกิดจากปฏิทิน พ.ศ.");display.reportValidity();e.preventDefault();}
  });
+ display.addEventListener("focus",()=>display.setCustomValidity(""));
+ render();
 }
 
 function safeFile(file,limit=5*1024*1024){
