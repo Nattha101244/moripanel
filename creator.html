@@ -997,8 +997,8 @@ $("applyForm").addEventListener("submit",async e=>{
    if(error)throw error;
   }
 
-  const {error:verifyErr}=await db.from("creator_verifications").insert(verifyPayload);
-  if(verifyErr)throw verifyErr;
+  const {error:verifyErr}=await db.from("creator_verifications").upsert(verifyPayload,{onConflict:"user_id"});
+   if(verifyErr)throw verifyErr;
 
   $("applyForm").classList.add("hidden");
   $("pendingName").textContent="นามปากกา: "+creatorPayload.pen_name;
