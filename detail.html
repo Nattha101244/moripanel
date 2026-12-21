@@ -56,6 +56,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
 .reader-title{font-family:'Baloo 2';font-size:16px;color:var(--gold)}
 .reader-pages{max-width:850px;margin:20px auto;padding:0 12px}
 .reader-pages img{display:block;width:100%;height:auto;margin:0 auto}
+.reader-mode-tools{display:flex;align-items:center;gap:7px}
+.reader-mode-tools button{padding:7px 11px;font-size:12px}
+.reader-mode-tools button.active{background:var(--gold);color:#101a29;border-color:var(--gold)}
+.reader-pages.mode-book{max-width:1120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.reader-pages.mode-book img{width:100%;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:700px){.reader-mode-tools button{padding:6px 8px;font-size:11px}.reader-pages.mode-book{grid-template-columns:1fr;max-width:620px}}
 .reader-pages .page-loading{padding:35px;text-align:center;color:var(--muted)}
 .reader-bottom{max-width:850px;margin:25px auto 50px;padding:0 12px;display:flex;justify-content:space-between;gap:10px}
 .reader-bottom button:disabled{opacity:.35;cursor:not-allowed}
@@ -97,7 +103,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
  <div class="reader-top">
   <button class="secondary" id="closeReader">← ปิด</button>
   <div class="reader-title" id="readerTitle">MoriPanel</div>
-  <span id="pageCounter" style="font-size:11px;color:#9EADC0"></span>
+  <div class="reader-mode-tools">
+   <button type="button" class="secondary" id="verticalMode">เลื่อนแนวตั้ง</button>
+   <button type="button" class="secondary" id="bookMode">แบบหนังสือ</button>
+   <span id="pageCounter" style="font-size:11px;color:#9EADC0"></span>
+  </div>
  </div>
  <div class="reader-pages" id="readerPages">
   <div class="page-loading">กำลังโหลดภาพ...</div>
@@ -124,6 +134,17 @@ let currentEpisodeIndex=0;
 let currentUser=null;
 let unlockedEpisodeIds=new Set();
 let readerRequest=0;
+let readerMode=localStorage.getItem('mori_reader_mode')||'vertical';
+function setReaderMode(mode){
+ readerMode=mode;
+ localStorage.setItem('mori_reader_mode',mode);
+ $('readerPages').classList.toggle('mode-book',mode==='book');
+ $('verticalMode').classList.toggle('active',mode==='vertical');
+ $('bookMode').classList.toggle('active',mode==='book');
+ $('verticalMode').setAttribute('aria-pressed',String(mode==='vertical'));
+ $('bookMode').setAttribute('aria-pressed',String(mode==='book'));
+}
+
 
 const translations={
  th:{
@@ -434,6 +455,9 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('reader').classList.contains('open'))closeReader();
 });
 
+$('verticalMode').addEventListener('click',()=>setReaderMode('vertical'));
+$('bookMode').addEventListener('click',()=>setReaderMode('book'));
+setReaderMode(readerMode);
 setLang(currentLang);
 loadSeries();
 </script>
