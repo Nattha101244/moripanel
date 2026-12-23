@@ -163,7 +163,7 @@ h1{font-size:26px}
 <button class="nav" data-page="members"><span>♙</span> สมาชิก</button>
 <button class="nav" data-page="finance" id="financeMenu" style="display:none"><span>฿</span> การเงิน</button>
 <button class="nav" data-page="reports"><span>▥</span> รายงาน</button>
-<button class="nav" data-page="feedback"><span>✉</span> ข้อเสนอแนะ <span id="feedbackPendingBadge" style="margin-left:auto;font-size:10px;color:var(--gold)"></span></button>
+<button class="nav" data-page="feedback"><span>✉</span> กล่องข้อความ <span id="feedbackPendingBadge" style="margin-left:auto;font-size:10px;color:var(--gold)"></span></button>
 <button class="nav" data-page="admins" id="adminMenu" style="display:none"><span>♜</span> จัดการผู้ดูแล</button>
 </div>
 </aside>
@@ -184,8 +184,8 @@ h1{font-size:26px}
 
 <div class="panel" style="margin:0 0 22px;border-color:#42617f;background:linear-gradient(120deg,#14243B,#101C2D);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
  <div>
-  <h2 style="margin:0 0 5px;color:var(--gold)">✉ กล่องข้อเสนอแนะจากสมาชิก</h2>
-  <div class="section-note">อ่านข้อความจากนักอ่านและนักวาด ตอบกลับ และติดตามเรื่องที่ต้องปรับปรุง</div>
+  <h2 style="margin:0 0 5px;color:var(--gold)">✉ กล่องข้อความจากสมาชิก</h2>
+  <div class="section-note">รับข้อความติดต่อจากนักอ่านและนักวาด อ่านเรื่องที่แจ้ง และตอบกลับได้ภายใน MoriPanel</div>
  </div>
  <button class="btn gold" type="button" onclick="showPage('feedback')">เปิดกล่องข้อเสนอแนะ →</button>
 </div>
@@ -408,7 +408,7 @@ Owner ต้องตรวจสอบยอดเงินจริงใน�
 <!-- FEEDBACK -->
 <section class="section" id="page-feedback">
  <div class="heading">
-  <div><h1>ข้อเสนอแนะจากสมาชิก</h1><div class="subtitle">อ่านข้อความจากนักอ่านและนักวาด พร้อมตอบกลับได้จากหน้านี้</div></div>
+  <div><h1>กล่องข้อความจากสมาชิก</h1><div class="subtitle">ข้อความที่ส่งจากปุ่ม “ส่งข้อความถึงพนักงานในเว็บไซต์” จะเข้ามาที่นี่ คุณสามารถตอบกลับภายใน MoriPanel ได้</div></div>
   <div class="form-row" style="flex:0 0 auto">
    <select class="feedback-filter" id="feedbackStatusFilter">
     <option value="all">ทุกสถานะ</option><option value="pending">รอตรวจสอบ</option>
@@ -668,6 +668,7 @@ $('globalMessage').innerHTML='';
 
 const tasks=[
 loadApplicationCounts(),
+...(currentRole==='owner'?[loadFeedback()]:[]),
 loadApplications(true),
 loadWorks(true),
 loadEpisodes(true)
