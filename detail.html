@@ -114,6 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
 
 <main>
  <a href="index.html" class="back">← กลับหน้าหลัก</a>
+ <button type="button" class="feedback-trigger" id="feedbackPageTrigger" style="display:block;margin:0 0 18px">✉ ส่งข้อเสนอแนะถึงแอดมิน</button>
  <div id="content"><div class="loading">กำลังโหลดข้อมูลเรื่อง...</div></div>
 </main>
 <footer>MoriPanel · A home for independent stories.</footer>
@@ -510,6 +511,7 @@ async function loadMyFeedback(){
   </div>`).join('');
 }
 $('openFeedback').addEventListener('click',openFeedback);
+$('feedbackPageTrigger').addEventListener('click',openFeedback);
 $('closeFeedback').addEventListener('click',closeFeedback);
 $('cancelFeedback').addEventListener('click',closeFeedback);
 $('feedbackOverlay').addEventListener('click',e=>{if(e.target===$('feedbackOverlay'))closeFeedback()});
