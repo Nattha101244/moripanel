@@ -77,6 +77,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
  .ep-info h3{font-size:13px}.ep-info p{font-size:10px}
  .ep-action .primary,.ep-action .blue{padding:8px 10px;font-size:11px}
 }
+
+.feedback-trigger{border:1px solid #42617f;background:#14243B;color:#65B9E8;border-radius:10px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.feedback-trigger:hover{border-color:#65B9E8;color:#F4F7FC}
+.feedback-overlay{display:none;position:fixed;inset:0;z-index:250;background:rgba(2,7,14,.82);padding:18px;overflow:auto}
+.feedback-overlay.open{display:grid;place-items:center}
+.feedback-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#101C2D;border:1px solid #36506c;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0009}
+.feedback-box h2{font-family:'Baloo 2';color:#D6AD55;margin:0 0 5px}
+.feedback-box p{color:#9EADC0;font-size:12px;margin:0 0 14px}
+.feedback-box label{display:block;color:#9EADC0;font-size:12px;margin:11px 0 5px}
+.feedback-box input,.feedback-box select,.feedback-box textarea{width:100%;background:#080E18;color:#F4F7FC;border:1px solid #263B55;border-radius:10px;padding:10px;font:inherit;font-size:13px}
+.feedback-box textarea{min-height:105px;resize:vertical}
+.feedback-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}
+.feedback-history{border-top:1px solid #263B55;margin-top:20px;padding-top:16px}
+.feedback-item{background:#0B1422;border:1px solid #263B55;border-radius:12px;padding:12px;margin-top:9px}
+.feedback-item strong{color:#65B9E8;font-size:13px}
+.feedback-item small{color:#9EADC0;font-size:11px}
+.feedback-item .reply{white-space:pre-wrap;color:#D6AD55;font-size:12px;margin-top:8px}
+@media(max-width:520px){.feedback-box{padding:15px}.reader-top{flex-wrap:wrap}.reader-title{flex:1}}
+
 </style>
 </head>
 <body>
@@ -103,6 +122,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
  <div class="reader-top">
   <button class="secondary" id="closeReader">← ปิด</button>
   <div class="reader-title" id="readerTitle">MoriPanel</div>
+  <button type="button" class="feedback-trigger" id="openFeedback">✉ ส่งข้อเสนอแนะ</button>
   <div class="reader-mode-tools">
    <button type="button" class="secondary" id="verticalMode">เลื่อนแนวตั้ง</button>
    <button type="button" class="secondary" id="bookMode">แบบหนังสือ</button>
@@ -117,7 +137,40 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
   <button class="primary" id="nextEpisode">ตอนถัดไป →</button>
  </div>
 </div>
+
 <div id="toast"></div>
+<div class="feedback-overlay" id="feedbackOverlay" role="dialog" aria-modal="true" aria-labelledby="feedbackHeading">
+ <div class="feedback-box">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+   <div><h2 id="feedbackHeading">ส่งข้อเสนอแนะถึง MoriPanel</h2><p>ช่วยบอกเราได้เลยว่าอยากให้ปรับปรุงอะไร หรือพบปัญหาตรงไหน</p></div>
+   <button type="button" class="secondary" id="closeFeedback">ปิด</button>
+  </div>
+  <form id="feedbackForm">
+   <label for="feedbackCategory">หัวข้อ</label>
+   <select id="feedbackCategory" required>
+    <option value="suggestion">ข้อเสนอแนะ / อยากให้เพิ่มฟีเจอร์</option>
+    <option value="bug">แจ้งปัญหาการใช้งาน</option>
+    <option value="content">เนื้อหา / การอ่านมังงะ</option>
+    <option value="payment">เหรียญ / การชำระเงิน</option>
+    <option value="other">อื่น ๆ</option>
+   </select>
+   <label for="feedbackSubject">เรื่องที่ต้องการแจ้ง</label>
+   <input id="feedbackSubject" maxlength="160" minlength="3" required placeholder="เช่น อยากให้เพิ่มโหมดอ่านกลางคืน">
+   <label for="feedbackMessage">รายละเอียด</label>
+   <textarea id="feedbackMessage" maxlength="5000" minlength="5" required placeholder="เล่าให้เราฟังได้เลย..."></textarea>
+   <div class="feedback-actions">
+    <button type="button" class="secondary" id="cancelFeedback">ยกเลิก</button>
+    <button type="submit" class="primary" id="sendFeedbackBtn">ส่งข้อเสนอแนะ</button>
+   </div>
+   <div id="feedbackFormMessage" style="font-size:12px;margin-top:9px"></div>
+  </form>
+  <div class="feedback-history">
+   <h3 style="font-family:'Baloo 2';color:#65B9E8">ข้อเสนอแนะของฉันและคำตอบ</h3>
+   <div id="myFeedbackList" class="section-sub">กำลังโหลด...</div>
+  </div>
+ </div>
+</div>
+
 
 <script>
 const SUPABASE_URL='https://yuaygaimfhcbuppmojnq.supabase.co';
@@ -422,6 +475,66 @@ async function openEpisode(index){
   }
  }
 }
+
+
+async function openFeedback(){
+ if(!currentUser){
+  toast('กรุณาเข้าสู่ระบบก่อนส่งข้อเสนอแนะ');
+  if(confirm('ต้องการเข้าสู่ระบบตอนนี้หรือไม่?'))location.href='auth.html';
+  return;
+ }
+ $('feedbackOverlay').classList.add('open');
+ $('feedbackFormMessage').textContent='';
+ await loadMyFeedback();
+}
+function closeFeedback(){
+ $('feedbackOverlay').classList.remove('open');
+}
+async function loadMyFeedback(){
+ const target=$('myFeedbackList');
+ target.textContent='กำลังโหลด...';
+ const {data,error}=await db.from('feedback_requests')
+  .select('id,category,subject,message,status,admin_reply,replied_at,created_at')
+  .eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+ if(error){target.textContent='โหลดรายการไม่สำเร็จ: '+error.message;return}
+ if(!data||!data.length){target.textContent='ยังไม่มีข้อเสนอแนะที่ส่งไว้';return}
+ const labels={suggestion:'ข้อเสนอแนะ',bug:'แจ้งปัญหา',content:'เนื้อหา/การอ่าน',payment:'เหรียญ/ชำระเงิน',other:'อื่น ๆ'};
+ const statuses={pending:'รอตรวจสอบ',in_progress:'กำลังดำเนินการ',resolved:'ตอบกลับแล้ว'};
+ target.innerHTML=data.map(item=>`
+  <div class="feedback-item">
+   <strong>${safe(item.subject)}</strong>
+   <div><small>${safe(labels[item.category]||item.category)} · ${safe(statuses[item.status]||item.status)} · ${safe(new Date(item.created_at).toLocaleString('th-TH'))}</small></div>
+   <div style="font-size:12px;color:#DCE6F2;white-space:pre-wrap;margin-top:7px">${safe(item.message)}</div>
+   ${item.admin_reply?`<div class="reply"><b>คำตอบจาก MoriPanel:</b><br>${safe(item.admin_reply)}<div><small>${item.replied_at?'ตอบเมื่อ '+safe(new Date(item.replied_at).toLocaleString('th-TH')):''}</small></div></div>`:'<div style="font-size:11px;color:#9EADC0;margin-top:8px">ทีมงานยังไม่ได้ตอบกลับ</div>'}
+  </div>`).join('');
+}
+$('openFeedback').addEventListener('click',openFeedback);
+$('closeFeedback').addEventListener('click',closeFeedback);
+$('cancelFeedback').addEventListener('click',closeFeedback);
+$('feedbackOverlay').addEventListener('click',e=>{if(e.target===$('feedbackOverlay'))closeFeedback()});
+$('feedbackForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!currentUser){$('feedbackFormMessage').textContent='กรุณาเข้าสู่ระบบใหม่อีกครั้ง';return}
+ const btn=$('sendFeedbackBtn');
+ btn.disabled=true;btn.textContent='กำลังส่ง...';
+ const {data:creatorProfile}=await db.from('creator_profiles').select('user_id')
+  .eq('user_id',currentUser.id).eq('status','approved').maybeSingle();
+ const payload={
+  user_id:currentUser.id,
+  sender_type:creatorProfile?'creator':'reader',
+  category:$('feedbackCategory').value,
+  subject:$('feedbackSubject').value.trim(),
+  message:$('feedbackMessage').value.trim(),
+  page_url:location.href
+ };
+ const {error}=await db.from('feedback_requests').insert(payload);
+ btn.disabled=false;btn.textContent='ส่งข้อเสนอแนะ';
+ if(error){$('feedbackFormMessage').style.color='#E99A9A';$('feedbackFormMessage').textContent='ส่งไม่สำเร็จ: '+error.message;return}
+ $('feedbackForm').reset();
+ $('feedbackFormMessage').style.color='#8ED6B3';
+ $('feedbackFormMessage').textContent='ส่งข้อเสนอแนะเรียบร้อยแล้ว ขอบคุณที่ช่วยพัฒนา MoriPanel 💙';
+ await loadMyFeedback();
+});
 
 function updateReaderButtons(){
  $('prevEpisode').disabled=currentEpisodeIndex<=0;
