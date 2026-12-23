@@ -1254,8 +1254,32 @@ async function saveFeedbackReply(id){
  await loadFeedback();
 }
 async function changeFeedbackStatus(id,status){
- const {error}=await db.from('feedback_requests').update({status,updated_at:new Date().toISOString()}).eq('id',id);
- if(error){message('feedbackMessage','เปลี่ยนสถานะไม่สำเร็จ: '+error.message,'error');return}
+ const allowed=['pending','in_progress','resolved'];
+ if(!allowed.includes(status)){
+  message('feedbackMessage','สถานะที่เลือกไม่ถูกต้อง','error');
+  return;
+ }
+ const card=$('feedback-'+id);
+ const buttons=card?card.querySelectorAll('button'):null;
+ if(buttons)buttons.forEach(b=>b.disabled=true);
+ const {data,error}=await db.from('feedback_requests')
+  .update({status,updated_at:new Date().toISOString()})
+  .eq('id',id)
+  .select('id,status')
+  .maybeSingle();
+ if(error){
+  message('feedbackMessage','เปลี่ยนสถานะไม่สำเร็จ: '+error.message,'error');
+  if(buttons)buttons.forEach(b=>b.disabled=false);
+  return;
+ }
+ if(!data){
+  message('feedbackMessage','ยังเปลี่ยนสถานะไม่ได้: ไม่พบรายการหรือบัญชีนี้ไม่มีสิทธิ์แก้ไข กรุณาเข้าสู่ระบบด้วย Owner','error');
+  if(buttons)buttons.forEach(b=>b.disabled=false);
+  await loadFeedback();
+  return;
+ }
+ const labels={pending:'เปิดเรื่องกลับเป็นรอตรวจสอบแล้ว',in_progress:'เปลี่ยนเป็นกำลังดำเนินการแล้ว',resolved:'ปิดเรื่องเรียบร้อยแล้ว'};
+ message('feedbackMessage',labels[data.status]||'อัปเดตสถานะเรียบร้อยแล้ว','success');
  await loadFeedback();
 }
 $('feedbackStatusFilter').addEventListener('change',loadFeedback);
