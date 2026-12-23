@@ -106,6 +106,13 @@ border:1px solid var(--border);border-radius:18px;text-align:center
 .login-box p{font-size:13px;color:var(--muted);line-height:1.8}
 footer{text-align:center;padding:25px;color:#60738A;font-size:11px}
 .section-note{font-size:12px;color:var(--muted);line-height:1.8}
+.feedback-card{background:#0B1422;border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}
+.feedback-card-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+.feedback-card h3{color:var(--sky);font-size:17px}
+.feedback-meta{font-size:11px;color:var(--muted);margin:5px 0 12px}
+.feedback-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.9;color:#DCE6F2}
+.feedback-reply{width:100%;min-height:90px;background:#0A1422;color:white;border:1px solid var(--border);padding:10px 13px;border-radius:10px;font:inherit;font-size:13px;resize:vertical;margin-top:12px}
+.feedback-filter{max-width:220px;background:#0A1422;color:white;border:1px solid var(--border);padding:10px;border-radius:10px}
 .money{color:var(--gold);font-weight:700}
 @media(max-width:900px){
 .layout{grid-template-columns:1fr}
@@ -156,6 +163,7 @@ h1{font-size:26px}
 <button class="nav" data-page="members"><span>♙</span> สมาชิก</button>
 <button class="nav" data-page="finance" id="financeMenu" style="display:none"><span>฿</span> การเงิน</button>
 <button class="nav" data-page="reports"><span>▥</span> รายงาน</button>
+<button class="nav" data-page="feedback"><span>✉</span> ข้อเสนอแนะ <span id="feedbackPendingBadge" style="margin-left:auto;font-size:10px;color:var(--gold)"></span></button>
 <button class="nav" data-page="admins" id="adminMenu" style="display:none"><span>♜</span> จัดการผู้ดูแล</button>
 </div>
 </aside>
@@ -388,6 +396,28 @@ Owner ต้องตรวจสอบยอดเงินจริงใน�
 </div>
 </section>
 
+
+<!-- FEEDBACK -->
+<section class="section" id="page-feedback">
+ <div class="heading">
+  <div><h1>ข้อเสนอแนะจากสมาชิก</h1><div class="subtitle">อ่านข้อความจากนักอ่านและนักวาด พร้อมตอบกลับได้จากหน้านี้</div></div>
+  <div class="form-row" style="flex:0 0 auto">
+   <select class="feedback-filter" id="feedbackStatusFilter">
+    <option value="all">ทุกสถานะ</option><option value="pending">รอตรวจสอบ</option>
+    <option value="in_progress">กำลังดำเนินการ</option><option value="resolved">ตอบกลับแล้ว</option>
+   </select>
+   <button class="btn" onclick="loadFeedback()">↻ รีเฟรช</button>
+  </div>
+ </div>
+ <div id="feedbackMessage"></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-label">ทั้งหมด</div><div class="stat-number" id="feedbackTotal">—</div></div>
+  <div class="stat"><div class="stat-label">รอตรวจสอบ</div><div class="stat-number" id="feedbackPending">—</div></div>
+  <div class="stat"><div class="stat-label">ตอบกลับแล้ว</div><div class="stat-number" id="feedbackResolved">—</div></div>
+ </div>
+ <div id="feedbackList" class="panel"><div class="empty">กำลังโหลด...</div></div>
+</section>
+
 <!-- REPORTS -->
 <section class="section" id="page-reports">
 <div class="heading">
@@ -462,6 +492,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null;
 let currentRole=null;
 let allWorks=[];
+let feedbackRows=[];
 
 const $=id=>document.getElementById(id);
 
@@ -534,6 +565,7 @@ if(page==='applications')loadApplications();
 if(page==='works')loadWorks();
 if(page==='episodes')loadEpisodes();
 if(page==='admins')loadAdmins();
+if(page==='feedback')loadFeedback();
 if(page==='finance')loadFinance();
 }
 
@@ -1150,6 +1182,74 @@ Number(data.new_balance||0).toLocaleString('th-TH')+
 
 await loadFinance(true);
 }
+
+
+async function loadFeedback(){
+ const list=$('feedbackList');
+ if(!list)return;
+ list.innerHTML='<div class="empty">กำลังโหลดข้อเสนอแนะ...</div>';
+ const {data,error}=await db.from('feedback_requests').select('*').order('created_at',{ascending:false}).limit(200);
+ if(error){list.innerHTML='<div class="empty">โหลดไม่สำเร็จ: '+safe(error.message)+'</div>';message('feedbackMessage','ตรวจสอบสิทธิ์หรือการเชื่อมต่อไม่สำเร็จ: '+error.message,'error');return}
+ feedbackRows=data||[];
+ const pending=feedbackRows.filter(x=>x.status==='pending').length;
+ $('feedbackTotal').textContent=feedbackRows.length;
+ $('feedbackPending').textContent=pending;
+ $('feedbackResolved').textContent=feedbackRows.filter(x=>x.status==='resolved').length;
+ $('feedbackPendingBadge').textContent=pending?pending:'';
+ const ids=[...new Set(feedbackRows.map(x=>x.user_id))];
+ let profiles=[];
+ if(ids.length){
+  const {data:p}=await db.from('profiles').select('id,username,display_name').in('id',ids);
+  profiles=p||[];
+ }
+ const filter=$('feedbackStatusFilter').value;
+ const rows=feedbackRows.filter(x=>filter==='all'||x.status===filter);
+ if(!rows.length){list.innerHTML='<div class="empty">ยังไม่มีข้อเสนอแนะในสถานะนี้ 💙</div>';return}
+ const categories={suggestion:'ข้อเสนอแนะ',bug:'แจ้งปัญหา',content:'เนื้อหา/การอ่าน',payment:'เหรียญ/ชำระเงิน',other:'อื่น ๆ'};
+ const statuses={pending:'รอตรวจสอบ',in_progress:'กำลังดำเนินการ',resolved:'ตอบกลับแล้ว'};
+ list.innerHTML=rows.map(x=>{
+  const p=profiles.find(z=>z.id===x.user_id);
+  const sender=p?.display_name||p?.username||x.user_id.slice(0,8);
+  const type=x.sender_type==='creator'?'นักวาด':'นักอ่าน';
+  return `
+  <article class="feedback-card" id="feedback-${safe(x.id)}">
+   <div class="feedback-card-head">
+    <div><h3>${safe(x.subject)}</h3><div class="feedback-meta">${safe(sender)} · ${type} · ${safe(categories[x.category]||x.category)} · ${safe(dateTimeText(x.created_at))}</div></div>
+    <span class="pill ${safe(x.status)}">${safe(statuses[x.status]||x.status)}</span>
+   </div>
+   <div class="feedback-body">${safe(x.message)}</div>
+   <div class="feedback-meta" style="margin-top:10px">ส่งจาก: ${safe(x.page_url||'ไม่ระบุ')}</div>
+   <label class="field-label" for="reply-${safe(x.id)}">คำตอบจาก MoriPanel</label>
+   <textarea class="feedback-reply" id="reply-${safe(x.id)}" placeholder="พิมพ์คำตอบถึงสมาชิก...">${safe(x.admin_reply||'')}</textarea>
+   <div class="actions" style="margin-top:10px">
+    <button class="btn gold small" onclick="saveFeedbackReply('${safe(x.id)}')">บันทึกและตอบกลับ</button>
+    <button class="btn small" onclick="changeFeedbackStatus('${safe(x.id)}','in_progress')">กำลังดำเนินการ</button>
+    <button class="btn green small" onclick="changeFeedbackStatus('${safe(x.id)}','resolved')">ปิดเรื่อง / ตอบแล้ว</button>
+    <button class="btn small" onclick="changeFeedbackStatus('${safe(x.id)}','pending')">เปิดกลับ</button>
+   </div>
+   ${x.replied_at?'<div class="feedback-meta">ตอบกลับล่าสุด: '+safe(dateTimeText(x.replied_at))+'</div>':''}
+  </article>`;
+ }).join('');
+}
+async function saveFeedbackReply(id){
+ const row=feedbackRows.find(x=>x.id===id);
+ if(!row)return;
+ const reply=$('reply-'+id).value.trim();
+ if(!reply){message('feedbackMessage','กรุณาพิมพ์คำตอบก่อนบันทึก','error');return}
+ const {error}=await db.from('feedback_requests').update({
+  admin_reply:reply,replied_by:currentUser.id,replied_at:new Date().toISOString(),
+  status:'resolved',updated_at:new Date().toISOString()
+ }).eq('id',id);
+ if(error){message('feedbackMessage','ตอบกลับไม่สำเร็จ: '+error.message,'error');return}
+ message('feedbackMessage','บันทึกคำตอบและส่งให้สมาชิกแล้ว','success');
+ await loadFeedback();
+}
+async function changeFeedbackStatus(id,status){
+ const {error}=await db.from('feedback_requests').update({status,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){message('feedbackMessage','เปลี่ยนสถานะไม่สำเร็จ: '+error.message,'error');return}
+ await loadFeedback();
+}
+$('feedbackStatusFilter').addEventListener('change',loadFeedback);
 
 // ADMINS
 async function loadAdmins(){
