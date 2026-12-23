@@ -779,7 +779,7 @@ ${detailLine('วันเกิด',v.date_of_birth)}
 ${detailLine('ยืนยันอายุ 18 ปีขึ้นไป',v.is_18_or_older===true?'ยืนยันแล้ว':v.is_18_or_older===false?'ไม่ยืนยัน':'ไม่ระบุ')}
 ${idUrl?`
 <div style="margin:8px 0">
-${/\\.(jpe?g|png|webp)$/i.test(v.id_document_path||'')?`<a href="${safe(idUrl)}" target="_blank" rel="noopener"><img src="${safe(idUrl)}" alt="ภาพบัตรประชาชนของผู้สมัคร" loading="lazy" style="display:block;max-width:100%;width:280px;max-height:360px;object-fit:contain;object-position:left center;background:#080e18;border:1px solid var(--border);border-radius:10px;padding:5px"></a>`:''}
+${/\.(jpe?g|png|webp)$/i.test(v.id_document_path||'')?`<a href="${safe(idUrl)}" target="_blank" rel="noopener"><img src="${safe(idUrl)}" alt="ภาพบัตรประชาชนของผู้สมัคร" loading="lazy" style="display:block;max-width:100%;width:280px;max-height:360px;object-fit:contain;object-position:left center;background:#080e18;border:1px solid var(--border);border-radius:10px;padding:5px"></a>`:''}
 <a href="${safe(idUrl)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:7px;color:var(--sky)">เปิดเอกสารยืนยันตัวตนเต็มขนาด ↗</a>
 </div>`:${detailLine('เอกสารยืนยันตัวตน',v.id_document_path?'มีไฟล์แนบ แต่เปิดไม่ได้ (ตรวจสอบสิทธิ์หรือไฟล์ใน Storage)':'ไม่มีไฟล์แนบ')}
 ${detailLine('ธนาคาร',v.bank_name)}
