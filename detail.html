@@ -160,7 +160,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
    <textarea id="feedbackMessage" maxlength="5000" minlength="5" required placeholder="เล่าให้เราฟังได้เลย..."></textarea>
    <div class="feedback-actions">
     <button type="button" class="secondary" id="cancelFeedback">ยกเลิก</button>
-    <button type="submit" class="primary" id="sendFeedbackBtn">ส่งข้อเสนอแนะ</button>
+    <button type="button" class="secondary" id="sendFeedbackEmailBtn">ส่งอีเมล</button>
+    <button type="submit" class="primary" id="sendFeedbackBtn">ส่งให้แอดมินโดยตรง</button>
    </div>
    <div id="feedbackFormMessage" style="font-size:12px;margin-top:9px"></div>
   </form>
@@ -512,28 +513,44 @@ $('openFeedback').addEventListener('click',openFeedback);
 $('closeFeedback').addEventListener('click',closeFeedback);
 $('cancelFeedback').addEventListener('click',closeFeedback);
 $('feedbackOverlay').addEventListener('click',e=>{if(e.target===$('feedbackOverlay'))closeFeedback()});
+$('sendFeedbackEmailBtn').addEventListener('click',()=>{
+ const subject=$('feedbackSubject').value.trim();
+ const message=$('feedbackMessage').value.trim();
+ if(!$('feedbackForm').reportValidity())return;
+ const category=$('feedbackCategory').selectedOptions[0]?.textContent||'ข้อเสนอแนะ';
+ const body=['หัวข้อ: '+category,'เรื่อง: '+subject,'รายละเอียด:',message,'','ส่งจากหน้า MoriPanel: '+location.href].join('\\n');
+ const mailto='mailto:Nattha101244@gmail.com?subject='+encodeURIComponent('[MoriPanel] '+subject)+'&body='+encodeURIComponent(body);
+ window.location.href=mailto;
+});
 $('feedbackForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!currentUser){$('feedbackFormMessage').textContent='กรุณาเข้าสู่ระบบใหม่อีกครั้ง';return}
+ if(!$('feedbackForm').reportValidity())return;
  const btn=$('sendFeedbackBtn');
- btn.disabled=true;btn.textContent='กำลังส่ง...';
- const {data:creatorProfile}=await db.from('creator_profiles').select('user_id')
-  .eq('user_id',currentUser.id).eq('status','approved').maybeSingle();
- const payload={
-  user_id:currentUser.id,
-  sender_type:creatorProfile?'creator':'reader',
-  category:$('feedbackCategory').value,
-  subject:$('feedbackSubject').value.trim(),
-  message:$('feedbackMessage').value.trim(),
-  page_url:location.href
- };
- const {error}=await db.from('feedback_requests').insert(payload);
- btn.disabled=false;btn.textContent='ส่งข้อเสนอแนะ';
- if(error){$('feedbackFormMessage').style.color='#E99A9A';$('feedbackFormMessage').textContent='ส่งไม่สำเร็จ: '+error.message;return}
- $('feedbackForm').reset();
- $('feedbackFormMessage').style.color='#8ED6B3';
- $('feedbackFormMessage').textContent='ส่งข้อเสนอแนะเรียบร้อยแล้ว ขอบคุณที่ช่วยพัฒนา MoriPanel 💙';
- await loadMyFeedback();
+ btn.disabled=true;btn.textContent='กำลังส่งให้แอดมิน...';
+ try{
+  const {data:creatorProfile}=await db.from('creator_profiles').select('user_id')
+   .eq('user_id',currentUser.id).eq('status','approved').maybeSingle();
+  const payload={
+   user_id:currentUser.id,
+   sender_type:creatorProfile?'creator':'reader',
+   category:$('feedbackCategory').value,
+   subject:$('feedbackSubject').value.trim(),
+   message:$('feedbackMessage').value.trim(),
+   page_url:location.href
+  };
+  const {error}=await db.from('feedback_requests').insert(payload);
+  if(error)throw error;
+  $('feedbackForm').reset();
+  $('feedbackFormMessage').style.color='#8ED6B3';
+  $('feedbackFormMessage').textContent='ส่งถึงแอดมินโดยตรงเรียบร้อยแล้ว ขอบคุณที่ช่วยพัฒนา MoriPanel 💙';
+  await loadMyFeedback();
+ }catch(error){
+  $('feedbackFormMessage').style.color='#E99A9A';
+  $('feedbackFormMessage').textContent='ส่งไม่สำเร็จ: '+(error.message||'เกิดข้อผิดพลาด');
+ }finally{
+  btn.disabled=false;btn.textContent='ส่งให้แอดมินโดยตรง';
+ }
 });
 
 function updateReaderButtons(){
