@@ -317,8 +317,8 @@ label{
     </div>
    </div>
 
-   <label>หรือกำหนดยอดเติมเงินเอง (ขั้นต่ำ 35 บาท)</label>
-   <input id="customAmount" type="number" min="35" max="100000" step="1" placeholder="ระบุจำนวนเงินบาท">
+   <label>หรือกำหนดยอดเติมเงินเอง (ขั้นต่ำ 1 บาท)</label>
+   <input id="customAmount" type="number" min="1" max="100000" step="1" placeholder="ระบุจำนวนเงินบาท">
 
    <div class="notice">
     เติมเงินแบบกำหนดเองได้รับ 10 เหรียญต่อ 1 บาท ไม่มีโบนัส
@@ -519,7 +519,7 @@ function updateSelection(){
 
  const valid =
   Number.isInteger(selectedPrice) &&
-  selectedPrice >= 35 &&
+  selectedPrice >= 1 &&
   selectedPrice <= 100000;
 
  $('createBillBtn').disabled = !valid || creatingBill;
@@ -666,7 +666,7 @@ $('createBillBtn').addEventListener('click',async()=>{
  if(
   creatingBill ||
   !Number.isInteger(selectedPrice) ||
-  selectedPrice<35 ||
+  selectedPrice<1 ||
   selectedPrice>100000
  ) return;
 
